@@ -1,4 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // -1. Architectural Header & Hero Intro Reveal Animation
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    document.body.classList.add('intro-ready');
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.body.classList.add('intro-active');
+        window.setTimeout(() => {
+          document.body.classList.add('intro-done');
+        }, 1300);
+      });
+    });
+  }
+
   // 0. Sticky Navbar & Hero Gradient Zoom on Scroll (Desktop & Mobile)
   const siteHeader = document.getElementById('siteHeader');
   const heroSection = document.getElementById('home');

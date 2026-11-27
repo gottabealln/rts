@@ -325,7 +325,8 @@ include __DIR__ . '/includes/header.php';
                 <span>ROAD TO SUCCESS | EDUCATION &amp; CAREER SERVICES</span>
               </div>
               <h1 class="hero-title" data-node-id="68:537">
-                Every Dream Begins with a Vision. Every Success with the Right Guidance.
+                <span class="hero-line-mask"><span class="hero-line">Every Dream Begins with a Vision.</span></span>
+                <span class="hero-line-mask"><span class="hero-line">Every Success with the Right Guidance.</span></span>
               </h1>
               <p class="hero-subtitle" data-node-id="68:538">
                 Discover Your Potential. Shape Your Future. Explore Scientific Career Assessment &amp; Personalised Career Mapping, overseas education, IELTS preparation, Indian university admissions, and flexible online degrees — all under one roof.
@@ -345,6 +346,19 @@ include __DIR__ . '/includes/header.php';
             <img src="assets/images/hero-graduates.png" alt="Smiling graduates giving thumbs up" width="626" height="603">
           </div>
         </div>
+      </div>
+
+      <!-- Layered Organic Wave Divider (Seamless Slow Motion) -->
+      <div class="hero-wave" aria-hidden="true">
+        <svg class="wave-svg wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,48 C240,12 480,84 720,48 C960,12 1200,84 1440,48 C1680,12 1920,84 2160,48 C2400,12 2640,84 2880,48 L2880,120 L0,120 Z" fill="rgba(255,255,255,0.16)" />
+        </svg>
+        <svg class="wave-svg wave-mid" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,68 C240,98 480,38 720,68 C960,98 1200,38 1440,68 C1680,98 1920,38 2160,68 C2400,98 2640,38 2880,68 L2880,120 L0,120 Z" fill="rgba(255,255,255,0.32)" />
+        </svg>
+        <svg class="wave-svg wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,86 C240,62 480,110 720,86 C960,62 1200,110 1440,86 C1680,62 1920,110 2160,86 C2400,62 2640,110 2880,86 L2880,120 L0,120 Z" fill="#ffffff" />
+        </svg>
       </div>
     </div>
   </section>
@@ -516,45 +530,9 @@ include __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Section 4B: RTS Signature Service + School & Graduate Programs -->
+  <!-- Section 4B: School & Graduate Programs -->
   <section class="signature-section" id="signature-service">
     <div class="container-fluid rts-container signature-inner">
-      <div class="row gy-4 align-items-end justify-content-between">
-        <div class="col-12 col-lg-7">
-          <div class="signature-kicker">
-            <span class="signature-kicker-line" aria-hidden="true"></span>
-            <span>RTS Signature Service</span>
-          </div>
-          <h2 class="section-heading signature-editorial-heading">
-            Don’t Just Choose a Career. Discover the Career That’s Right for You.
-          </h2>
-        </div>
-        <div class="col-12 col-lg-5 signature-lead-col">
-          <p class="signature-subtitle mb-0">
-            A scientific approach to understanding yourself, identifying your potential and planning your future through Scientific Career Assessment &amp; Personalised Career Mapping.
-          </p>
-          <div>
-            <button type="button" class="rts-btn btn-dark" data-open-modal="assessment">
-              <span>Book Your Career Assessment</span>
-              <img src="assets/icons/arrow-right-white.svg" alt="" width="20" height="20" aria-hidden="true">
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="row g-0 signature-strip">
-        <?php foreach ($signatureMetrics as $idx => $metric): ?>
-          <div class="col-12 col-sm-6 col-lg-3 signature-strip-col">
-            <div class="signature-strip-item">
-              <span class="signature-step">0<?= $idx + 1 ?></span>
-              <p class="signature-metric-val"><?= htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8') ?></p>
-              <h3 class="signature-metric-title"><?= htmlspecialchars($metric['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-              <p class="signature-metric-sub mb-0"><?= htmlspecialchars($metric['sub'], ENT_QUOTES, 'UTF-8') ?></p>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-
       <!-- Two Stage-Specific Program Cards -->
       <div class="row g-4">
         <div class="col-12 col-lg-6">
@@ -688,11 +666,18 @@ include __DIR__ . '/includes/header.php';
                 <p class="testimonial-quote">&ldquo;<?= htmlspecialchars($review['quote'], ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
                 <div class="testimonial-author">
                   <div class="testimonial-avatar" aria-hidden="true">
-                    <?= htmlspecialchars(strtoupper(substr($review['client_name'], 0, 1)), ENT_QUOTES, 'UTF-8') ?>
+                    <?php if (!empty($review['avatar_image'])): ?>
+                      <img src="<?= htmlspecialchars($review['avatar_image'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="42" height="42">
+                    <?php else: ?>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="12" cy="8.25" r="3.75" fill="currentColor" />
+                        <path d="M5 19.25C5 15.9363 8.13401 13.5 12 13.5C15.866 13.5 19 15.9363 19 19.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      </svg>
+                    <?php endif; ?>
                   </div>
                   <div>
-                    <p class="testimonial-name"><?= htmlspecialchars($review['client_name'], ENT_QUOTES, 'UTF-8') ?></p>
-                    <p class="testimonial-meta">
+                    <p class="testimonial-name mb-0"><?= htmlspecialchars($review['client_name'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="testimonial-meta mb-0">
                       <?= htmlspecialchars($review['client_role'], ENT_QUOTES, 'UTF-8') ?>
                       <?php if (!empty($review['company_or_university'])): ?>
                         &middot; <?= htmlspecialchars($review['company_or_university'], ENT_QUOTES, 'UTF-8') ?>

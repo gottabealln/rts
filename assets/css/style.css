@@ -167,10 +167,16 @@ button {
 .section-heading {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 96px;
-  letter-spacing: -2.56px;
+  font-size: 46px;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
   color: var(--color-black);
+}
+
+.about-section .section-heading {
+  font-size: 46px;
+  line-height: 1.18;
+  letter-spacing: -1.4px;
 }
 
 .section-heading span {
@@ -486,11 +492,13 @@ button {
 .hero-text-col {
   flex: 1;
   max-width: 720px;
-  padding: clamp(20px, 3.5vh, 48px) 0 clamp(24px, 4.5vh, 56px);
+  padding: clamp(16px, 2.8vh, 40px) 0 clamp(96px, 11.5vh, 132px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: clamp(16px, 2.2vh, 24px);
+  gap: clamp(14px, 2vh, 22px);
+  position: relative;
+  z-index: 4;
 }
 
 .hero-copy {
@@ -503,12 +511,12 @@ button {
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border: 1px solid var(--color-white);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 14px;
+  font-size: 12.5px;
   line-height: normal;
   color: var(--color-white);
 }
@@ -516,18 +524,18 @@ button {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(38px, 4vw, 66px);
-  line-height: 1.22;
+  font-size: clamp(32px, 3.2vw, 46px);
+  line-height: 1.2;
   color: var(--color-white);
 }
 
 .hero-subtitle {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.6;
   color: var(--color-white);
-  max-width: 620px;
+  max-width: 580px;
 }
 
 .hero-actions {
@@ -552,6 +560,60 @@ button {
   height: 100%;
   object-fit: contain;
   object-position: bottom right;
+}
+
+/* Layered Hero Bottom Wave */
+.hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(44px, 5.8vw, 82px);
+  z-index: 3;
+  pointer-events: none;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.hero-wave .wave-svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.hero-wave .wave-back {
+  animation: heroWaveFlow 32s linear infinite;
+}
+
+.hero-wave .wave-mid {
+  animation: heroWaveFlowReverse 24s linear infinite;
+}
+
+.hero-wave .wave-front {
+  animation: heroWaveFlow 40s linear infinite;
+}
+
+@keyframes heroWaveFlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes heroWaveFlowReverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* ==========================================================================
@@ -1047,8 +1109,8 @@ button {
 .placed-title {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 20px;
-  line-height: 27px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--color-black);
   text-align: center;
 }
@@ -1167,8 +1229,8 @@ button {
 .about-desc-col p {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: var(--color-black);
 }
 
@@ -1230,18 +1292,18 @@ button {
 
 .card-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 30px;
-  letter-spacing: -0.8px;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
   color: var(--color-black);
 }
 
 .card-desc {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--color-black);
 }
 
@@ -1301,10 +1363,10 @@ button {
 
 .comparison-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 32px;
-  line-height: 48px;
-  letter-spacing: -1.28px;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
   text-align: center;
 }
 
@@ -1354,17 +1416,17 @@ button {
 
 .comparison-item-text h4 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 30px;
-  letter-spacing: -0.8px;
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
 }
 
 .comparison-item-text p {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.55;
 }
 
 .comparison-card-light .comparison-item-text p {
@@ -1463,14 +1525,14 @@ button {
 .service-tile-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 17.5px;
   line-height: 1.35;
   color: #10202e;
 }
 
 .service-tile-desc {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   color: #465766;
   flex: 1;
@@ -1523,21 +1585,21 @@ button {
 }
 
 .signature-editorial-heading {
-  font-size: clamp(36px, 3.8vw, 56px);
+  font-size: clamp(28px, 2.7vw, 38px);
   line-height: 1.22;
-  letter-spacing: -1.8px;
+  letter-spacing: -1px;
 }
 
 .signature-lead-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 20px;
 }
 
 .signature-subtitle {
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.65;
   color: var(--color-text-muted);
 }
@@ -1580,24 +1642,24 @@ button {
 .signature-metric-val {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 48px;
+  font-size: 38px;
   line-height: 1.1;
-  letter-spacing: -1.5px;
+  letter-spacing: -1.2px;
   color: var(--color-black);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .signature-metric-title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.35;
   color: var(--color-black);
 }
 
 .signature-metric-sub {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
@@ -1819,21 +1881,21 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 20px;
+  padding: 6px 16px;
   border: 1px solid var(--color-text-muted);
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 13.5px;
+  line-height: 22px;
   color: var(--color-text-muted);
 }
 
 .mission-item-text {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 15.5px;
+  line-height: 1.6;
   color: var(--color-black);
 }
 
@@ -1878,9 +1940,9 @@ button {
 .mission-tagline {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 32px;
-  line-height: 48px;
-  letter-spacing: -1.28px;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.6px;
   color: var(--color-black);
   text-align: center;
 }
@@ -1932,9 +1994,9 @@ button {
 .stat-value {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 64px;
+  font-size: 46px;
   line-height: 1.2;
-  letter-spacing: -2.56px;
+  letter-spacing: -1.6px;
   color: var(--color-black);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0;
@@ -1943,7 +2005,7 @@ button {
 .stat-label {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--color-text-muted);
   margin-bottom: 0;
@@ -2012,8 +2074,8 @@ button {
 .faq-question {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
-  line-height: 27px;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--color-black);
 }
 
@@ -2038,8 +2100,8 @@ button {
 .faq-answer {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: var(--color-text-muted);
   max-width: 685px;
 }
@@ -2116,17 +2178,17 @@ button {
 
 .insight-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 23px;
-  line-height: 1.45;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.4;
   color: var(--color-black);
 }
 
 .insight-excerpt {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 
@@ -2172,19 +2234,19 @@ button {
 .cta-heading {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 48px;
-  line-height: 62px;
-  letter-spacing: -1.92px;
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: -1px;
   color: var(--color-white);
 }
 
 .cta-text {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--color-white);
-  max-width: 622px;
+  max-width: 600px;
 }
 
 .cta-buttons {
@@ -2264,8 +2326,8 @@ button {
 .footer-desc {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.65;
   color: var(--color-black);
 }
 
@@ -2290,7 +2352,7 @@ button {
 .footer-col-title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 18px;
+  font-size: 15px;
   line-height: normal;
   text-transform: uppercase;
   color: var(--color-black);
@@ -2303,8 +2365,8 @@ button {
   gap: 10px;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--color-black);
 }
 
@@ -2338,8 +2400,8 @@ button {
   gap: 12px;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--color-black);
   white-space: nowrap;
 }
@@ -2388,8 +2450,8 @@ button {
   gap: 16px;
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 27px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--color-black);
 }
 
@@ -2513,13 +2575,17 @@ button {
    ========================================================================== */
 @media (max-height: 740px) and (min-width: 901px) {
   .hero-title {
-    font-size: clamp(34px, 3.6vw, 52px);
+    font-size: clamp(32px, 3.4vw, 48px);
     line-height: 1.18;
   }
 
   .hero-text-col {
-    padding: 16px 0 28px;
+    padding: 12px 0 92px;
     gap: 14px;
+  }
+
+  .hero-wave {
+    height: 64px;
   }
 
   .hero-media-col {
@@ -3331,6 +3397,132 @@ button {
     opacity: 1;
     transform: translateY(-3px) scale(1.14);
   }
+}
+
+/* ==========================================================================
+   Awwwards-Style Architectural Header & Hero Intro Animation
+   ========================================================================== */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-line {
+  display: block;
+}
+
+/* Initial pre-reveal state (only applied when JS adds .intro-ready) */
+body.intro-ready .hero-card {
+  clip-path: inset(6% 6% 6% 6% round 28px);
+  opacity: 0;
+  transition: clip-path 1.05s cubic-bezier(0.19, 1, 0.22, 1),
+              opacity 0.55s ease;
+}
+
+body.intro-ready .hero-card::before {
+  transform: scale(1.16);
+  transition: transform 1.25s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body.intro-ready .site-header .brand-logo,
+body.intro-ready .site-header .nav-link,
+body.intro-ready .site-header .header-actions {
+  opacity: 0;
+  transform: translateY(-18px);
+  transition: opacity 0.75s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+body.intro-ready .hero-badge {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.28s,
+              transform 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.28s;
+}
+
+body.intro-ready .hero-line {
+  transform: translateY(115%);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1),
+              opacity 0.65s ease;
+}
+
+body.intro-ready .hero-line-mask:nth-child(1) .hero-line {
+  transition-delay: 0.34s;
+}
+
+body.intro-ready .hero-line-mask:nth-child(2) .hero-line {
+  transition-delay: 0.46s;
+}
+
+body.intro-ready .hero-subtitle {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.56s,
+              transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.56s;
+}
+
+body.intro-ready .hero-actions {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.66s,
+              transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.66s;
+}
+
+body.intro-ready .hero-media-col img {
+  opacity: 0;
+  transform: translateY(36px) scale(1.05);
+  transition: opacity 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.38s,
+              transform 1.15s cubic-bezier(0.19, 1, 0.22, 1) 0.38s;
+}
+
+/* Revealed state (.intro-active) */
+body.intro-active .hero-card {
+  clip-path: inset(0% 0% 0% 0% round calc(20px * (1 - var(--hero-scroll))));
+  opacity: 1;
+}
+
+body.intro-active .hero-card::before {
+  transform: scale(calc(1 + var(--hero-scroll) * 0.22));
+}
+
+body.intro-active .site-header .brand-logo {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.18s;
+}
+
+body.intro-active .site-header .nav-link:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+body.intro-active .site-header .nav-link:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.27s; }
+body.intro-active .site-header .nav-link:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+body.intro-active .site-header .nav-link:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.37s; }
+body.intro-active .site-header .nav-link:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+
+body.intro-active .site-header .header-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.46s;
+}
+
+body.intro-active .hero-badge,
+body.intro-active .hero-line,
+body.intro-active .hero-subtitle,
+body.intro-active .hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.intro-active .hero-media-col img {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Once intro finishes, remove transition on ::before so scroll zoom stays 1:1 instant */
+body.intro-done .hero-card,
+body.intro-done .hero-card::before {
+  transition: none;
+  clip-path: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
