@@ -255,9 +255,9 @@ button {
    ========================================================================== */
 .hero-section {
   --hero-scroll: 0;
-  padding-top: calc(20px * (1 - var(--hero-scroll)));
-  padding-left: calc(clamp(16px, 2.5vw, 36px) * (1 - var(--hero-scroll)));
-  padding-right: calc(clamp(16px, 2.5vw, 36px) * (1 - var(--hero-scroll)));
+  padding-top: calc(12px * (1 - var(--hero-scroll)));
+  padding-left: calc(12px * (1 - var(--hero-scroll)));
+  padding-right: calc(12px * (1 - var(--hero-scroll)));
   padding-bottom: 0;
   background-color: var(--color-white);
 }
@@ -265,10 +265,10 @@ button {
 .hero-card {
   width: 100%;
   margin: 0 auto;
-  height: calc(100vh - 20px);
+  height: calc(100vh - 12px);
   min-height: 580px;
-  max-height: 828px;
-  border-radius: calc(32px * (1 - var(--hero-scroll))) calc(32px * (1 - var(--hero-scroll))) 0 0;
+  max-height: 860px;
+  border-radius: calc(20px * (1 - var(--hero-scroll))) calc(20px * (1 - var(--hero-scroll))) 0 0;
   background-color: var(--color-slate);
   position: relative;
   overflow: hidden;
@@ -307,9 +307,9 @@ button {
   align-items: center;
   justify-content: space-between;
   position: fixed;
-  top: calc(20px + clamp(20px, 3vh, 36px));
-  left: calc(clamp(16px, 2.5vw, 36px) + clamp(24px, 5vw, 80px));
-  right: calc(clamp(16px, 2.5vw, 36px) + clamp(24px, 5vw, 80px));
+  top: calc(12px + clamp(20px, 3vh, 36px));
+  left: calc(12px + clamp(24px, 5vw, 80px));
+  right: calc(12px + clamp(24px, 5vw, 80px));
   z-index: 900;
   padding: 0;
   background-color: rgba(255, 255, 255, 0);
@@ -2581,9 +2581,9 @@ button {
 
 @media (max-width: 900px) {
   .hero-section {
-    padding-top: calc(16px * (1 - var(--hero-scroll)));
-    padding-left: calc(16px * (1 - var(--hero-scroll)));
-    padding-right: calc(16px * (1 - var(--hero-scroll)));
+    padding-top: calc(10px * (1 - var(--hero-scroll)));
+    padding-left: calc(10px * (1 - var(--hero-scroll)));
+    padding-right: calc(10px * (1 - var(--hero-scroll)));
     padding-bottom: 0;
   }
 
@@ -2591,7 +2591,7 @@ button {
     height: auto;
     min-height: auto;
     max-height: none;
-    border-radius: calc(24px * (1 - var(--hero-scroll))) calc(24px * (1 - var(--hero-scroll))) 0 0;
+    border-radius: calc(18px * (1 - var(--hero-scroll))) calc(18px * (1 - var(--hero-scroll))) 0 0;
   }
 
   .hero-inner {
@@ -2761,14 +2761,14 @@ button {
   }
 
   .hero-section {
-    padding-top: calc(12px * (1 - var(--hero-scroll)));
-    padding-left: calc(12px * (1 - var(--hero-scroll)));
-    padding-right: calc(12px * (1 - var(--hero-scroll)));
+    padding-top: calc(8px * (1 - var(--hero-scroll)));
+    padding-left: calc(8px * (1 - var(--hero-scroll)));
+    padding-right: calc(8px * (1 - var(--hero-scroll)));
     padding-bottom: 0;
   }
 
   .hero-card {
-    border-radius: calc(20px * (1 - var(--hero-scroll))) calc(20px * (1 - var(--hero-scroll))) 0 0;
+    border-radius: calc(16px * (1 - var(--hero-scroll))) calc(16px * (1 - var(--hero-scroll))) 0 0;
   }
 
   .hero-inner {
