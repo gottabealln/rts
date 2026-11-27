@@ -3001,10 +3001,6 @@ button {
     padding: 44px 0;
   }
 
-  .stats-grid {
-    gap: 12px;
-  }
-
   .stat-item {
     padding: 12px 8px;
     gap: 6px;
