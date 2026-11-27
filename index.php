@@ -349,86 +349,57 @@ include __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Section 2: Global Universities Continuous Marquee (Lead Generation) -->
+  <!-- Section 2: Candidates Placed in (Minimal Infinite Global University Logo Strip) -->
   <section
-    class="global-uni-section"
+    class="placed-section"
     id="universities"
     data-open-modal="study-abroad"
     role="button"
     tabindex="0"
-    aria-label="Explore leading global universities and book a study-abroad counselling appointment"
+    aria-label="Candidates placed in leading global universities — click to book a study-abroad counselling appointment"
     data-node-id="68:546"
   >
-    <div class="container-fluid global-uni-header" data-node-id="68:547">
-      <span class="uni-eyebrow-pill">ROAD TO SUCCESS · GLOBAL EDUCATION</span>
-      <h2 class="uni-heading">
-        <span>Global Opportunities.</span>
-        <span>Limitless Possibilities.</span>
-      </h2>
-      <p class="uni-subtitle" data-node-id="68:548">
-        Students placed in Top Ranked Colleges and Universities across the globe.
-      </p>
-      <p class="uni-highlight">You can be next!</p>
-      <div class="uni-divider-bar"></div>
-      <p class="uni-explore-label">EXPLORE LEADING GLOBAL UNIVERSITIES</p>
-    </div>
-
-    <div class="uni-marquee" data-node-id="68:549">
-      <div class="uni-track">
-        <?php for ($set = 0; $set < 2; $set++): ?>
-          <div class="uni-group"<?= $set === 1 ? ' aria-hidden="true"' : '' ?>>
-            <?php foreach ($universities as $uni): ?>
-              <div class="uni-card">
-                <div class="uni-logo-box">
+    <div class="container-fluid rts-container placed-inner" data-node-id="68:547">
+      <p class="placed-title" data-node-id="68:548">Candidates Placed in</p>
+      <div class="logo-strip" data-node-id="68:549">
+        <div class="logo-track">
+          <?php for ($set = 0; $set < 2; $set++): ?>
+            <div class="logo-group"<?= $set === 1 ? ' aria-hidden="true"' : '' ?>>
+              <?php foreach ($universities as $uni): ?>
+                <div class="placed-uni-logo" title="<?= htmlspecialchars($uni['name'] . ' (' . $uni['country'] . ')', ENT_QUOTES, 'UTF-8') ?>">
                   <img
                     src="<?= htmlspecialchars($uni['logo'], ENT_QUOTES, 'UTF-8') ?>"
-                    alt="<?= htmlspecialchars($uni['name'], ENT_QUOTES, 'UTF-8') ?> logo"
+                    alt="<?= htmlspecialchars($uni['name'], ENT_QUOTES, 'UTF-8') ?>"
                     loading="lazy"
                   >
                 </div>
-                <div class="uni-card-info">
-                  <h3 class="uni-card-name"><?= htmlspecialchars($uni['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-                  <p class="uni-card-country">
-                    <span><?= htmlspecialchars($uni['country'], ENT_QUOTES, 'UTF-8') ?></span>
-                    <span class="uni-country-code"><?= htmlspecialchars($uni['code'], ENT_QUOTES, 'UTF-8') ?></span>
-                  </p>
-                </div>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        <?php endfor; ?>
+              <?php endforeach; ?>
+            </div>
+          <?php endfor; ?>
+        </div>
       </div>
-    </div>
-
-    <div class="container-fluid uni-cta-hint">
-      <span>Click anywhere to book a free study-abroad counselling appointment &rarr;</span>
     </div>
   </section>
 
-  <!-- Section 2B: About Road to Success (RTS) -->
+  <!-- Section 2B: So, What is Road to Success? -->
   <section class="about-section" id="about" data-node-id="68:586">
     <div class="container-fluid rts-container about-inner" data-node-id="68:587">
       <div class="row gy-4 align-items-start" data-node-id="68:588">
         <div class="col-12 col-lg-6" data-node-id="68:589">
-          <p class="about-eyebrow">Education &amp; Career Services</p>
           <h2 class="section-heading" data-node-id="68:590">
-            <span>About Road to</span>
-            <span>Success (RTS)</span>
+            <span>So, What is</span>
+            <span>Road to Success?</span>
           </h2>
-          <p class="about-tagline">Empowering Aspirations. Creating Pathways. Shaping Futures.</p>
         </div>
         <div class="col-12 col-lg-6 about-desc-col" data-node-id="68:591">
           <p data-node-id="68:592">
-            Road to Success (RTS) is an education and career guidance service committed to helping students and professionals make informed decisions about their future.
+            Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future. With so many choices in India and overseas, we bring personalised guidance, so you decide with clarity, not confusion.
           </p>
           <p data-node-id="68:593">
-            Through Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and education guidance, we help individuals identify their strengths, explore suitable academic and career pathways, and make confident choices.
-          </p>
-          <p>
-            From career planning and course selection to Indian and international university admissions, we provide personalised guidance and end-to-end support at every important stage of the educational journey.
+            Through Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.
           </p>
           <a href="#mission" class="about-link" data-node-id="68:594">
-            <span>Our Mission &amp; Values</span>
+            <span>About us</span>
             <img src="assets/icons/arrow-right-dark.svg" alt="" width="20" height="20" aria-hidden="true">
           </a>
         </div>
@@ -527,7 +498,7 @@ include __DIR__ . '/includes/header.php';
 
       <div class="row g-4 w-100" data-node-id="68:736">
         <?php foreach ($services as $service): ?>
-          <div class="col-12 col-md-6">
+          <div class="col-12 col-md-6 col-lg-4">
             <article class="service-tile h-100" data-open-modal="<?= htmlspecialchars($service['cta_type'], ENT_QUOTES, 'UTF-8') ?>" role="button" tabindex="0">
               <div class="service-tile-icon">
                 <img src="<?= htmlspecialchars($service['icon_path'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="26" height="26" aria-hidden="true">
@@ -548,32 +519,40 @@ include __DIR__ . '/includes/header.php';
   <!-- Section 4B: RTS Signature Service + School & Graduate Programs -->
   <section class="signature-section" id="signature-service">
     <div class="container-fluid rts-container signature-inner">
-      <div class="signature-card">
-        <span class="signature-pill">RTS Signature Service</span>
-        <h2 class="signature-heading">
-          Don’t Just Choose a Career. Discover the Career That’s Right for You.
-        </h2>
-        <p class="signature-subtitle">
-          A scientific approach to understanding yourself, identifying your potential and planning your future through Scientific Career Assessment &amp; Personalised Career Mapping.
-        </p>
+      <div class="row gy-4 align-items-end justify-content-between">
+        <div class="col-12 col-lg-7">
+          <div class="signature-kicker">
+            <span class="signature-kicker-line" aria-hidden="true"></span>
+            <span>RTS Signature Service</span>
+          </div>
+          <h2 class="section-heading signature-editorial-heading">
+            Don’t Just Choose a Career. Discover the Career That’s Right for You.
+          </h2>
+        </div>
+        <div class="col-12 col-lg-5 signature-lead-col">
+          <p class="signature-subtitle mb-0">
+            A scientific approach to understanding yourself, identifying your potential and planning your future through Scientific Career Assessment &amp; Personalised Career Mapping.
+          </p>
+          <div>
+            <button type="button" class="rts-btn btn-dark" data-open-modal="assessment">
+              <span>Book Your Career Assessment</span>
+              <img src="assets/icons/arrow-right-white.svg" alt="" width="20" height="20" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+      </div>
 
-        <div class="row g-3 mt-1">
-          <?php foreach ($signatureMetrics as $metric): ?>
-            <div class="col-12 col-sm-6">
-              <div class="signature-metric-card h-100">
-                <p class="signature-metric-val"><?= htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8') ?></p>
-                <h3 class="signature-metric-title"><?= htmlspecialchars($metric['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <p class="signature-metric-sub"><?= htmlspecialchars($metric['sub'], ENT_QUOTES, 'UTF-8') ?></p>
-              </div>
+      <div class="row g-0 signature-strip">
+        <?php foreach ($signatureMetrics as $idx => $metric): ?>
+          <div class="col-12 col-sm-6 col-lg-3 signature-strip-col">
+            <div class="signature-strip-item">
+              <span class="signature-step">0<?= $idx + 1 ?></span>
+              <p class="signature-metric-val"><?= htmlspecialchars($metric['value'], ENT_QUOTES, 'UTF-8') ?></p>
+              <h3 class="signature-metric-title"><?= htmlspecialchars($metric['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <p class="signature-metric-sub mb-0"><?= htmlspecialchars($metric['sub'], ENT_QUOTES, 'UTF-8') ?></p>
             </div>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="signature-cta-wrap">
-          <button type="button" class="rts-btn btn-signature" data-open-modal="assessment">
-            Book Your Career Assessment
-          </button>
-        </div>
+          </div>
+        <?php endforeach; ?>
       </div>
 
       <!-- Two Stage-Specific Program Cards -->
@@ -683,7 +662,7 @@ include __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Section 5B: Authentic Student Reviews -->
+  <!-- Section 5B: Authentic Student Reviews (Single-Line Horizontal Scroll) -->
   <section class="testimonials-section" id="reviews">
     <div class="container-fluid rts-container testimonials-inner">
       <div class="testimonials-header">
@@ -695,32 +674,36 @@ include __DIR__ . '/includes/header.php';
           Book a Session with Anandhi Iyer
         </button>
       </div>
+    </div>
 
-      <div class="row g-4">
-        <?php foreach ($testimonials as $review): ?>
-          <div class="col-12 col-md-6 col-lg-4">
-            <article class="testimonial-card h-100">
-              <div class="testimonial-stars" aria-label="<?= (int)$review['rating'] ?> out of 5 stars">
-                <?= str_repeat('&#9733;', max(1, min(5, (int)$review['rating']))) ?>
-              </div>
-              <p class="testimonial-quote">&ldquo;<?= htmlspecialchars($review['quote'], ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
-              <div class="testimonial-author">
-                <div class="testimonial-avatar" aria-hidden="true">
-                  <?= htmlspecialchars(strtoupper(substr($review['client_name'], 0, 1)), ENT_QUOTES, 'UTF-8') ?>
+    <div class="testimonials-marquee">
+      <div class="testimonials-track">
+        <?php for ($set = 0; $set < 2; $set++): ?>
+          <div class="testimonials-group"<?= $set === 1 ? ' aria-hidden="true"' : '' ?>>
+            <?php foreach ($testimonials as $review): ?>
+              <article class="testimonial-card">
+                <div class="testimonial-stars" aria-label="<?= (int)$review['rating'] ?> out of 5 stars">
+                  <?= str_repeat('&#9733;', max(1, min(5, (int)$review['rating']))) ?>
                 </div>
-                <div>
-                  <p class="testimonial-name"><?= htmlspecialchars($review['client_name'], ENT_QUOTES, 'UTF-8') ?></p>
-                  <p class="testimonial-meta">
-                    <?= htmlspecialchars($review['client_role'], ENT_QUOTES, 'UTF-8') ?>
-                    <?php if (!empty($review['company_or_university'])): ?>
-                      &middot; <?= htmlspecialchars($review['company_or_university'], ENT_QUOTES, 'UTF-8') ?>
-                    <?php endif; ?>
-                  </p>
+                <p class="testimonial-quote">&ldquo;<?= htmlspecialchars($review['quote'], ENT_QUOTES, 'UTF-8') ?>&rdquo;</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar" aria-hidden="true">
+                    <?= htmlspecialchars(strtoupper(substr($review['client_name'], 0, 1)), ENT_QUOTES, 'UTF-8') ?>
+                  </div>
+                  <div>
+                    <p class="testimonial-name"><?= htmlspecialchars($review['client_name'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="testimonial-meta">
+                      <?= htmlspecialchars($review['client_role'], ENT_QUOTES, 'UTF-8') ?>
+                      <?php if (!empty($review['company_or_university'])): ?>
+                        &middot; <?= htmlspecialchars($review['company_or_university'], ENT_QUOTES, 'UTF-8') ?>
+                      <?php endif; ?>
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            <?php endforeach; ?>
           </div>
-        <?php endforeach; ?>
+        <?php endfor; ?>
       </div>
     </div>
   </section>
