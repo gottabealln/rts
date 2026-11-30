@@ -275,4 +275,165 @@ document.addEventListener('DOMContentLoaded', () => {
       observer.observe(statsGrid);
     }
   }
+
+  // 4. Techbound-Style Word-by-Word & Slide-Up Scroll Text Reveal
+  (function initTextReveal() {
+    const wordTargetSelectors = [
+      '.section-heading',
+      '.about-eyebrow',
+      '.about-lead',
+      '.solutions-subtitle',
+      '.stats-subtitle',
+      '.faq-subtitle',
+      '.mission-tagline',
+      '.why-panel-title',
+      '.why-panel-lead',
+      '.founder-quote',
+      '.cta-title',
+      '.cta-subtitle',
+      '.contact-form-title',
+    ].join(',');
+
+    document.querySelectorAll(wordTargetSelectors).forEach((el) => {
+      if (el.closest('.hero-section, header, .site-footer, .testimonials-marquee, .logo-strip')) return;
+      if (el.hasAttribute('data-words') || el.hasAttribute('data-animate') || el.classList.contains('is-split')) return;
+
+      const hasChildElements = el.children.length > 0;
+      const wordCount = el.textContent.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+
+      if (!hasChildElements && wordCount > 0 && wordCount <= 45) {
+        el.setAttribute('data-words', '');
+        if (wordCount > 22) {
+          el.style.setProperty('--w-step', '32ms');
+        } else if (wordCount > 10) {
+          el.style.setProperty('--w-step', '42ms');
+        }
+      } else {
+        el.setAttribute('data-animate', 'up');
+      }
+    });
+
+    const slideTargetSelectors = [
+      '.about-body',
+      '.feature-card',
+      '.why-panel',
+      '.why-promise-item',
+      '.service-tile',
+      '.svc-card',
+      '.program-block',
+      '.mission-item',
+      '.founder-card',
+      '.faq-item',
+      '.insight-card',
+      '.contact-info-card',
+      '.contact-form-card',
+    ].join(',');
+
+    document.querySelectorAll(slideTargetSelectors).forEach((el) => {
+      if (el.closest('.hero-section, header, .site-footer, .testimonials-marquee, .logo-strip')) return;
+      if (el.closest('[data-animate]')) return;
+      if (el.hasAttribute('data-animate') || el.hasAttribute('data-words') || el.classList.contains('is-visible')) return;
+      el.setAttribute('data-animate', 'up');
+    });
+
+    // 4a. Word-by-word split & reveal
+    const wordEls = Array.from(document.querySelectorAll('[data-words]')).filter(
+      (el) => !el.classList.contains('is-split')
+    );
+
+    if (wordEls.length) {
+      wordEls.forEach((el) => {
+        const text = el.textContent.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        const words = text.split(' ');
+
+        el.setAttribute('aria-label', text);
+        el.textContent = '';
+
+        words.forEach((word, i) => {
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.setAttribute('aria-hidden', 'true');
+          span.style.setProperty('--i', i);
+          span.textContent = word;
+          el.appendChild(span);
+          if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        });
+
+        el.classList.add('is-split');
+      });
+
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        wordEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const wordIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                wordIO.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        wordEls.forEach((el) => wordIO.observe(el));
+      }
+    }
+
+    // 4b. Slide-up scroll reveal (zero blank-screen delay for above-the-fold items)
+    const items = document.querySelectorAll('[data-animate]');
+    if (items.length) {
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        items.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        const pending = [];
+
+        items.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh + 80) {
+            el.classList.add('is-visible');
+          } else {
+            pending.push(el);
+          }
+        });
+
+        document.documentElement.classList.add('rts-reveal-ready');
+
+        if (pending.length) {
+          const revealIO = new IntersectionObserver(
+            (entries, obs) => {
+              const batch = entries
+                .filter((e) => e.isIntersecting)
+                .map((e) => e.target);
+
+              batch.sort((a, b) =>
+                a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+              );
+
+              batch.forEach((el, i) => {
+                if (!el.style.getPropertyValue('--d')) {
+                  el.style.setProperty('--d', `${Math.min(i * 45, 180)}ms`);
+                }
+                const d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+
+                el.classList.add('is-visible');
+                obs.unobserve(el);
+
+                window.setTimeout(() => {
+                  el.style.setProperty('--d', '0ms');
+                  el.removeAttribute('data-animate');
+                }, d + 520);
+              });
+            },
+            { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+          );
+
+          pending.forEach((el) => revealIO.observe(el));
+        }
+      }
+    }
+  })();
 });

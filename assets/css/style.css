@@ -4228,7 +4228,46 @@ body.intro-done .hero-card::before {
   }
 }
 
+/* ==========================================================================
+   Techbound-Style Word-by-Word & Slide-Up Text Reveal
+   ========================================================================== */
+.is-split .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: calc(var(--i) * var(--w-step, 50ms));
+  will-change: opacity, transform;
+}
+
+.is-split.is-visible .w {
+  opacity: 1;
+  transform: none;
+}
+
+.rts-reveal-ready [data-animate] {
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.rts-reveal-ready [data-animate="up"] {
+  transform: translateY(18px);
+}
+
+.rts-reveal-ready [data-animate].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+  .is-split .w,
+  .rts-reveal-ready [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 
   *,
   *::before,
