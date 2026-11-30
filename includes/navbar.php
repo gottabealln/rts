@@ -1,14 +1,15 @@
 <?php
+$activePage = $activePage ?? 'home';
 $navLinks = [
-    ['label' => 'Home', 'href' => '#home'],
-    ['label' => 'About us', 'href' => '#about'],
-    ['label' => 'Why us', 'href' => '#why-us'],
-    ['label' => 'Services', 'href' => '#services'],
-    ['label' => 'Contact us', 'href' => '#contact'],
+    ['id' => 'home',     'label' => 'Home',       'href' => 'index.php'],
+    ['id' => 'about',    'label' => 'About us',   'href' => 'about.php'],
+    ['id' => 'why-us',   'label' => 'Why us',     'href' => 'why-us.php'],
+    ['id' => 'services', 'label' => 'Services',   'href' => 'services.php'],
+    ['id' => 'contact',  'label' => 'Contact us', 'href' => 'contact.php'],
 ];
 ?>
 <header class="site-header d-flex align-items-center justify-content-between" id="siteHeader" data-node-id="68:520">
-  <a href="#home" class="brand-logo" aria-label="Road To Success Home" data-node-id="68:521">
+  <a href="index.php" class="brand-logo" aria-label="Road To Success Home" data-node-id="68:521">
     <img src="assets/images/rts-logo-white.png" alt="Road To Success Logo" class="logo-white" width="60" height="40">
     <span class="logo-color-wrap">
       <img src="assets/images/rts-logo-color.png" alt="Road To Success Logo" class="logo-color">
@@ -17,7 +18,7 @@ $navLinks = [
 
   <nav class="site-nav" id="siteNav" aria-label="Primary Navigation" data-node-id="68:522">
     <?php foreach ($navLinks as $link): ?>
-      <a href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>" class="nav-link">
+      <a href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>" class="nav-link<?= $activePage === $link['id'] ? ' is-active' : '' ?>">
         <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
       </a>
     <?php endforeach; ?>

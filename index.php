@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config/database.php';
 
+$activePage = 'home';
 $pageTitle = 'Road To Success (RTS) — Scientific Career Assessment & Personalised Career Mapping';
 $pageDescription = 'Road to Success (RTS) — Education & Career Services. Every Dream Begins with a Vision. Every Success with the Right Guidance. Scientific Career Assessment & Personalised Career Mapping.';
 
@@ -376,7 +377,7 @@ include __DIR__ . '/includes/header.php';
     data-node-id="68:546"
   >
     <div class="container-fluid rts-container placed-inner" data-node-id="68:547">
-      <p class="placed-title" data-node-id="68:548">Candidates Placed in</p>
+      <p class="placed-title" data-node-id="68:548">Candidates placed in</p>
       <div class="logo-strip" data-node-id="68:549">
         <div class="logo-track">
           <?php for ($set = 0; $set < 2; $set++): ?>
@@ -414,7 +415,7 @@ include __DIR__ . '/includes/header.php';
           <p data-node-id="68:593">
             Through Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.
           </p>
-          <a href="#mission" class="about-link" data-node-id="68:594">
+          <a href="about.php" class="about-link" data-node-id="68:594">
             <span>About us</span>
             <img src="assets/icons/arrow-right-dark.svg" alt="" width="20" height="20" aria-hidden="true">
           </a>
@@ -750,7 +751,7 @@ include __DIR__ . '/includes/header.php';
         <h2 class="section-heading insights-heading" data-node-id="68:915">
           Insights That Empower Careers &amp; Businesses
         </h2>
-        <a href="#insights" class="rts-btn btn-outline-dark" data-node-id="68:916">
+        <a href="insights.php" class="rts-btn btn-outline-dark" data-node-id="68:916">
           View all insights
         </a>
       </div>

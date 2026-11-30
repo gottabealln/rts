@@ -22,17 +22,18 @@ if (function_exists('getSiteSettings')) {
 }
 
 $footerServices = [
-    ['label' => 'Career Assessment & Mapping', 'href' => '#services'],
-    ['label' => 'Overseas Education', 'href' => '#services'],
-    ['label' => 'IELTS Training', 'href' => '#services'],
-    ['label' => 'Higher Education Guidance', 'href' => '#services'],
+    ['label' => 'Career Assessment & Mapping', 'href' => 'services.php'],
+    ['label' => 'Overseas Education', 'href' => 'services.php'],
+    ['label' => 'IELTS Training', 'href' => 'services.php'],
+    ['label' => 'Higher Education Guidance', 'href' => 'services.php'],
 ];
 
 $footerCompany = [
-    ['label' => 'Home', 'href' => '#home'],
-    ['label' => 'About us', 'href' => '#about'],
-    ['label' => 'Services', 'href' => '#services'],
-    ['label' => 'Contact us', 'href' => '#contact'],
+    ['label' => 'Home', 'href' => 'index.php'],
+    ['label' => 'About us', 'href' => 'about.php'],
+    ['label' => 'Why us', 'href' => 'why-us.php'],
+    ['label' => 'Insights', 'href' => 'insights.php'],
+    ['label' => 'Contact us', 'href' => 'contact.php'],
 ];
 
 $socialLinks = [

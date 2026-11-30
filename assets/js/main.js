@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.add('intro-active');
         window.setTimeout(() => {
           document.body.classList.add('intro-done');
-        }, 1300);
+        }, 2400);
       });
     });
   }
@@ -149,6 +149,49 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (err) {
         if (formFeedback) {
           formFeedback.textContent = 'Network error. Please try again.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // 2B. Standalone Contact Page Form
+  const contactPageForm = document.getElementById('contactPageForm');
+  const cpFeedback = document.getElementById('cpFeedback');
+
+  if (contactPageForm) {
+    contactPageForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = contactPageForm.querySelector('button[type="submit"]');
+      const payload = {
+        inquiry_type: contactPageForm.querySelector('#cpType')?.value || 'contact',
+        name: (contactPageForm.querySelector('#cpName')?.value || '').trim(),
+        email: (contactPageForm.querySelector('#cpEmail')?.value || '').trim(),
+        phone: (contactPageForm.querySelector('#cpPhone')?.value || '').trim(),
+        stage: contactPageForm.querySelector('#cpStage')?.value || 'student',
+        message: (contactPageForm.querySelector('#cpMessage')?.value || '').trim(),
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (cpFeedback) cpFeedback.textContent = 'Submitting...';
+
+      try {
+        const res = await fetch('api/submit-lead.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (cpFeedback) {
+          cpFeedback.textContent = data.message || (data.success ? 'Thank you! Your enquiry has been submitted.' : 'Could not submit enquiry.');
+        }
+        if (data.success) {
+          contactPageForm.reset();
+        }
+      } catch (err) {
+        if (cpFeedback) {
+          cpFeedback.textContent = 'Network error. Please try again.';
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
