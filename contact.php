@@ -85,7 +85,7 @@ include __DIR__ . '/includes/navbar.php';
               </div>
               <div>
                 <p class="contact-info-label mb-0">Counselling Hours</p>
-                <p class="contact-info-val mb-0">Mon – Sun · 9:00 AM to 6:00 PM (In-person &amp; Video)</p>
+                <p class="contact-info-val mb-0">Mon – Sat · 9:00 AM to 6:00 PM </p>
               </div>
             </div>
           </div>

@@ -18,7 +18,7 @@ $defaultInsights = [
         'published_at'   => '2026-11-10',
         'author'         => 'Anandhi Iyer',
         'title'          => 'How Scientific Career Assessment Helps Students Choose the Right Stream After Class 10.',
-        'excerpt'        => 'Moving beyond guesswork: how 5-dimensional psychometric profiling aligns personality, interests, and aptitude with a 15-year career roadmap.',
+        'excerpt'        => 'Moving beyond guesswork: how 5-dimensional scientific career assessment aligns personality, interests, and aptitude with a 15-year career roadmap.',
     ],
     [
         'featured_image' => 'assets/images/insight-card.png',

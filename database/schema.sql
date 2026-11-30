@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `testimonials` (
   KEY `idx_testimonials_status_order` (`status`, `display_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 3. Services & Psychometric Assessments
+-- 3. Services & Scientific Career Assessments
 CREATE TABLE IF NOT EXISTS `services` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(160) NOT NULL,

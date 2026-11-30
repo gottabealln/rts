@@ -5,20 +5,37 @@ $activePage = 'why-us';
 $pageTitle = 'Why Choose RTS — Road To Success';
 $pageDescription = 'Discover why students and working professionals trust Road to Success (RTS) for Scientific Career Assessment & Personalised Career Mapping and global admissions.';
 
-$studentReasons = [
-    ['title' => 'Career Clarity', 'desc' => 'Discover interests, aptitude and strengths to make informed career choices.'],
-    ['title' => 'Right Academic Choices', 'desc' => 'Choose the right subjects, streams, courses and colleges for your future.'],
-    ['title' => 'Global Education Opportunities', 'desc' => 'Explore international universities and suitable study destinations.'],
-    ['title' => 'Admission & Application Support', 'desc' => 'Get guidance through university applications and admission processes.'],
-    ['title' => 'Personalised Student Guidance', 'desc' => 'Make important education and career decisions with clarity and confidence.'],
-];
-
-$rtsDifferent = [
-    ['title' => 'Personalised Approach', 'desc' => 'Every student is unique. Our guidance considers individual interests, abilities and aspirations.'],
-    ['title' => 'Beyond Just Admissions', 'desc' => 'We guide students from career discovery to higher education and future opportunities.'],
-    ['title' => 'India & Global Pathways', 'desc' => 'Explore educational opportunities locally and internationally with informed guidance.'],
-    ['title' => 'End-to-End Support', 'desc' => 'From university selection and applications to visa guidance and pre-departure support.'],
-    ['title' => 'A Long-Term Guidance Partner', 'desc' => 'Support for students at every important academic and career transition.'],
+$comparisonRows = [
+    [
+        'dimension'  => 'Who It’s For',
+        'assessment' => 'School students (Classes 8–12), college undergraduates, and working professionals seeking clear direction.',
+        'overseas'   => 'Undergraduate, Master’s, and international study aspirants applying to global universities.',
+    ],
+    [
+        'dimension'  => 'Core Tools & Ecosystem',
+        'assessment' => '5-Dimensional Scientific Career Assessment, Career Suitability analysis, Career Library, Student Dashboard & Career Lab.',
+        'overseas'   => 'In-depth profile evaluation, country-course fit analysis, and curated European & global university shortlisting.',
+    ],
+    [
+        'dimension'  => 'Key Deliverables',
+        'assessment' => '22+ page personalised career report, stream/course mapping, Career Boosters, and a structured 15-year career roadmap.',
+        'overseas'   => 'Shortlisted university matrix, SOP & LOR review, application documentation support, and scholarship strategy.',
+    ],
+    [
+        'dimension'  => 'Test & Readiness Support',
+        'assessment' => 'Strengths, aptitude, motivators, learning-style insights, and recommended skill-building plan.',
+        'overseas'   => 'Structured IELTS preparation, interview readiness, financial planning, and pre-departure orientation.',
+    ],
+    [
+        'dimension'  => 'Counselling & Credentials',
+        'assessment' => 'One-to-one report interpretation with Anandhi Iyer — CCA (Certified Career Analyst).',
+        'overseas'   => 'End-to-end admissions & visa mentorship with Anandhi Iyer — CCCIS (Certified Career Counsellor of International Studies), ACCPH-UK.',
+    ],
+    [
+        'dimension'  => 'Final Outcome',
+        'assessment' => 'Complete clarity on the right subjects, streams, degrees, and long-term career pathways.',
+        'overseas'   => 'Confident international admissions, smooth visa processing, and readiness for life at top global universities.',
+    ],
 ];
 
 $defaultTestimonials = [
@@ -102,14 +119,14 @@ include __DIR__ . '/includes/navbar.php';
           <div class="why-promise-item h-100">
             <span class="why-promise-label">Methodology</span>
             <h4>Scientific &amp; Unbiased</h4>
-            <p class="mb-0">Recommendations grounded in psychometric insight and academic fit—never one-size-fits-all tie-ups.</p>
+            <p class="mb-0">Recommendations grounded in scientific career assessment and academic fit—never one-size-fits-all tie-ups.</p>
           </div>
         </div>
         <div class="col-12 col-md-4">
           <div class="why-promise-item h-100">
             <span class="why-promise-label">Credentials</span>
             <h4>20+ Years of Experience</h4>
-            <p class="mb-0">Led by Anandhi Iyer (CCA &amp; CCCIS certified), with deep expertise in Indian and European/global admissions.</p>
+            <p class="mb-0">Led by Anandhi Iyer — CCA (Certified Career Analyst) &amp; CCCIS (Certified Career Counsellor of International Studies), with deep expertise in Indian and European/global admissions.</p>
           </div>
         </div>
         <div class="col-12 col-md-4">

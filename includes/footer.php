@@ -77,7 +77,7 @@ $socialLinks = [
         <div class="col-12 col-lg-4" data-node-id="68:967">
           <div class="footer-brand">
             <a href="#home" class="footer-logo-wrap" aria-label="Road To Success Home" data-node-id="68:968">
-              <img src="assets/images/rts-logo-color.png" alt="Road To Success Logo" class="footer-logo-img">
+              <img src="assets/images/rts-logo-color.png?v=2" alt="Road To Success — Education and Career Services" class="footer-logo-img">
             </a>
             <p class="footer-desc mb-0" data-node-id="68:969">
               Empowering Aspirations. Creating Pathways. Shaping Futures. We guide students and professionals through Scientific Career Assessment &amp; Personalised Career Mapping and global university admissions.

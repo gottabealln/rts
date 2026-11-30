@@ -314,6 +314,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const slideTargetSelectors = [
+      '.about-story-media',
+      '.about-manifesto-card',
+      '.about-pillar-card',
+      '.about-step-card',
+      '.about-audience-item',
+      '.about-reach-card',
       '.about-body',
       '.feature-card',
       '.why-panel',

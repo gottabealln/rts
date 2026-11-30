@@ -18,7 +18,7 @@ INSERT INTO `blogs` (`title`, `slug`, `excerpt`, `content`, `author`, `featured_
   'Federal Court Strikes Down the F-1 Duration of Status.',
   'federal-court-strikes-down-f1-duration-of-status-2',
   'On November 16, 2026, a federal judge in Boston struck down the rule that wou..',
-  'Understanding how psychometric profiling and structured career planning help international graduates navigate changing visa and employment landscapes with confidence.',
+  'Understanding how scientific career assessment and structured career planning help international graduates navigate changing visa and employment landscapes with confidence.',
   'Mishika Khandelwal',
   'assets/images/insight-card.png',
   '2026-11-17',
@@ -114,7 +114,7 @@ INSERT INTO `services` (`title`, `slug`, `description`, `icon_path`, `cta_label`
 ('IELTS Training', 'ielts-training', 'Build your English proficiency with structured IELTS preparation, expert guidance and practice sessions.', 'assets/icons/puzzle.svg', 'Know More', 'counselling', 3, 1),
 ('College & Higher Education Guidance', 'college-higher-education', 'Navigate undergraduate and higher education choices with clarity, confidence and personalised support.', 'assets/icons/target-bullseye.svg', 'Know More', 'counselling', 4, 1),
 ('Professional Upskilling', 'professional-upskilling', 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.', 'assets/icons/job-share-dark.svg', 'Know More', 'counselling', 5, 1),
-('Free Career Consultation', 'free-career-consultation', 'Not sure where to begin? Connect with our guidance team to discuss your educational and career goals.', 'assets/icons/phone.svg', 'Book a Consultation', 'counselling', 6, 1)
+('Online Degrees', 'online-degrees', 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from reputed universities—matched to your career goals and schedule.', 'assets/icons/puzzle.svg', 'Explore Online Degrees', 'counselling', 6, 1)
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `description` = VALUES(`description`), `cta_label` = VALUES(`cta_label`);
 
 -- Seed FAQs (7 items, #2 open by default)

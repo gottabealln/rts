@@ -24,7 +24,7 @@ $universities = [
 $aboutCards = [
     [
         'title' => 'Scientific Career Assessment & Personalised Career Mapping',
-        'desc'  => 'Data-backed psychometric profiling that aligns your strengths, aptitude, and long-term ambitions.',
+        'desc'  => 'Data-backed scientific career assessment that aligns your strengths, aptitude, and long-term ambitions.',
     ],
     [
         'title' => 'Direction, Not Just Courses',
@@ -123,10 +123,10 @@ $defaultServices = [
         'cta_type'    => 'counselling',
     ],
     [
-        'title'       => 'Free Career Consultation',
-        'description' => 'Not sure where to begin? Connect with our guidance team to discuss your educational and career goals.',
-        'icon_path'   => 'assets/icons/phone.svg',
-        'cta_label'   => 'Book a Consultation',
+        'title'       => 'Online Degrees',
+        'description' => 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from reputed universities—matched to your career goals and schedule.',
+        'icon_path'   => 'assets/icons/puzzle.svg',
+        'cta_label'   => 'Explore Online Degrees',
         'cta_type'    => 'counselling',
     ],
 ];
@@ -145,7 +145,7 @@ $signatureMetrics = [
 
 $schoolProgramItems = [
     [
-        'title' => 'Scientific Psychometric Assessment',
+        'title' => 'Scientific Career Assessment',
         'desc'  => 'Assess five key dimensions: Personality, Career Interests, Career Motivators, Learning Styles, and Skills & Abilities.',
     ],
     [
@@ -168,7 +168,7 @@ $schoolProgramItems = [
 
 $graduateProgramItems = [
     [
-        'title' => 'Advanced Psychometric Assessment',
+        'title' => 'Advanced Scientific Career Assessment',
         'desc'  => 'Evaluate personality, interests, motivators, learning styles, skills and abilities, along with Emotional Quotient (EQ).',
     ],
     [
@@ -266,7 +266,7 @@ $testimonials = dbFetchAllOrFallback(
 $defaultFaqs = [
     [
         'question'        => 'What is included in Scientific Career Assessment & Personalised Career Mapping?',
-        'answer'          => 'Our 5-dimensional psychometric assessment evaluates your interests, aptitude, personality, and work values—paired with a 22+ page career report and one-on-one personalised counselling to map out the best academic and career pathways.',
+        'answer'          => 'Our 5-dimensional scientific career assessment evaluates your interests, aptitude, personality, and work values—paired with a 22+ page career report and one-on-one personalised counselling to map out the best academic and career pathways.',
         'is_open_default' => 0,
     ],
     [
@@ -339,9 +339,9 @@ include __DIR__ . '/includes/header.php';
               <button type="button" class="rts-btn btn-dark" data-open-modal="counselling" data-node-id="68:540">
                 Book Appointment
               </button>
-              <button type="button" class="rts-btn btn-outline-white" data-open-modal="assessment" data-node-id="68:542">
-                Request a Call Back
-              </button>
+              <a href="services.php" class="rts-btn btn-outline-white" data-node-id="68:542">
+                Our Services
+              </a>
             </div>
           </div>
 
@@ -401,20 +401,47 @@ include __DIR__ . '/includes/header.php';
   <!-- Section 2B: So, What is Road to Success? -->
   <section class="about-section" id="about" data-node-id="68:586">
     <div class="container-fluid rts-container about-inner" data-node-id="68:587">
-      <div class="row gy-4 align-items-start" data-node-id="68:588">
+      <div class="row gy-4 align-items-lg-center" data-node-id="68:588">
         <div class="col-12 col-lg-6" data-node-id="68:589">
           <h2 class="section-heading" data-node-id="68:590">
-            <span>So, What is</span>
-            <span>Road to Success?</span>
+            <span>Let's Break The Ice,</span>
+            <span>Shall We?</span>
           </h2>
+          <figure class="about-story-media mb-0">
+            <div class="about-story-img-wrap">
+              <img
+                src="assets/images/about-counselling.jpg?v=2"
+                alt="One-to-one career and study-abroad counselling session at Road to Success (RTS)"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="about-story-caption">
+              <span class="about-story-dot" aria-hidden="true"></span>
+              <span>One-to-One Career Counselling &middot; India &amp; Global Pathways</span>
+            </figcaption>
+          </figure>
         </div>
         <div class="col-12 col-lg-6 about-desc-col" data-node-id="68:591">
           <p data-node-id="68:592">
             Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future. With so many choices in India and overseas, we bring personalised guidance, so you decide with clarity, not confusion.
           </p>
           <p data-node-id="68:593">
-            Through Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.
+            Through our 5-Dimensional Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.
           </p>
+          <div class="about-highlights">
+            <div class="about-highlight-item">
+              <span class="about-highlight-val">20+ Years</span>
+              <span class="about-highlight-lbl">Counselling Experience</span>
+            </div>
+            <div class="about-highlight-item">
+              <span class="about-highlight-val">5-Dimensional</span>
+              <span class="about-highlight-lbl">Scientific Assessment</span>
+            </div>
+            <div class="about-highlight-item">
+              <span class="about-highlight-val">12+ Countries</span>
+              <span class="about-highlight-lbl">India &amp; Global Admissions</span>
+            </div>
+          </div>
           <a href="about.php" class="about-link" data-node-id="68:594">
             <span>About us</span>
             <img src="assets/icons/arrow-right-dark.svg" alt="" width="20" height="20" aria-hidden="true">
@@ -447,7 +474,57 @@ include __DIR__ . '/includes/header.php';
         Why Students &amp; Professionals Choose RTS
       </h2>
 
-      <?php include __DIR__ . '/includes/why-comparison.php'; ?>
+      <div class="row g-4 justify-content-center w-100" data-node-id="68:630">
+        <!-- Light Card -->
+        <div class="col-12 col-lg-6 col-xl-5">
+          <div class="comparison-card comparison-card-light h-100" data-node-id="68:631">
+            <div class="comparison-card-header" data-node-id="68:632">
+              <h3 class="comparison-title" data-node-id="68:633">For Students</h3>
+              <div class="comparison-divider" data-node-id="68:634">
+                <img src="assets/icons/divider-dark.svg" alt="" aria-hidden="true">
+              </div>
+            </div>
+            <div class="comparison-list" data-node-id="68:635">
+              <?php foreach ($studentReasons as $item): ?>
+                <div class="comparison-item">
+                  <div class="icon-box-40 icon-box-40-dark">
+                    <img src="assets/icons/job-share-dark.svg" alt="" width="22" height="21" aria-hidden="true">
+                  </div>
+                  <div class="comparison-item-text">
+                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
+                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gradient Card -->
+        <div class="col-12 col-lg-6 col-xl-5">
+          <div class="comparison-card comparison-card-gradient h-100" data-node-id="68:681">
+            <div class="comparison-card-header" data-node-id="68:682">
+              <h3 class="comparison-title" data-node-id="68:683">What Makes RTS Different</h3>
+              <div class="comparison-divider" data-node-id="68:684">
+                <img src="assets/icons/divider-light.svg" alt="" aria-hidden="true">
+              </div>
+            </div>
+            <div class="comparison-list" data-node-id="68:685">
+              <?php foreach ($rtsDifferent as $item): ?>
+                <div class="comparison-item">
+                  <div class="icon-box-40 icon-box-40-light">
+                    <img src="assets/icons/job-share-light.svg" alt="" width="22" height="21" aria-hidden="true">
+                  </div>
+                  <div class="comparison-item-text">
+                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
+                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="section-cta-wrap">
         <a href="why-us.php" class="rts-btn btn-dark">

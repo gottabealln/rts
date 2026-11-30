@@ -3,44 +3,84 @@ require_once __DIR__ . '/config/database.php';
 
 $activePage = 'about';
 $pageTitle = 'About Us — Road To Success (RTS)';
-$pageDescription = 'Learn about Road to Success (RTS) — Education & Career Services led by certified career counsellor Anandhi Iyer.';
+$pageDescription = 'Learn about Road to Success (RTS) — an independent education and career advisory led by certified career counsellor Anandhi Iyer with 20+ years of experience.';
 
-$aboutCards = [
+$principles = [
     [
-        'title' => 'Scientific Career Assessment & Personalised Career Mapping',
-        'desc'  => 'Data-backed psychometric profiling that aligns your strengths, aptitude, and long-term ambitions.',
+        'num'   => '01',
+        'title' => 'Student-First, Always Unbiased',
+        'desc'  => 'Every recommendation is driven strictly by your strengths, goals, and academic profile—never generic tie-ups or pressure.',
     ],
     [
-        'title' => 'Direction, Not Just Courses',
-        'desc'  => 'We understand you first, then help you evaluate suitable academic and career pathways.',
+        'num'   => '02',
+        'title' => 'Science Before Shortlisting',
+        'desc'  => 'We begin with 5-Dimensional Scientific Career Assessment & Personalised Career Mapping so choices rest on clarity, not guesswork.',
     ],
     [
-        'title' => 'Indian & Global Admissions',
-        'desc'  => 'Structured shortlisting for top universities in India, UK, USA, Canada, Australia, and Europe.',
+        'num'   => '03',
+        'title' => 'European & Global Depth',
+        'desc'  => 'Specialised guidance for leading public and private universities across Europe, the UK, USA, Canada, Australia, and India.',
     ],
     [
-        'title' => 'End-to-End Application & Visa Support',
-        'desc'  => 'Personalised SOP guidance, scholarship strategy, and step-by-step visa mentorship.',
+        'num'   => '04',
+        'title' => 'Guidance Across Milestones',
+        'desc'  => 'From Class 8–12 stream decisions to Master’s admissions and mid-career pivots, RTS stays beside you as a long-term partner.',
     ],
 ];
 
-$missionItems = [
+$methodologySteps = [
     [
-        'badge' => 'Our Vision',
-        'text'  => 'To connect aspirations with opportunities and empower individuals to pursue fulfilling futures.',
+        'step'  => '01',
+        'phase' => 'Listen',
+        'title' => 'Discovery & Goal Mapping',
+        'desc'  => 'We start with an unhurried conversation about your academic record, personal interests, budget priorities, and long-term ambitions.',
     ],
     [
-        'badge' => 'Our Mission',
-        'text'  => 'To enable informed education and career choices by aligning individual interests, abilities and ambitions with the right opportunities.',
+        'step'  => '02',
+        'phase' => 'Understand',
+        'title' => '5-Dimensional Scientific Assessment',
+        'desc'  => 'Evaluate personality, career interests, motivators, learning style, and skills through a structured scientific assessment and 22+ page report.',
     ],
     [
-        'badge' => 'Our Commitment',
-        'text'  => 'Personalised, transparent and responsible guidance built on trust and integrity.',
+        'step'  => '03',
+        'phase' => 'Guide',
+        'title' => 'Roadmap & University Shortlisting',
+        'desc'  => 'Translate insights into a realistic 15-year roadmap—matching streams, degrees, courses, and top universities in India and overseas.',
     ],
     [
-        'badge' => 'Our Approach',
-        'text'  => 'Listen. Understand. Guide. Empower.',
+        'step'  => '04',
+        'phase' => 'Empower',
+        'title' => 'Applications, IELTS & Arrival',
+        'desc'  => 'Navigate SOPs, LORs, scholarships, IELTS readiness, visa documentation, and pre-departure preparation with calm, hands-on support.',
     ],
+];
+
+$audiences = [
+    [
+        'stage' => 'Classes 8–12',
+        'title' => 'School Students',
+        'desc'  => 'Subject and stream selection, early career discovery, and a clear 15-year academic roadmap.',
+    ],
+    [
+        'stage' => 'Undergraduates',
+        'title' => 'College Students & Recent Graduates',
+        'desc'  => 'Course-specific career mapping, postgraduate planning, and top Indian & international degree selection.',
+    ],
+    [
+        'stage' => 'Global Aspirants',
+        'title' => 'Study-Abroad Candidates',
+        'desc'  => 'End-to-end admissions mentoring for Europe, UK, USA, Canada, Australia, New Zealand, and Singapore.',
+    ],
+    [
+        'stage' => 'Career Growth',
+        'title' => 'Working Professionals',
+        'desc'  => 'Strategic career transitions, flexible online degrees, and upskilling aligned with global job markets.',
+    ],
+];
+
+$destinations = [
+    'United Kingdom', 'Germany & Europe', 'United States', 'Canada',
+    'Australia', 'Ireland', 'New Zealand', 'Singapore', 'India (Premier Institutions)',
 ];
 
 $defaultStats = [
@@ -60,21 +100,21 @@ include __DIR__ . '/includes/navbar.php';
 ?>
 
 <main>
-  <!-- Subpage Hero -->
+  <!-- Subpage Hero (Homepage Slate-to-Amber Gradient & Wave) -->
   <section class="hero-section page-hero-section" id="home">
     <div class="hero-card page-hero-card">
       <div class="hero-inner page-hero-inner">
         <div class="site-header-spacer" aria-hidden="true"></div>
         <div class="page-hero-content">
           <div class="hero-badge">
-            <span>ROAD TO SUCCESS | ABOUT US</span>
+            <span>ABOUT ROAD TO SUCCESS</span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-line-mask"><span class="hero-line">Empowering Aspirations.</span></span>
-            <span class="hero-line-mask"><span class="hero-line">Creating Pathways. Shaping Futures.</span></span>
+            <span class="hero-line-mask"><span class="hero-line">Two Decades of Turning</span></span>
+            <span class="hero-line-mask"><span class="hero-line">Aspirations into Direction.</span></span>
           </h1>
           <p class="hero-subtitle mb-0">
-            Road to Success (RTS) is an education and career guidance service committed to helping students and professionals make informed decisions about their future.
+            Founded by Anandhi Iyer, Road to Success (RTS) is an independent career and higher-education advisory helping students and professionals navigate India and global study pathways with clarity.
           </p>
         </div>
       </div>
@@ -92,51 +132,60 @@ include __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <!-- About Story -->
-  <section class="about-section">
-    <div class="container-fluid rts-container about-inner">
-      <div class="row gy-4 align-items-start">
-        <div class="col-12 col-lg-6">
-          <h2 class="section-heading">
-            <span>So, What is</span>
-            <span>Road to Success?</span>
-          </h2>
-        </div>
-        <div class="col-12 col-lg-6 about-desc-col">
-          <p>
-            Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future.
-          </p>
-          <p>
-            Through Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and education guidance, we help individuals identify their strengths, explore suitable academic and career pathways, and make confident choices.
-          </p>
-          <p>
-            From career planning and course selection to Indian and international university admissions, we provide personalised guidance and end-to-end support at every important stage of the educational journey.
-          </p>
-          <button type="button" class="rts-btn btn-dark mt-2" data-open-modal="counselling">
-            Book a Consultation with Anandhi Iyer
-          </button>
-        </div>
-      </div>
-
-      <div class="row g-4">
-        <?php foreach ($aboutCards as $card): ?>
-          <div class="col-12 col-sm-6 col-xl-3">
-            <article class="feature-card h-100">
-              <div class="icon-box-60">
-                <img src="assets/icons/target-bullseye.svg" alt="" width="32" height="32" aria-hidden="true">
-              </div>
-              <div class="feature-card-body">
-                <h3 class="card-title"><?= htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-                <p class="card-desc"><?= htmlspecialchars($card['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-              </div>
-            </article>
+  <!-- Section 1: Our Story & Core Principles -->
+  <section class="about-story-band">
+    <div class="container-fluid rts-container">
+      <div class="row g-5 align-items-stretch">
+        <!-- Left: Heading + Signature Slate-to-Amber Manifesto Card -->
+        <div class="col-12 col-lg-5 d-flex flex-column justify-content-between gap-4">
+          <div>
+            <p class="about-eyebrow">Our Story</p>
+            <h2 class="section-heading mb-3">
+              <span>Why Road to</span>
+              <span>Success Exists</span>
+            </h2>
+            <p class="about-story-lead mb-0">
+              Choosing a stream, degree, or study destination shouldn’t feel like a gamble. RTS was created to replace guesswork with structured, honest, student-centred mentorship.
+            </p>
           </div>
-        <?php endforeach; ?>
+
+          <div class="about-manifesto-card">
+            <span class="about-manifesto-tag">Our Founding Belief</span>
+            <p class="about-manifesto-quote">
+              &ldquo;Most students don’t lack potential—they lack unbiased, structured clarity at the exact moment decisions matter most.&rdquo;
+            </p>
+            <div class="about-manifesto-meta">
+              <div>
+                <span class="about-manifesto-val">20+ Years</span>
+                <span class="about-manifesto-lbl">Counselling Practice</span>
+              </div>
+              <div>
+                <span class="about-manifesto-val">India &amp; Global</span>
+                <span class="about-manifesto-lbl">Trivandrum &middot; Nagercoil &middot; Online</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 4 Core Principles Grid (Mint Cards) -->
+        <div class="col-12 col-lg-7">
+          <div class="row g-4 h-100">
+            <?php foreach ($principles as $item): ?>
+              <div class="col-12 col-sm-6">
+                <article class="about-pillar-card h-100">
+                  <span class="about-pillar-num"><?= htmlspecialchars($item['num'], ENT_QUOTES, 'UTF-8') ?></span>
+                  <h3 class="about-pillar-title"><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                  <p class="about-pillar-desc mb-0"><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+                </article>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Meet Our Founder & Lead Career Counsellor -->
+  <!-- Section 2: Meet Our Founder — Anandhi Iyer -->
   <section class="founder-section" id="founder">
     <div class="container-fluid rts-container">
       <div class="founder-card">
@@ -163,7 +212,14 @@ include __DIR__ . '/includes/navbar.php';
                 </div>
                 <div class="founder-meta-item">
                   <span class="founder-meta-label">Certifications</span>
-                  <span class="founder-meta-value">CCA &middot; CCCIS (International Studies)</span>
+                  <div class="founder-cert-badges">
+                    <div class="founder-cert-badge">
+                      <img src="assets/images/certifications/cca.png" alt="CCA — Certified Career Analyst" loading="lazy">
+                    </div>
+                    <div class="founder-cert-badge">
+                      <img src="assets/images/certifications/cccis-1.png" alt="CCCIS — Certified Career Counsellor for International Studies" loading="lazy">
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -180,7 +236,7 @@ include __DIR__ . '/includes/navbar.php';
                 I am an Education and Career Consultant and Counsellor with over two decades of professional experience in guiding students and young professionals through important educational and career decisions, including mentoring students for higher education across European and leading global universities.
               </p>
               <p>
-                I believe every individual has the potential to create a meaningful future when given the right guidance, opportunity, and encouragement. Through Road To Success (RTS) – Education &amp; Career Services, I bring together Scientific Career Assessment &amp; Personalised Career Mapping, career counselling, and higher education application assistance in India and abroad.
+                I believe every individual has the potential to create a meaningful future when given the right guidance, opportunity, and encouragement. Through Road To Success (RTS) – Education &amp; Career Services, I bring together 5-Dimensional Scientific Career Assessment &amp; Personalised Career Mapping, career counselling, and higher education application assistance in India and abroad.
               </p>
               <p>
                 My mission is to create a professional, welcoming space where students and professionals can ask questions freely, make informed decisions, and move forward with confidence from their dreams and aspirations toward purposeful educational and career pathways.
@@ -203,50 +259,94 @@ include __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <!-- Mission & Values -->
-  <section class="mission-section" id="mission">
-    <div class="container-fluid rts-container mission-inner">
-      <div class="row g-5 align-items-center justify-content-between w-100">
-        <div class="col-12 col-lg-7">
-          <h2 class="section-heading mb-4">Our Mission &amp; Values</h2>
-          <div class="mission-list">
-            <?php foreach ($missionItems as $item): ?>
-              <div class="mission-item">
-                <span class="mission-badge"><?= htmlspecialchars($item['badge'], ENT_QUOTES, 'UTF-8') ?></span>
-                <p class="mission-item-text"><?= htmlspecialchars($item['text'], ENT_QUOTES, 'UTF-8') ?></p>
+  <!-- Section 3: The 4-Step RTS Method (Homepage Forest-Black-Forest Gradient Band) -->
+  <section class="solutions-section about-method-section" id="methodology">
+    <div class="container-fluid rts-container solutions-inner">
+      <div class="solutions-header">
+        <span class="about-method-pill">OUR METHODOLOGY</span>
+        <h2 class="section-heading section-heading-center solutions-heading">
+          Listen. Understand. Guide. Empower.
+        </h2>
+        <p class="solutions-subtitle">
+          Every student’s journey at RTS follows four structured stages—turning uncertainty into a clear, actionable academic and career plan.
+        </p>
+      </div>
+
+      <div class="row g-4 w-100">
+        <?php foreach ($methodologySteps as $step): ?>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <article class="about-step-card h-100">
+              <div class="about-step-top">
+                <span class="about-step-num"><?= htmlspecialchars($step['step'], ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="about-step-phase"><?= htmlspecialchars($step['phase'], ENT_QUOTES, 'UTF-8') ?></span>
+              </div>
+              <h3 class="about-step-title"><?= htmlspecialchars($step['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <p class="about-step-desc mb-0"><?= htmlspecialchars($step['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+            </article>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+      <div class="section-cta-wrap">
+        <a href="services.php" class="rts-btn btn-white">
+          <span>Explore Our Services</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Who We Serve & Global Reach -->
+  <section class="about-reach-section" id="reach">
+    <div class="container-fluid rts-container">
+      <div class="row g-5 align-items-stretch">
+        <!-- Left: Who We Work With -->
+        <div class="col-12 col-lg-6">
+          <p class="about-eyebrow">Who We Work With</p>
+          <h2 class="section-heading mb-4">Guidance Built for Every Stage</h2>
+          <div class="about-audience-list">
+            <?php foreach ($audiences as $aud): ?>
+              <div class="about-audience-item">
+                <span class="about-audience-badge"><?= htmlspecialchars($aud['stage'], ENT_QUOTES, 'UTF-8') ?></span>
+                <div>
+                  <h3 class="about-audience-title"><?= htmlspecialchars($aud['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                  <p class="about-audience-desc mb-0"><?= htmlspecialchars($aud['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+                </div>
               </div>
             <?php endforeach; ?>
           </div>
         </div>
-        <div class="col-12 col-lg-5 d-flex justify-content-center">
-          <div class="mission-media-col">
-            <div class="mission-media-bg"></div>
-            <div class="mission-media-img-wrap">
-              <img src="assets/images/mission-graduate.png?v=2" alt="Smiling graduate with diploma giving thumbs up" class="mission-media-img">
+
+        <!-- Right: Global Reach + Live Count-Up Stats -->
+        <div class="col-12 col-lg-6">
+          <div class="about-reach-card h-100">
+            <div>
+              <p class="about-eyebrow">Global Footprint</p>
+              <h3 class="about-reach-heading mb-3">Study Destinations &amp; Track Record</h3>
+              <p class="about-reach-sub mb-4">
+                From premier Indian institutions to top-ranked universities across Europe, North America, the UK, and Asia-Pacific, we guide students toward the right academic fit.
+              </p>
+              <div class="about-dest-tags">
+                <?php foreach ($destinations as $dest): ?>
+                  <span class="about-dest-tag"><?= htmlspecialchars($dest, ENT_QUOTES, 'UTF-8') ?></span>
+                <?php endforeach; ?>
+              </div>
+            </div>
+
+            <div class="row g-3 stats-grid about-reach-stats">
+              <?php foreach ($stats as $stat): ?>
+                <div class="col-6">
+                  <div class="about-mini-stat h-100">
+                    <p class="stat-value mb-1"><?= htmlspecialchars($stat['stat_value'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="about-mini-stat-lbl mb-0"><?= htmlspecialchars($stat['stat_label'], ENT_QUOTES, 'UTF-8') ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
             </div>
           </div>
         </div>
-      </div>
-      <p class="mission-tagline">From Dreams to Degree. From Aspirations to Achievement.</p>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="stats-section">
-    <div class="container-fluid rts-container stats-inner">
-      <div class="stats-header">
-        <h2 class="section-heading section-heading-center">Success Since Our Establishment</h2>
-        <p class="stats-subtitle">Trusted by students &amp; working professionals across the globe</p>
-      </div>
-      <div class="row g-4 w-100 stats-grid">
-        <?php foreach ($stats as $stat): ?>
-          <div class="col-6 col-lg-3">
-            <div class="stat-item h-100">
-              <p class="stat-value"><?= htmlspecialchars($stat['stat_value'], ENT_QUOTES, 'UTF-8') ?></p>
-              <p class="stat-label"><?= htmlspecialchars($stat['stat_label'], ENT_QUOTES, 'UTF-8') ?></p>
-            </div>
-          </div>
-        <?php endforeach; ?>
       </div>
     </div>
   </section>
