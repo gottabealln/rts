@@ -119,22 +119,62 @@ include __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <!-- 6 Service Tiles -->
-  <section class="solutions-section">
-    <div class="container-fluid rts-container solutions-inner">
-      <div class="row g-4 w-100">
-        <?php foreach ($services as $service): ?>
+  <!-- Core Services Catalog -->
+  <section class="services-catalog-section" id="catalog">
+    <div class="container-fluid rts-container">
+      <div class="svc-catalog-header">
+        <div>
+          <p class="about-eyebrow">What We Offer</p>
+          <h2 class="section-heading mb-0">Comprehensive Guidance at Every Stage</h2>
+        </div>
+        <button type="button" class="rts-btn btn-dark" data-open-modal="counselling">
+          <span>Book Free Consultation</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <?php
+      $serviceIcons = [
+          // 01 Scientific Career Assessment — Compass / Target
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+          // 02 Overseas Education — Globe
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 3.6 9 14 14 0 0 1-3.6 9 14 14 0 0 1-3.6-9A14 14 0 0 1 12 3Z"/></svg>',
+          // 03 IELTS Training — Book Open
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 0 2 20.5v-15Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 1 2.5 2.5v-15Z"/></svg>',
+          // 04 College & Higher Education — Graduation Cap
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+          // 05 Professional Upskilling — Trending Up
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+          // 06 Free Career Consultation — Phone Call
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
+      ];
+      ?>
+
+      <div class="row g-4">
+        <?php foreach ($services as $idx => $service): ?>
+          <?php $isFeatured = ($idx === count($services) - 1); ?>
           <div class="col-12 col-md-6 col-lg-4">
-            <article class="service-tile h-100" data-open-modal="<?= htmlspecialchars($service['cta_type'], ENT_QUOTES, 'UTF-8') ?>" role="button" tabindex="0">
-              <div class="service-tile-icon">
-                <img src="<?= htmlspecialchars($service['icon_path'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="26" height="26" aria-hidden="true">
+            <article class="svc-card<?= $isFeatured ? ' svc-card-featured' : '' ?> h-100" data-open-modal="<?= htmlspecialchars($service['cta_type'], ENT_QUOTES, 'UTF-8') ?>" role="button" tabindex="0">
+              <div class="svc-card-top">
+                <div class="svc-card-icon">
+                  <?= $serviceIcons[$idx % count($serviceIcons)] ?>
+                </div>
+                <span class="svc-card-num"><?= sprintf('%02d', $idx + 1) ?></span>
               </div>
-              <h3 class="service-tile-title"><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-              <p class="service-tile-desc"><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
-              <span class="service-tile-link">
-                <span><?= htmlspecialchars($service['cta_label'], ENT_QUOTES, 'UTF-8') ?></span>
-                <span aria-hidden="true">&rarr;</span>
-              </span>
+              <div class="svc-card-body">
+                <h3 class="svc-card-title"><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                <p class="svc-card-desc mb-0"><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
+              </div>
+              <div class="svc-card-foot">
+                <span class="svc-card-link">
+                  <span><?= htmlspecialchars($service['cta_label'], ENT_QUOTES, 'UTF-8') ?></span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
             </article>
           </div>
         <?php endforeach; ?>

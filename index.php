@@ -447,56 +447,15 @@ include __DIR__ . '/includes/header.php';
         Why Students &amp; Professionals Choose RTS
       </h2>
 
-      <div class="row g-4 justify-content-center w-100" data-node-id="68:630">
-        <!-- Light Card -->
-        <div class="col-12 col-lg-6 col-xl-5">
-          <div class="comparison-card comparison-card-light h-100" data-node-id="68:631">
-            <div class="comparison-card-header" data-node-id="68:632">
-              <h3 class="comparison-title" data-node-id="68:633">For Students</h3>
-              <div class="comparison-divider" data-node-id="68:634">
-                <img src="assets/icons/divider-dark.svg" alt="" aria-hidden="true">
-              </div>
-            </div>
-            <div class="comparison-list" data-node-id="68:635">
-              <?php foreach ($studentReasons as $item): ?>
-                <div class="comparison-item">
-                  <div class="icon-box-40 icon-box-40-dark">
-                    <img src="assets/icons/job-share-dark.svg" alt="" width="22" height="21" aria-hidden="true">
-                  </div>
-                  <div class="comparison-item-text">
-                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
-                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
-          </div>
-        </div>
+      <?php include __DIR__ . '/includes/why-comparison.php'; ?>
 
-        <!-- Gradient Card -->
-        <div class="col-12 col-lg-6 col-xl-5">
-          <div class="comparison-card comparison-card-gradient h-100" data-node-id="68:681">
-            <div class="comparison-card-header" data-node-id="68:682">
-              <h3 class="comparison-title" data-node-id="68:683">What Makes RTS Different</h3>
-              <div class="comparison-divider" data-node-id="68:684">
-                <img src="assets/icons/divider-light.svg" alt="" aria-hidden="true">
-              </div>
-            </div>
-            <div class="comparison-list" data-node-id="68:685">
-              <?php foreach ($rtsDifferent as $item): ?>
-                <div class="comparison-item">
-                  <div class="icon-box-40 icon-box-40-light">
-                    <img src="assets/icons/job-share-light.svg" alt="" width="22" height="21" aria-hidden="true">
-                  </div>
-                  <div class="comparison-item-text">
-                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
-                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
-          </div>
-        </div>
+      <div class="section-cta-wrap">
+        <a href="why-us.php" class="rts-btn btn-dark">
+          <span>Why Choose RTS</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </div>
   </section>
@@ -529,6 +488,15 @@ include __DIR__ . '/includes/header.php';
             </article>
           </div>
         <?php endforeach; ?>
+      </div>
+
+      <div class="section-cta-wrap">
+        <a href="services.php" class="rts-btn btn-white">
+          <span>Explore All Services</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </div>
   </section>

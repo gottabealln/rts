@@ -91,55 +91,32 @@ include __DIR__ . '/includes/navbar.php';
     </div>
   </section>
 
-  <!-- Comparison Cards -->
+  <!-- Comparison Section -->
   <section class="why-section">
     <div class="container-fluid rts-container why-inner">
-      <div class="row g-4 justify-content-center w-100">
-        <div class="col-12 col-lg-6 col-xl-5">
-          <div class="comparison-card comparison-card-light h-100">
-            <div class="comparison-card-header">
-              <h3 class="comparison-title">For Students</h3>
-              <div class="comparison-divider">
-                <img src="assets/icons/divider-dark.svg" alt="" aria-hidden="true">
-              </div>
-            </div>
-            <div class="comparison-list">
-              <?php foreach ($studentReasons as $item): ?>
-                <div class="comparison-item">
-                  <div class="icon-box-40 icon-box-40-dark">
-                    <img src="assets/icons/job-share-dark.svg" alt="" width="22" height="21" aria-hidden="true">
-                  </div>
-                  <div class="comparison-item-text">
-                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
-                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
+      <?php include __DIR__ . '/includes/why-comparison.php'; ?>
+
+      <!-- Editorial Promise Strip -->
+      <div class="row g-4 w-100 why-promise-row">
+        <div class="col-12 col-md-4">
+          <div class="why-promise-item h-100">
+            <span class="why-promise-label">Methodology</span>
+            <h4>Scientific &amp; Unbiased</h4>
+            <p class="mb-0">Recommendations grounded in psychometric insight and academic fit—never one-size-fits-all tie-ups.</p>
           </div>
         </div>
-
-        <div class="col-12 col-lg-6 col-xl-5">
-          <div class="comparison-card comparison-card-gradient h-100">
-            <div class="comparison-card-header">
-              <h3 class="comparison-title">What Makes RTS Different</h3>
-              <div class="comparison-divider">
-                <img src="assets/icons/divider-light.svg" alt="" aria-hidden="true">
-              </div>
-            </div>
-            <div class="comparison-list">
-              <?php foreach ($rtsDifferent as $item): ?>
-                <div class="comparison-item">
-                  <div class="icon-box-40 icon-box-40-light">
-                    <img src="assets/icons/job-share-light.svg" alt="" width="22" height="21" aria-hidden="true">
-                  </div>
-                  <div class="comparison-item-text">
-                    <h4><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></h4>
-                    <p><?= htmlspecialchars($item['desc'], ENT_QUOTES, 'UTF-8') ?></p>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
+        <div class="col-12 col-md-4">
+          <div class="why-promise-item h-100">
+            <span class="why-promise-label">Credentials</span>
+            <h4>20+ Years of Experience</h4>
+            <p class="mb-0">Led by Anandhi Iyer (CCA &amp; CCCIS certified), with deep expertise in Indian and European/global admissions.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="why-promise-item h-100">
+            <span class="why-promise-label">Continuity</span>
+            <h4>From Clarity to Arrival</h4>
+            <p class="mb-0">One dedicated counselling team from career mapping and university shortlisting through visa and pre-departure.</p>
           </div>
         </div>
       </div>
