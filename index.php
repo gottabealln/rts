@@ -311,12 +311,14 @@ $insights = dbFetchAllOrFallback(
 include __DIR__ . '/includes/header.php';
 ?>
 
+<?php include __DIR__ . '/includes/navbar.php'; ?>
+
 <main>
-  <!-- Section 1: Hero + Navbar -->
+  <!-- Section 1: Hero -->
   <section class="hero-section" id="home" data-node-id="68:518">
     <div class="hero-card" data-node-id="68:519">
       <div class="hero-inner">
-        <?php include __DIR__ . '/includes/navbar.php'; ?>
+        <div class="site-header-spacer" aria-hidden="true"></div>
 
         <div class="hero-content" data-node-id="68:532">
           <div class="hero-text-col" data-node-id="68:533">
@@ -325,7 +327,7 @@ include __DIR__ . '/includes/header.php';
                 <span>ROAD TO SUCCESS | EDUCATION &amp; CAREER SERVICES</span>
               </div>
               <h1 class="hero-title" data-node-id="68:537">
-                <span class="hero-line-mask"><span class="hero-line">Every Dream Begins with a Vision.</span></span>
+                <span class="hero-line-mask"><span class="hero-line">Every Dream <br> Begins with a Vision.</span></span>
                 <span class="hero-line-mask"><span class="hero-line">Every Success with the Right Guidance.</span></span>
               </h1>
               <p class="hero-subtitle" data-node-id="68:538">
@@ -343,7 +345,7 @@ include __DIR__ . '/includes/header.php';
           </div>
 
           <div class="hero-media-col" data-node-id="68:544">
-            <img src="assets/images/hero-graduates.png" alt="Smiling graduates giving thumbs up" width="626" height="603">
+            <img src="assets/images/hero-graduates.png?v=2" alt="Smiling graduates giving thumbs up" width="626" height="603">
           </div>
         </div>
       </div>
@@ -604,7 +606,7 @@ include __DIR__ . '/includes/header.php';
           <div class="mission-media-col">
             <div class="mission-media-bg" data-node-id="68:847"></div>
             <div class="mission-media-img-wrap" data-node-id="68:848">
-              <img src="assets/images/mission-graduate.png" alt="Smiling graduate with diploma giving thumbs up" class="mission-media-img">
+              <img src="assets/images/mission-graduate.png?v=2" alt="Smiling graduate with diploma giving thumbs up" class="mission-media-img">
             </div>
           </div>
         </div>

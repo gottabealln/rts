@@ -35,4 +35,3 @@ $navLinks = [
     </button>
   </div>
 </header>
-<div class="site-header-spacer" aria-hidden="true"></div>

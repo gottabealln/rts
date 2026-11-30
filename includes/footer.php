@@ -49,14 +49,14 @@ $socialLinks = [
     <div class="cta-banner" data-node-id="68:1021">
       <div class="cta-content" data-node-id="68:1023">
         <h2 class="cta-heading" data-node-id="68:1024">
-          Got a Job Hunt Stress or Hiring Problem? We Love Those
+          Not Sure Which Stream, Course, or Career Fits You Best? Let’s Find Out
         </h2>
         <p class="cta-text mb-0" data-node-id="68:1025">
-          Big careers and great teams usually start with a simple message. Send us one and let’s see what we can build together.
+          Right decisions start with clarity—from school days to higher studies. Reach out and let’s build your study and career roadmap together.
         </p>
         <div class="cta-buttons d-flex flex-wrap align-items-center gap-3" data-node-id="68:1026">
           <button type="button" class="rts-btn btn-white" data-open-modal="counselling" data-node-id="68:1027">
-            Book free counselling
+            Book free guidance
           </button>
           <button type="button" class="rts-btn btn-outline-white" data-open-modal="assessment" data-node-id="68:1029">
             Get started : Take the assessment
@@ -64,7 +64,7 @@ $socialLinks = [
         </div>
       </div>
       <div class="cta-image-wrap" data-node-id="68:1022">
-        <img src="assets/images/cta-graduate-globe.png" alt="Smiling graduate holding a globe" class="cta-image">
+        <img src="assets/images/cta-graduate-globe.png?v=3" alt="Smiling graduate holding books" class="cta-image">
       </div>
     </div>
   </div>
