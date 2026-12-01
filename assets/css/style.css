@@ -583,13 +583,31 @@ button {
   text-wrap: balance;
 }
 
+.hero-lead {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.45;
+  color: var(--color-white);
+  max-width: 600px;
+}
+
 .hero-subtitle {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: clamp(14px, 1vw, 15.5px);
-  line-height: 1.6;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 600px;
+}
+
+.hero-closing {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(14px, 1vw, 15.5px);
+  line-height: 1.5;
   color: var(--color-white);
-  max-width: 580px;
+  max-width: 600px;
 }
 
 .hero-actions {

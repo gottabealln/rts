@@ -316,7 +316,8 @@ $insights = dbFetchAllOrFallback(
 $homeHero = getPageContent('home', 'hero', [
     'eyebrow'   => 'ROAD TO SUCCESS | EDUCATION & CAREER SERVICES',
     'title'     => 'Every Dream Begins with a Vision. Every Success with the Right Guidance.',
-    'subtitle'  => 'Discover Your Potential. Shape Your Future. Explore Scientific Career Assessment & Personalised Career Mapping, overseas education, IELTS preparation, Indian university admissions, and flexible online degrees — all under one roof.',
+    'subtitle'  => 'Discover Your Potential. Shape Your Future.',
+    'body'      => 'Your journey to a brighter future starts here. Explore expert services across career assessment, overseas education, IELTS preparation, Indian university admissions, flexible online degrees and much more — all under one roof.',
     'cta_label' => 'Book Appointment',
 ]);
 $homeAbout = getPageContent('home', 'about', [
@@ -347,8 +348,14 @@ include __DIR__ . '/includes/header.php';
                   <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
                 <?php endforeach; ?>
               </h1>
-              <p class="hero-subtitle" data-node-id="68:538">
+              <p class="hero-lead mb-0">
                 <?= htmlspecialchars($homeHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
+              </p>
+              <p class="hero-subtitle mb-0" data-node-id="68:538">
+                <?= htmlspecialchars($homeHero['body'] ?? 'Your journey to a brighter future starts here. Explore expert services across career assessment, overseas education, IELTS preparation, Indian university admissions, flexible online degrees and much more — all under one roof.', ENT_QUOTES, 'UTF-8') ?>
+              </p>
+              <p class="hero-closing mb-0">
+                Whatever your aspirations, we&rsquo;re here to turn possibilities into opportunities.
               </p>
             </div>
             <div class="hero-actions d-flex flex-wrap align-items-center gap-3" data-node-id="68:539">
