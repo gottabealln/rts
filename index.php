@@ -23,18 +23,22 @@ $universities = [
 
 $aboutCards = [
     [
+        'icon'  => 'target',
         'title' => 'Scientific Career Assessment & Personalised Career Mapping',
         'desc'  => 'Data-backed scientific career assessment that aligns your strengths, aptitude, and long-term ambitions.',
     ],
     [
+        'icon'  => 'compass',
         'title' => 'Direction, Not Just Courses',
         'desc'  => 'We understand you first, then help you evaluate suitable academic and career pathways.',
     ],
     [
+        'icon'  => 'globe',
         'title' => 'Indian & Global Admissions',
         'desc'  => 'Structured shortlisting for top universities in India, UK, USA, Canada, Australia, and Europe.',
     ],
     [
+        'icon'  => 'visa',
         'title' => 'End-to-End Application & Visa Support',
         'desc'  => 'Personalised SOP guidance, scholarship strategy, and step-by-step visa mentorship.',
     ],
@@ -311,7 +315,7 @@ $insights = dbFetchAllOrFallback(
 
 $homeHero = getPageContent('home', 'hero', [
     'eyebrow'   => 'ROAD TO SUCCESS | EDUCATION & CAREER SERVICES',
-    'title'     => "Every Dream Begins with a Vision.\nEvery Success with the Right Guidance.",
+    'title'     => 'Every Dream Begins with a Vision. Every Success with the Right Guidance.',
     'subtitle'  => 'Discover Your Potential. Shape Your Future. Explore Scientific Career Assessment & Personalised Career Mapping, overseas education, IELTS preparation, Indian university admissions, and flexible online degrees — all under one roof.',
     'cta_label' => 'Book Appointment',
 ]);
@@ -378,35 +382,55 @@ include __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Section 2: Candidates Placed in (Minimal Infinite Global University Logo Strip) -->
-  <section
-    class="placed-section"
-    id="universities"
-    data-open-modal="study-abroad"
-    role="button"
-    tabindex="0"
-    aria-label="Candidates placed in leading global universities — click to book a study-abroad counselling appointment"
-    data-node-id="68:546"
-  >
-    <div class="container-fluid rts-container placed-inner" data-node-id="68:547">
-      <p class="placed-title" data-node-id="68:548">Candidates placed in</p>
-      <div class="logo-strip" data-node-id="68:549">
-        <div class="logo-track">
-          <?php for ($set = 0; $set < 2; $set++): ?>
-            <div class="logo-group"<?= $set === 1 ? ' aria-hidden="true"' : '' ?>>
-              <?php foreach ($universities as $uni): ?>
-                <div class="placed-uni-logo" title="<?= htmlspecialchars($uni['name'] . ' (' . $uni['country'] . ')', ENT_QUOTES, 'UTF-8') ?>">
+  <!-- Section 2: Global Universities Continuous Marquee -->
+  <section class="global-uni-section" id="universities" data-node-id="68:546">
+    <div class="container-fluid rts-container">
+      <div class="global-uni-header" data-node-id="68:547">
+        <span class="uni-eyebrow-pill">Road to Success &middot; Global Education</span>
+        <h2 class="uni-heading" data-node-id="68:548">
+          <span>Global Opportunities.</span>
+          <span>Limitless Possibilities.</span>
+        </h2>
+        <p class="uni-subtitle mb-0">
+          Students placed in Top Ranked Colleges and Universities across the globe.
+        </p>
+        <p class="uni-highlight mb-0">You can be next!</p>
+        <div class="uni-divider-bar" aria-hidden="true"></div>
+        <p class="uni-explore-label mb-4">Explore Leading Global Universities</p>
+      </div>
+    </div>
+
+    <div class="uni-marquee" data-node-id="68:549" aria-label="Leading global universities">
+      <div class="uni-track">
+        <?php for ($set = 0; $set < 2; $set++): ?>
+          <div class="uni-group"<?= $set === 1 ? ' aria-hidden="true"' : '' ?>>
+            <?php foreach ($universities as $uni): ?>
+              <article class="uni-card">
+                <div class="uni-logo-box">
                   <img
                     src="<?= htmlspecialchars($uni['logo'], ENT_QUOTES, 'UTF-8') ?>"
                     alt="<?= htmlspecialchars($uni['name'], ENT_QUOTES, 'UTF-8') ?>"
                     loading="lazy"
                   >
                 </div>
-              <?php endforeach; ?>
-            </div>
-          <?php endfor; ?>
-        </div>
+                <div class="uni-card-info">
+                  <h3 class="uni-card-name mb-0"><?= htmlspecialchars($uni['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+                  <p class="uni-card-country mb-0">
+                    <span><?= htmlspecialchars($uni['country'], ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="uni-country-code"><?= htmlspecialchars($uni['code'], ENT_QUOTES, 'UTF-8') ?></span>
+                  </p>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php endfor; ?>
       </div>
+    </div>
+
+    <div class="container-fluid rts-container">
+      <p class="uni-cta-hint mb-0">
+        Illustrative university selection &middot; <a href="book-appointment.php?track=abroad" class="uni-cta-link">Explore study-abroad pathways &rarr;</a>
+      </p>
     </div>
   </section>
 
@@ -461,8 +485,34 @@ include __DIR__ . '/includes/header.php';
         <?php foreach ($aboutCards as $card): ?>
           <div class="col-12 col-sm-6 col-xl-3">
             <article class="feature-card h-100">
-              <div class="icon-box-60">
-                <img src="assets/icons/target-bullseye.svg" alt="" width="32" height="32" aria-hidden="true">
+              <div class="icon-box-60" aria-hidden="true">
+                <?php if ($card['icon'] === 'target'): ?>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#283841" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1.5" fill="#283841" />
+                    <path d="M19 5l-5.5 5.5" />
+                    <path d="M16 5h3v3" />
+                  </svg>
+                <?php elseif ($card['icon'] === 'compass'): ?>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#283841" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.5" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                <?php elseif ($card['icon'] === 'globe'): ?>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#283841" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.5" />
+                    <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                    <path d="M2.8 9.5h18.4" />
+                    <path d="M2.8 14.5h18.4" />
+                  </svg>
+                <?php else: ?>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#283841" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5L14 2.5z" />
+                    <polyline points="14 2.5 14 7.5 19 7.5" />
+                    <path d="M9 14.5l2 2 4-4" />
+                  </svg>
+                <?php endif; ?>
               </div>
               <div class="feature-card-body">
                 <h3 class="card-title"><?= htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8') ?></h3>
