@@ -117,21 +117,19 @@ INSERT INTO `services` (`title`, `slug`, `description`, `icon_path`, `cta_label`
 ('Online Degrees', 'online-degrees', 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from top-ranked colleges in India and abroad for working professionals—matched to your career goals and schedule.', 'assets/icons/puzzle.svg', 'Explore Online Degrees', 'counselling', 6, 1)
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `description` = VALUES(`description`), `cta_label` = VALUES(`cta_label`);
 
--- Seed FAQs (7 items, #2 open by default)
+-- Seed FAQs (Authentic RTS FAQs matching index.php & services.php)
 INSERT INTO `faqs` (`question`, `answer`, `is_open_default`, `display_order`, `is_active`) VALUES
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 1, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 1, 2, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 3, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 4, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 5, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 6, 1),
-('How do international students get a job in the USA?', 'Knowing how to get a job in the USA after graduation comes down to combining the right skills, resume strategy, and interview preparation. With NetBounce, candidates get expert guidance and access to opportunities that lead to real placements.', 0, 7, 1);
+('What is included in Scientific Career Assessment & Personalised Career Mapping?', 'Our 5-dimensional scientific career assessment evaluates your interests, aptitude, personality, and work values—paired with a 22+ page career report and one-on-one personalised counselling to map out the best academic and career pathways.', 0, 1, 1),
+('How do international students get admitted to top global universities?', 'Successful global admissions combine the right course-country fit, strategic university shortlisting, compelling SOPs, scholarship planning, and timely visa preparation. At RTS, we guide you end-to-end across the UK, USA, Canada, Australia, Europe, and more.', 1, 2, 1),
+('Who can benefit from Road to Success (RTS) counselling?', 'High school students (Grades 8–12), college undergraduates, recent graduates, and working professionals looking for clarity, higher education planning, or career transitions.', 0, 3, 1),
+('Do you support both Indian and overseas university admissions?', 'Yes. From stream and degree selection in India to international Master’s and undergraduate admissions across the UK, USA, Canada, Australia, Europe, Singapore, and New Zealand.', 0, 4, 1),
+('How do I book a study-abroad or career counselling session?', 'Click any "Book Appointment" button on the website to visit our booking page, choose your consultation track, or call us directly at +91 9633566773.', 0, 5, 1);
 
 -- Seed Stats
 INSERT INTO `stats` (`stat_value`, `stat_label`, `display_order`, `is_active`) VALUES
-('5+', 'Year Of experience', 1, 1),
-('5K+', 'Candidates Placed', 2, 1),
-('360+', 'Partner Companies', 3, 1),
+('20+', 'Years of Experience', 1, 1),
+('5K+', 'Students & Professionals Guided', 2, 1),
+('360+', 'Partner Institutions', 3, 1),
 ('12+', 'Countries Covered', 4, 1);
 
 -- Seed Partner Logos

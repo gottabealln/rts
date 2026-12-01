@@ -277,7 +277,7 @@ include __DIR__ . '/includes/navbar.php';
       <div class="row g-4">
         <div class="col-12 col-lg-6">
           <div class="program-block h-100">
-            <h3 class="program-label">1. For School Students (Classes 8–12)</h3>
+            <h3 class="program-label">For School Students (Classes 8–12)</h3>
             <div class="program-card program-card-light">
               <div class="program-card-head">
                 <h4>Discover Your Potential. Plan Your Future.</h4>
@@ -300,7 +300,7 @@ include __DIR__ . '/includes/navbar.php';
 
         <div class="col-12 col-lg-6">
           <div class="program-block h-100">
-            <h3 class="program-label">2. For Graduates &amp; Higher Education Aspirants</h3>
+            <h3 class="program-label">For Graduates &amp; Higher Education Aspirants</h3>
             <div class="program-card program-card-dark">
               <div class="program-card-head">
                 <h4>Make Informed Choices. Build a Successful Career.</h4>

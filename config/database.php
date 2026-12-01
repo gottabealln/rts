@@ -134,3 +134,22 @@ function getPageContent(string $pageKey, string $sectionKey, array $defaults = [
     }
     return $merged;
 }
+
+/**
+ * Fetch SEO metadata (meta title, description, keywords, JSON-LD schema) for a PHP page file.
+ */
+function getPageSeo(string $fileName): ?array
+{
+    $pdo = getDbConnection();
+    if (!$pdo) {
+        return null;
+    }
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM `page_seo` WHERE `file_name` = ? AND `is_active` = 1 LIMIT 1');
+        $stmt->execute([$fileName]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    } catch (PDOException $e) {
+        return null;
+    }
+}

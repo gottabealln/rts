@@ -65,10 +65,16 @@ $dbOnline = getDbConnection() !== null;
         </a>
 
         <span class="rts-nav-group-label">Website CMS</span>
+        <a href="<?= e(admin_url('resources/pages_seo.php')) ?>" class="rts-nav-item<?= $activeNav === 'pages_seo' ? ' is-active' : '' ?>">
+          <span class="rts-nav-item-left">
+            <span class="material-symbols-outlined">travel_explore</span>
+            <span>Pages &amp; SEO</span>
+          </span>
+        </a>
         <a href="<?= e(admin_url('resources/pages.php')) ?>" class="rts-nav-item<?= $activeNav === 'pages' ? ' is-active' : '' ?>">
           <span class="rts-nav-item-left">
             <span class="material-symbols-outlined">web</span>
-            <span>Dynamic Pages</span>
+            <span>Page Content</span>
           </span>
         </a>
         <a href="<?= e(admin_url('resources/services.php')) ?>" class="rts-nav-item<?= $activeNav === 'services' ? ' is-active' : '' ?>">

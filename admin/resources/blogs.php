@@ -8,81 +8,77 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         admin_flash('error', 'Invalid security token.');
     } else {
         $action = (string)($_POST['action'] ?? '');
-        try {
-            if ($action === 'delete') {
-                $id = (int)($_POST['id'] ?? 0);
-                if ($id > 0) {
+        if ($action === 'delete') {
+            $id = (int)($_POST['id'] ?? 0);
+            if ($id > 0) {
+                try {
                     $pdo->prepare('DELETE FROM `blogs` WHERE id = ?')->execute([$id]);
                     admin_flash('success', 'Article deleted.');
-                }
-            } elseif ($action === 'save') {
-                $id = (int)($_POST['id'] ?? 0);
-                $title = trim((string)($_POST['title'] ?? ''));
-                $slug = trim((string)($_POST['slug'] ?? ''));
-                if ($slug === '') {
-                    $slug = strtolower(trim(preg_replace('/[^a-zA-Z0-9]+/', '-', $title), '-')) . '-' . substr(md5($title . microtime()), 0, 4);
-                }
-                $excerpt = trim((string)($_POST['excerpt'] ?? ''));
-                $content = trim((string)($_POST['content'] ?? ''));
-                $author = trim((string)($_POST['author'] ?? 'Anandhi Iyer'));
-                $pubDate = trim((string)($_POST['published_at'] ?? date('Y-m-d')));
-                $status = in_array((string)($_POST['status'] ?? 'published'), ['draft', 'published', 'archived'], true) ? (string)$_POST['status'] : 'published';
-                $featured = isset($_POST['is_featured']) ? 1 : 0;
-
-                if ($title === '' || $excerpt === '') {
-                    admin_flash('error', 'Title and excerpt are required.');
-                } elseif ($id > 0) {
-                    $stmt = $pdo->prepare('UPDATE `blogs` SET title=?, excerpt=?, content=?, author=?, published_at=?, is_featured=?, status=? WHERE id=?');
-                    $stmt->execute([$title, $excerpt, $content, $author, $pubDate, $featured, $status, $id]);
-                    admin_flash('success', 'Article updated.');
-                } else {
-                    $stmt = $pdo->prepare('INSERT INTO `blogs` (title, slug, excerpt, content, author, featured_image, published_at, is_featured, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-                    $stmt->execute([$title, $slug, $excerpt, $content, $author, 'assets/images/insight-card.png', $pubDate, $featured, $status]);
-                    admin_flash('success', 'Article published.');
+                } catch (Throwable $e) {
+                    admin_flash('error', 'Database error: ' . $e->getMessage());
                 }
             }
-        } catch (Throwable $e) {
-            admin_flash('error', 'Database error: ' . $e->getMessage());
         }
     }
     header('Location: ' . admin_url('resources/blogs.php'));
     exit;
 }
 
+$filter = (string)($_GET['status'] ?? 'all');
+if (!in_array($filter, ['all', 'published', 'draft'], true)) {
+    $filter = 'all';
+}
+
 $blogs = [];
-$editRow = null;
+$counts = ['all' => 0, 'published' => 0, 'draft' => 0];
 if ($pdo) {
     try {
-        $blogs = $pdo->query('SELECT * FROM `blogs` ORDER BY published_at DESC, id DESC')->fetchAll();
-        $editId = (int)($_GET['edit'] ?? 0);
-        if ($editId > 0) {
-            $st = $pdo->prepare('SELECT * FROM `blogs` WHERE id = ?');
-            $st->execute([$editId]);
-            $editRow = $st->fetch() ?: null;
+        $all = $pdo->query('SELECT * FROM `blogs` ORDER BY published_at DESC, id DESC')->fetchAll();
+        $counts['all'] = count($all);
+        foreach ($all as $b) {
+            if ($b['status'] === 'published') $counts['published']++;
+            elseif ($b['status'] === 'draft') $counts['draft']++;
+            if ($filter === 'all' || $b['status'] === $filter) {
+                $blogs[] = $b;
+            }
         }
     } catch (Throwable $e) {}
 }
 
-$pageTitle = 'Insights & Blogs Manager';
+$pageTitle = 'Insights & Blogs';
 $activeNav = 'blogs';
 require __DIR__ . '/../_header.php';
 ?>
 
 <div class="d-flex flex-column gap-4">
-  <div class="rts-card">
-    <div class="rts-card-head">
-      <h2 class="rts-card-title">Published &amp; Draft Insights</h2>
+  <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+    <div>
+      <h2 class="mb-1" style="font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:-0.02em;">Insights &amp; Blog Articles</h2>
+      <p class="text-muted small mb-0">Create, edit, and publish career guidance and study-abroad articles for the RTS website.</p>
     </div>
+    <a href="<?= e(admin_url('resources/blog_editor.php')) ?>" class="rts-btn rts-btn-forest">
+      <span class="material-symbols-outlined" style="font-size:18px;">add</span>
+      <span>New Blog Article</span>
+    </a>
+  </div>
+
+  <div class="rts-tabs">
+    <a href="<?= e(admin_url('resources/blogs.php?status=all')) ?>" class="rts-tab<?= $filter === 'all' ? ' is-active' : '' ?>">All Articles (<?= $counts['all'] ?>)</a>
+    <a href="<?= e(admin_url('resources/blogs.php?status=published')) ?>" class="rts-tab<?= $filter === 'published' ? ' is-active' : '' ?>">Published (<?= $counts['published'] ?>)</a>
+    <a href="<?= e(admin_url('resources/blogs.php?status=draft')) ?>" class="rts-tab<?= $filter === 'draft' ? ' is-active' : '' ?>">Drafts (<?= $counts['draft'] ?>)</a>
+  </div>
+
+  <div class="rts-card p-0 overflow-hidden">
     <?php if (empty($blogs)): ?>
-      <p class="text-muted small mb-0">No blog posts yet.</p>
+      <div class="p-4 text-muted small">No articles found. Click <strong>New Blog Article</strong> to create one.</div>
     <?php else: ?>
       <div class="table-responsive">
-        <table class="rts-table">
+        <table class="rts-table mb-0">
           <thead>
             <tr>
               <th>Article</th>
               <th>Author</th>
-              <th>Date</th>
+              <th>Publish Date</th>
               <th>Status</th>
               <th class="text-end">Actions</th>
             </tr>
@@ -92,7 +88,7 @@ require __DIR__ . '/../_header.php';
               <tr>
                 <td>
                   <strong><?= e($b['title']) ?></strong>
-                  <div class="small text-muted"><?= e($b['excerpt']) ?></div>
+                  <div class="small text-muted mt-1"><?= e($b['excerpt']) ?></div>
                 </td>
                 <td class="small"><?= e($b['author']) ?></td>
                 <td class="small text-nowrap"><?= e($b['published_at']) ?></td>
@@ -102,7 +98,7 @@ require __DIR__ . '/../_header.php';
                   </span>
                 </td>
                 <td class="text-end text-nowrap">
-                  <a href="<?= e(admin_url('resources/blogs.php?edit=' . (int)$b['id'])) ?>#blogForm" class="rts-btn rts-btn-outline rts-btn-sm">Edit</a>
+                  <a href="<?= e(admin_url('resources/blog_editor.php?id=' . (int)$b['id'])) ?>" class="rts-btn rts-btn-outline rts-btn-sm">Edit</a>
                   <form method="post" class="d-inline" onsubmit="return confirm('Delete this article?');">
                     <input type="hidden" name="_csrf" value="<?= e(admin_csrf_token()) ?>">
                     <input type="hidden" name="action" value="delete">
@@ -116,64 +112,6 @@ require __DIR__ . '/../_header.php';
         </table>
       </div>
     <?php endif; ?>
-  </div>
-
-  <div class="rts-card" id="blogForm">
-    <div class="rts-card-head">
-      <h2 class="rts-card-title"><?= $editRow ? 'Edit Article #' . (int)$editRow['id'] : 'Publish New Insight' ?></h2>
-      <?php if ($editRow): ?>
-        <a href="<?= e(admin_url('resources/blogs.php')) ?>" class="rts-btn rts-btn-outline rts-btn-sm">Cancel</a>
-      <?php endif; ?>
-    </div>
-    <form method="post">
-      <input type="hidden" name="_csrf" value="<?= e(admin_csrf_token()) ?>">
-      <input type="hidden" name="action" value="save">
-      <input type="hidden" name="id" value="<?= (int)($editRow['id'] ?? 0) ?>">
-
-      <div class="row g-3 mb-3">
-        <div class="col-12 col-md-6">
-          <label class="form-label small fw-medium">Article Title</label>
-          <input type="text" name="title" class="form-control rts-input" required value="<?= e($editRow['title'] ?? '') ?>">
-        </div>
-        <div class="col-12 col-md-3">
-          <label class="form-label small fw-medium">Author</label>
-          <input type="text" name="author" class="form-control rts-input" value="<?= e($editRow['author'] ?? 'Anandhi Iyer') ?>">
-        </div>
-        <div class="col-12 col-md-3">
-          <label class="form-label small fw-medium">Publish Date</label>
-          <input type="date" name="published_at" class="form-control rts-input" value="<?= e($editRow['published_at'] ?? date('Y-m-d')) ?>">
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label small fw-medium">Short Excerpt</label>
-        <textarea name="excerpt" rows="2" class="form-control rts-input" required><?= e($editRow['excerpt'] ?? '') ?></textarea>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label small fw-medium">Full Content (Optional)</label>
-        <textarea name="content" rows="4" class="form-control rts-input"><?= e($editRow['content'] ?? '') ?></textarea>
-      </div>
-
-      <div class="row g-3 align-items-center mb-3">
-        <div class="col-6 col-md-3">
-          <select name="status" class="form-select rts-input">
-            <?php $curSt = (string)($editRow['status'] ?? 'published'); ?>
-            <option value="published"<?= $curSt === 'published' ? ' selected' : '' ?>>Published</option>
-            <option value="draft"<?= $curSt === 'draft' ? ' selected' : '' ?>>Draft</option>
-            <option value="archived"<?= $curSt === 'archived' ? ' selected' : '' ?>>Archived</option>
-          </select>
-        </div>
-        <div class="col-6 col-md-4">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="is_featured" id="blogFeatured"<?= !empty($editRow['is_featured']) ? ' checked' : '' ?>>
-            <label class="form-check-label small" for="blogFeatured">Feature on Homepage</label>
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" class="rts-btn rts-btn-forest"><?= $editRow ? 'Save Article' : 'Publish Article' ?></button>
-    </form>
   </div>
 </div>
 

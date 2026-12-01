@@ -131,6 +131,52 @@ function admin_ensure_tables(): void
             $stmt->execute([$boot['name'], strtolower($boot['email']), password_hash($boot['pass'], PASSWORD_DEFAULT), 'admin']);
         }
 
+        // Ensure page_seo table exists and seed default RTS pages
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS `page_seo` (
+              `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `page_name` VARCHAR(160) NOT NULL,
+              `file_name` VARCHAR(120) NOT NULL,
+              `category` ENUM('core', 'service', 'landing') NOT NULL DEFAULT 'core',
+              `url_slug` VARCHAR(200) NOT NULL,
+              `primary_keyword` VARCHAR(200) NULL,
+              `meta_title` VARCHAR(255) NULL,
+              `meta_description` TEXT NULL,
+              `schema_json` LONGTEXT NULL,
+              `image_alt` VARCHAR(255) NULL,
+              `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+              `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              UNIQUE KEY `uq_page_seo_file` (`file_name`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+
+        $seoCount = (int)$pdo->query("SELECT COUNT(*) FROM `page_seo`")->fetchColumn();
+        if ($seoCount === 0) {
+            $defaultSchema = json_encode([
+                '@context' => 'https://schema.org',
+                '@type'    => 'EducationalOrganization',
+                'name'     => 'Road To Success (RTS) — Education & Career Services',
+                'url'      => 'https://roadtosuccess.co.in/',
+                'telephone'=> '+91 9633566773',
+                'email'    => 'contact@roadtosuccess.co.in',
+            ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+
+            $seedPages = [
+                ['Home Page', 'index.php', 'core', '/', 'career counselling in Trivandrum & study abroad', 'Road To Success — Education & Career Services', 'Scientific Career Assessment & Personalised Career Mapping, overseas education admissions, IELTS training, and online degrees by Anandhi Iyer.', $defaultSchema, 'Road To Success graduates celebrating global admissions'],
+                ['About Us', 'about.php', 'core', '/about.php', 'about Road To Success Anandhi Iyer', 'About Us — Road To Success (RTS)', 'Meet Anandhi Iyer (CCA & CCCIS) with 20+ years of experience guiding students and professionals across India and global universities.', $defaultSchema, 'Anandhi Iyer — Founder & Lead Career Counsellor at RTS'],
+                ['Why Choose RTS', 'why-us.php', 'core', '/why-us.php', 'why choose RTS career assessment overseas education', 'Why Choose RTS — Road To Success', 'Compare RTS Scientific Career Assessment and Overseas Education pathways backed by 20+ years of unbiased counselling.', $defaultSchema, 'Students collaborating with a mentor at RTS'],
+                ['Our Services', 'services.php', 'service', '/services.php', '5-dimensional scientific career assessment & study abroad', 'Services — Road To Success (RTS)', 'Explore 5-Dimensional Scientific Career Assessment, Overseas Education Counselling, IELTS Training, Online Degrees, and Profile Building.', $defaultSchema, 'University graduates celebrating global higher education'],
+                ['Insights & Blog', 'insights.php', 'core', '/insights.php', 'study abroad guides & career insights India', 'Insights & Articles — Road To Success (RTS)', 'Practical articles on career mapping, global university admissions, IELTS strategy, and visa updates.', $defaultSchema, 'Road To Success education and career insights'],
+                ['Contact Us', 'contact.php', 'core', '/contact.php', 'contact Road To Success Trivandrum Nagercoil', 'Contact Us — Road To Success (RTS)', 'Book your career counselling or study-abroad consultation in Trivandrum, Nagercoil, or Online.', $defaultSchema, 'Contact Road To Success career counselling'],
+                ['Book an Appointment', 'book-appointment.php', 'landing', '/book-appointment.php', 'book appointment Anandhi Iyer career counsellor', 'Book an Appointment — Anandhi Iyer | Road To Success', 'Schedule a one-to-one session for Students, Professionals, Abroad Studies, Online Degrees, or IELTS with Anandhi Iyer.', $defaultSchema, 'Book a career counselling appointment with Anandhi Iyer'],
+            ];
+            $ins = $pdo->prepare('INSERT INTO `page_seo` (page_name, file_name, category, url_slug, primary_keyword, meta_title, meta_description, schema_json, image_alt, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)');
+            foreach ($seedPages as $sp) {
+                $ins->execute($sp);
+            }
+        }
+
         $_SESSION['_rts_tables_checked'] = true;
     } catch (Throwable $e) {
         // Ignore if DB permissions/tables are unavailable

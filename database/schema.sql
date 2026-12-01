@@ -14,6 +14,10 @@ CREATE TABLE IF NOT EXISTS `blogs` (
   `slug` VARCHAR(255) NOT NULL,
   `excerpt` TEXT NOT NULL,
   `content` LONGTEXT NULL,
+  `category` VARCHAR(100) NOT NULL DEFAULT 'Career Assessment',
+  `tags` VARCHAR(255) NULL,
+  `meta_title` VARCHAR(255) NULL,
+  `meta_description` TEXT NULL,
   `author` VARCHAR(120) NOT NULL DEFAULT 'RTS Editorial',
   `featured_image` VARCHAR(255) NOT NULL DEFAULT 'assets/images/insight-card.png',
   `published_at` DATE NOT NULL,
@@ -154,4 +158,26 @@ CREATE TABLE IF NOT EXISTS `page_sections` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_page_section` (`page_key`, `section_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 11. Pages & SEO Metadata (Meta Title, Description, Keyword, Schema JSON-LD, Alt Text)
+CREATE TABLE IF NOT EXISTS `page_seo` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `page_name` VARCHAR(160) NOT NULL,
+  `file_name` VARCHAR(120) NOT NULL,
+  `category` ENUM('core', 'service', 'landing') NOT NULL DEFAULT 'core',
+  `url_slug` VARCHAR(200) NOT NULL,
+  `primary_keyword` VARCHAR(200) NULL,
+  `meta_title` VARCHAR(255) NULL,
+  `meta_description` TEXT NULL,
+  `schema_json` LONGTEXT NULL,
+  `image_url` VARCHAR(255) NULL,
+  `image_alt` VARCHAR(255) NULL,
+  `image_alt_description` TEXT NULL,
+  `short_intro` TEXT NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_page_seo_file` (`file_name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
