@@ -19,7 +19,7 @@ $defaultServices = [
     [
         'title' => 'IELTS Training',
         'description' => 'Build your English proficiency with structured IELTS preparation, expert guidance and practice sessions.',
-        'icon_path' => 'assets/icons/puzzle.svg', 'cta_label' => 'Know More', 'cta_type' => 'counselling',
+        'icon_path' => 'assets/icons/puzzle.svg', 'cta_label' => 'Know More', 'cta_type' => 'ielts',
     ],
     [
         'title' => 'College & Higher Education Guidance',
@@ -29,12 +29,12 @@ $defaultServices = [
     [
         'title' => 'Profile building',
         'description' => 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.',
-        'icon_path' => 'assets/icons/job-share-dark.svg', 'cta_label' => 'Know More', 'cta_type' => 'counselling',
+        'icon_path' => 'assets/icons/job-share-dark.svg', 'cta_label' => 'Know More', 'cta_type' => 'professionals',
     ],
     [
         'title' => 'Online Degrees',
-        'description' => 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from reputed universities—matched to your career goals and schedule.',
-        'icon_path' => 'assets/icons/puzzle.svg', 'cta_label' => 'Explore Online Degrees', 'cta_type' => 'counselling',
+        'description' => 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from top-ranked colleges in India and abroad for working professionals—matched to your career goals and schedule.',
+        'icon_path' => 'assets/icons/puzzle.svg', 'cta_label' => 'Explore Online Degrees', 'cta_type' => 'online-degrees',
     ],
 ];
 $services = dbFetchAllOrFallback(
@@ -42,6 +42,34 @@ $services = dbFetchAllOrFallback(
     [],
     $defaultServices
 );
+
+$fiveDimensions = [
+    [
+        'num'   => '01',
+        'title' => 'Personality',
+        'desc'  => 'Understand how you think, collaborate, handle pressure, and thrive across different academic and workplace environments.',
+    ],
+    [
+        'num'   => '02',
+        'title' => 'Career Interests',
+        'desc'  => 'Identify the subjects, domains, and problem spaces that genuinely engage you for sustained long-term satisfaction.',
+    ],
+    [
+        'num'   => '03',
+        'title' => 'Career Motivators',
+        'desc'  => 'Uncover the core values, goals, and rewards—stability, creativity, leadership, or impact—that keep you driven.',
+    ],
+    [
+        'num'   => '04',
+        'title' => 'Learning Style',
+        'desc'  => 'Discover how you absorb, process, and apply new concepts best so your study methods and courses fit naturally.',
+    ],
+    [
+        'num'   => '05',
+        'title' => 'Skills & Abilities',
+        'desc'  => 'Measure your natural aptitude and analytical strengths to match your profile with realistic, high-growth career pathways.',
+    ],
+];
 
 $schoolProgramItems = [
     ['title' => 'Scientific Career Assessment', 'desc' => 'Assess five key dimensions: Personality, Career Interests, Career Motivators, Learning Styles, and Skills & Abilities.'],
@@ -177,6 +205,57 @@ include __DIR__ . '/includes/navbar.php';
             </article>
           </div>
         <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Dimensional Scientific Career Analysis Spotlight -->
+  <section class="solutions-section five-dim-section" id="five-dimensional-analysis">
+    <div class="container-fluid rts-container solutions-inner">
+      <div class="solutions-header">
+        <span class="about-method-pill">SIGNATURE FRAMEWORK</span>
+        <h2 class="section-heading section-heading-center solutions-heading">
+          5-Dimensional Scientific Career Analysis
+        </h2>
+        <p class="solutions-subtitle">
+          Before choosing a stream, degree, or university, we evaluate five scientific dimensions of your profile—turning self-discovery into a clear, data-backed career roadmap.
+        </p>
+      </div>
+
+      <div class="row g-4 w-100">
+        <?php foreach ($fiveDimensions as $dim): ?>
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="five-dim-card h-100">
+              <div class="five-dim-top">
+                <span class="five-dim-num"><?= htmlspecialchars($dim['num'], ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="five-dim-label">Dimension</span>
+              </div>
+              <h3 class="five-dim-title"><?= htmlspecialchars($dim['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <p class="five-dim-desc mb-0"><?= htmlspecialchars($dim['desc'], ENT_QUOTES, 'UTF-8') ?></p>
+            </article>
+          </div>
+        <?php endforeach; ?>
+
+        <!-- 6th Grid Slot: Outcome & Action Card (Homepage Slate-to-Amber Gradient) -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="five-dim-summary-card h-100">
+            <div>
+              <span class="five-dim-summary-tag">What You Receive</span>
+              <h3 class="five-dim-summary-title">Clarity You Can Act On</h3>
+              <ul class="five-dim-deliverables list-unstyled mb-0">
+                <li>22+ Page Personalised Career Report</li>
+                <li>15-Year Structured Career Roadmap</li>
+                <li>1-on-1 Session with a Certified Career Analyst (CCA)</li>
+              </ul>
+            </div>
+            <button type="button" class="rts-btn btn-white w-100" data-open-modal="assessment">
+              <span>Take the 5D Assessment</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>

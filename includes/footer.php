@@ -164,40 +164,107 @@ $socialLinks = [
   </footer>
 </section>
 
-<!-- Bootstrap 5 Counselling / Assessment Modal -->
+<!-- Bootstrap 5 Professional Book an Appointment Modal -->
 <div class="modal fade" id="actionModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rts-modal-content">
-      <div class="modal-header border-0 pb-0">
-        <h3 class="modal-title" id="modalTitle">Book Free Counselling</h3>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body pt-2">
-        <p class="modal-subtitle" id="modalSubtitle">Schedule your Scientific Career Assessment &amp; Personalised Career Mapping session with our experts.</p>
-        <form class="modal-form" id="modalForm">
-          <div class="mb-3">
-            <label for="userName" class="form-label">Full Name</label>
-            <input type="text" class="form-control rts-input" id="userName" name="name" required placeholder="Enter your full name">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rts-modal-content rts-appt-modal overflow-hidden p-0">
+      <div class="row g-0">
+        <!-- Left Brand & Selected Track Details Panel -->
+        <div class="col-12 col-lg-5 rts-appt-aside">
+          <div class="rts-appt-aside-top">
+            <span class="rts-appt-eyebrow">Road To Success</span>
+            <h3 class="rts-appt-title" id="modalTitle">Book an Appointment</h3>
+            <p class="rts-appt-subtitle mb-0" id="modalSubtitle">
+              Select your area of interest to view session details and schedule your personalised consultation.
+            </p>
           </div>
-          <div class="mb-3">
-            <label for="userEmail" class="form-label">Email Address</label>
-            <input type="email" class="form-control rts-input" id="userEmail" name="email" required placeholder="you@example.com">
+
+          <div class="rts-appt-summary" id="apptSummaryBox" aria-live="polite">
+            <span class="rts-appt-summary-label" id="apptSummaryLabel">Selected Track</span>
+            <h4 class="rts-appt-summary-title" id="apptSummaryTitle">For Students</h4>
+            <p class="rts-appt-summary-desc" id="apptSummaryDesc">
+              Clarity on subjects, streams, courses, and colleges backed by 5-Dimensional Scientific Career Assessment.
+            </p>
+            <ul class="rts-appt-summary-list list-unstyled mb-0" id="apptSummaryList">
+              <li>5-Dimensional Scientific Career Analysis</li>
+              <li>22+ Page Personalised Career Report</li>
+              <li>15-Year Structured Career Roadmap</li>
+            </ul>
           </div>
-          <div class="mb-3">
-            <label for="userPhone" class="form-label">Phone Number</label>
-            <input type="tel" class="form-control rts-input" id="userPhone" name="phone" required placeholder="+91 98765 43210">
+
+          <div class="rts-appt-aside-foot">
+            <div class="rts-appt-counsellor">
+              <strong>Anandhi Iyer</strong>
+              <span>CCA &middot; CCCIS (ACCPH-UK)</span>
+            </div>
+            <div class="rts-appt-contact-line">
+              <span>+91 9633566773</span>
+              <span>&middot;</span>
+              <span>Trivandrum &middot; Nagercoil &middot; Online</span>
+            </div>
           </div>
-          <div class="mb-3">
-            <label for="userStage" class="form-label">Current Stage</label>
-            <select class="form-select rts-input" id="userStage" name="stage">
-              <option value="student">High School / College Student</option>
-              <option value="graduate">Recent Graduate</option>
-              <option value="professional">Working Professional</option>
-            </select>
+        </div>
+
+        <!-- Right Dynamic Appointment Form -->
+        <div class="col-12 col-lg-7 rts-appt-form-col">
+          <div class="rts-appt-form-head">
+            <div>
+              <span class="rts-appt-step-label">Appointment Details</span>
+              <h4 class="rts-appt-form-title mb-0">Tell us how we can help</h4>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <button type="submit" class="rts-btn btn-dark w-100">Submit Request</button>
-          <p class="form-feedback mt-2 mb-0" id="formFeedback" role="status" aria-live="polite"></p>
-        </form>
+
+          <form class="modal-form rts-appt-form" id="modalForm">
+            <div class="mb-3">
+              <label for="apptCategory" class="form-label">Select Consultation Category</label>
+              <select class="form-select rts-input rts-appt-select" id="apptCategory" name="category" required>
+                <option value="students">Students</option>
+                <option value="professionals">Professionals</option>
+                <option value="abroad">Abroad Studies</option>
+                <option value="online-degrees">Online Degrees</option>
+                <option value="ielts">IELTS</option>
+              </select>
+            </div>
+
+            <!-- Dynamic Category-Specific Fields -->
+            <div class="rts-appt-dynamic row g-3 mb-3" id="apptDynamicFields"></div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="userName" class="form-label">Full Name</label>
+                <input type="text" class="form-control rts-input" id="userName" name="name" required placeholder="Enter your full name">
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="userPhone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control rts-input" id="userPhone" name="phone" required placeholder="+91 98765 43210">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-7">
+                <label for="userEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control rts-input" id="userEmail" name="email" required placeholder="you@example.com">
+              </div>
+              <div class="col-12 col-sm-5">
+                <label for="apptMode" class="form-label">Session Mode</label>
+                <select class="form-select rts-input" id="apptMode" name="mode">
+                  <option value="Online (Video Call)">Online (Video)</option>
+                  <option value="In-Person — Trivandrum">Trivandrum</option>
+                  <option value="In-Person — Nagercoil">Nagercoil</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="rts-btn btn-dark w-100 mt-1">
+              <span>Confirm Appointment Request</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <p class="form-feedback mt-2 mb-0" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
   </div>

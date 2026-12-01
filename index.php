@@ -106,7 +106,7 @@ $defaultServices = [
         'description' => 'Build your English proficiency with structured IELTS preparation, expert guidance and practice sessions.',
         'icon_path'   => 'assets/icons/puzzle.svg',
         'cta_label'   => 'Know More',
-        'cta_type'    => 'counselling',
+        'cta_type'    => 'ielts',
     ],
     [
         'title'       => 'College & Higher Education Guidance',
@@ -120,14 +120,14 @@ $defaultServices = [
         'description' => 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.',
         'icon_path'   => 'assets/icons/job-share-dark.svg',
         'cta_label'   => 'Know More',
-        'cta_type'    => 'counselling',
+        'cta_type'    => 'professionals',
     ],
     [
         'title'       => 'Online Degrees',
-        'description' => 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from reputed universities—matched to your career goals and schedule.',
+        'description' => 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from top-ranked colleges in India and abroad for working professionals—matched to your career goals and schedule.',
         'icon_path'   => 'assets/icons/puzzle.svg',
         'cta_label'   => 'Explore Online Degrees',
-        'cta_type'    => 'counselling',
+        'cta_type'    => 'online-degrees',
     ],
 ];
 $services = dbFetchAllOrFallback(
@@ -415,10 +415,6 @@ include __DIR__ . '/includes/header.php';
                 loading="lazy"
               >
             </div>
-            <figcaption class="about-story-caption">
-              <span class="about-story-dot" aria-hidden="true"></span>
-              <span>One-to-One Career Counselling &middot; India &amp; Global Pathways</span>
-            </figcaption>
           </figure>
         </div>
         <div class="col-12 col-lg-6 about-desc-col" data-node-id="68:591">

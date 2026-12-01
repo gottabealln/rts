@@ -65,39 +65,241 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Bootstrap 5 Counselling & Assessment Modal
+  // 2. Bootstrap 5 Professional Book an Appointment Modal (Dynamic Category Dropdown)
   const modalEl = document.getElementById('actionModal');
   const modalTitle = document.getElementById('modalTitle');
   const modalSubtitle = document.getElementById('modalSubtitle');
   const modalForm = document.getElementById('modalForm');
   const formFeedback = document.getElementById('formFeedback');
+  const apptCategory = document.getElementById('apptCategory');
+  const apptDynamicFields = document.getElementById('apptDynamicFields');
+  const apptSummaryTitle = document.getElementById('apptSummaryTitle');
+  const apptSummaryDesc = document.getElementById('apptSummaryDesc');
+  const apptSummaryList = document.getElementById('apptSummaryList');
   const bsModal = modalEl && window.bootstrap ? new window.bootstrap.Modal(modalEl) : null;
 
-  const modalCopy = {
-    counselling: {
-      title: 'Book Free Counselling',
-      subtitle: 'Schedule your Scientific Career Assessment & Personalised Career Mapping session with our experts.',
-      inquiryType: 'counselling',
-    },
-    assessment: {
-      title: 'Start Scientific Career Assessment',
-      subtitle: 'Tell us about your stage so we can match you with Scientific Career Assessment & Personalised Career Mapping.',
+  const appointmentCategories = {
+    students: {
+      label: 'Students',
       inquiryType: 'assessment',
+      stageValue: 'student',
+      summaryTitle: 'For Students',
+      summaryDesc: 'Clarity on subjects, streams, courses, and colleges backed by 5-Dimensional Scientific Career Assessment.',
+      highlights: [
+        '5-Dimensional Scientific Career Analysis',
+        '22+ Page Personalised Career Report',
+        '15-Year Structured Career Roadmap',
+      ],
+      fields: [
+        {
+          id: 'apptStudentLevel',
+          label: 'Current Class / Level',
+          options: ['Classes 8–10', 'Classes 11–12', 'Undergraduate / College', 'Recent Graduate'],
+        },
+        {
+          id: 'apptStudentGoal',
+          label: 'Primary Focus',
+          options: [
+            '5-Dimensional Career Assessment',
+            'Subject & Stream Selection',
+            'College & Course Shortlisting',
+            'Personalised Career Mapping',
+          ],
+        },
+      ],
     },
-    'study-abroad': {
-      title: 'Book Study-Abroad Counselling',
-      subtitle: 'Explore top universities across the UK, USA, Canada, Australia, Europe & more. Book your personalised study-abroad appointment.',
+    professionals: {
+      label: 'Professionals',
       inquiryType: 'counselling',
+      stageValue: 'professional',
+      summaryTitle: 'For Working Professionals',
+      summaryDesc: 'Strategic career transitions, upskilling pathways, and higher-education planning aligned with your growth goals.',
+      highlights: [
+        'Advanced Scientific Career & EQ Assessment',
+        'Career Pivot & Role Transition Strategy',
+        'Executive & Upskilling Pathway Mapping',
+      ],
+      fields: [
+        {
+          id: 'apptProfExp',
+          label: 'Years of Experience',
+          options: ['0–2 Years', '3–5 Years', '6–10 Years', '10+ Years'],
+        },
+        {
+          id: 'apptProfGoal',
+          label: 'Primary Objective',
+          options: [
+            'Career Transition / Pivot',
+            'Profile Building & Upskilling',
+            'Higher Education / MBA',
+            '5-Dimensional Career Assessment',
+          ],
+        },
+      ],
+    },
+    abroad: {
+      label: 'Abroad Studies',
+      inquiryType: 'counselling',
+      stageValue: 'study-abroad',
+      summaryTitle: 'Overseas Education',
+      summaryDesc: 'End-to-end global admissions mentoring across Europe, the UK, USA, Canada, Australia, and leading universities.',
+      highlights: [
+        'Unbiased Country & University Shortlisting',
+        'SOP, LOR & Scholarship Application Support',
+        'Visa Documentation & Pre-Departure Readiness',
+      ],
+      fields: [
+        {
+          id: 'apptAbroadDest',
+          label: 'Preferred Destination',
+          options: [
+            'Europe / Germany',
+            'United Kingdom',
+            'United States',
+            'Canada',
+            'Australia / New Zealand',
+            'Ireland / Singapore',
+            'Not Decided Yet',
+          ],
+        },
+        {
+          id: 'apptAbroadLevel',
+          label: 'Target Degree Level',
+          options: ['Master’s / MS', 'Bachelor’s / UG', 'MBA / Executive', 'PhD / Research'],
+        },
+      ],
+    },
+    'online-degrees': {
+      label: 'Online Degrees',
+      inquiryType: 'counselling',
+      stageValue: 'online-degrees',
+      summaryTitle: 'Online Degrees',
+      summaryDesc: 'Flexible UGC-entitled online UG, PG, and MBA programmes from top-ranked colleges in India and abroad for working professionals.',
+      highlights: [
+        'Top-Ranked Colleges in India & Abroad',
+        'UGC-Entitled Flexible UG, PG & MBA Tracks',
+        'Matched to Your Career Goals & Schedule',
+      ],
+      fields: [
+        {
+          id: 'apptOnlineProg',
+          label: 'Programme Type',
+          options: [
+            'Online MBA / Executive MBA',
+            'Online PG (MCA / M.Com / MA)',
+            'Online UG (BBA / BCA / B.Com)',
+            'Global Online Degree',
+          ],
+        },
+        {
+          id: 'apptOnlineRegion',
+          label: 'Preferred Region',
+          options: ['Top-Ranked Colleges in India', 'Abroad / International Universities', 'Both India & Abroad'],
+        },
+      ],
+    },
+    ielts: {
+      label: 'IELTS',
+      inquiryType: 'counselling',
+      stageValue: 'ielts',
+      summaryTitle: 'IELTS Preparation',
+      summaryDesc: 'Structured IELTS Academic & General Training with personalised band-improvement coaching and mock tests.',
+      highlights: [
+        'All 4 Modules: Listening, Reading, Writing, Speaking',
+        'Personalised Feedback & Practice Sessions',
+        'Target Band Strategy for Admissions & Visas',
+      ],
+      fields: [
+        {
+          id: 'apptIeltsModule',
+          label: 'IELTS Module',
+          options: ['IELTS Academic', 'IELTS General Training', 'Not Sure Yet'],
+        },
+        {
+          id: 'apptIeltsTarget',
+          label: 'Target Band / Timeline',
+          options: ['Band 7.0+ (1–2 Months)', 'Band 7.5+ (1–2 Months)', 'Exam in 3+ Months', 'Just Starting Prep'],
+        },
+      ],
     },
   };
 
   let currentInquiryType = 'counselling';
 
+  function renderCategoryDetails(catKey) {
+    const cfg = appointmentCategories[catKey] || appointmentCategories.students;
+    currentInquiryType = cfg.inquiryType;
+
+    if (apptSummaryTitle) apptSummaryTitle.textContent = cfg.summaryTitle;
+    if (apptSummaryDesc) apptSummaryDesc.textContent = cfg.summaryDesc;
+    if (apptSummaryList) {
+      apptSummaryList.innerHTML = cfg.highlights.map((h) => `<li>${h}</li>`).join('');
+    }
+
+    if (apptDynamicFields) {
+      apptDynamicFields.innerHTML = cfg.fields
+        .map(
+          (field) => `
+            <div class="col-12 col-sm-6">
+              <label for="${field.id}" class="form-label">${field.label}</label>
+              <select class="form-select rts-input" id="${field.id}" data-dynamic-label="${field.label}">
+                ${field.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+              </select>
+            </div>
+          `
+        )
+        .join('');
+    }
+  }
+
+  if (apptCategory) {
+    apptCategory.addEventListener('change', (e) => {
+      renderCategoryDetails(e.target.value);
+    });
+    renderCategoryDetails(apptCategory.value || 'students');
+  }
+
+  const modalTriggerMap = {
+    counselling: {
+      category: 'students',
+      title: 'Book an Appointment',
+      subtitle: 'Choose your consultation category to see tailored session details and reserve your slot.',
+    },
+    assessment: {
+      category: 'students',
+      title: 'Start 5-Dimensional Assessment',
+      subtitle: 'Schedule your 5-Dimensional Scientific Career Assessment & Personalised Career Mapping session.',
+    },
+    'study-abroad': {
+      category: 'abroad',
+      title: 'Book Study-Abroad Consultation',
+      subtitle: 'Explore top universities across Europe, the UK, USA, Canada, Australia & more.',
+    },
+    'online-degrees': {
+      category: 'online-degrees',
+      title: 'Explore Online Degrees',
+      subtitle: 'Get matched with top-ranked online UG, PG, and MBA programmes in India and abroad.',
+    },
+    ielts: {
+      category: 'ielts',
+      title: 'IELTS Training Consultation',
+      subtitle: 'Build a structured IELTS preparation plan tailored to your target band score.',
+    },
+    professionals: {
+      category: 'professionals',
+      title: 'Professional Career Consultation',
+      subtitle: 'Discuss career transitions, upskilling, and higher education options with our experts.',
+    },
+  };
+
   function openModal(type) {
-    const copy = modalCopy[type] || modalCopy.counselling;
-    currentInquiryType = copy.inquiryType || 'counselling';
-    if (modalTitle) modalTitle.textContent = copy.title;
-    if (modalSubtitle) modalSubtitle.textContent = copy.subtitle;
+    const preset = modalTriggerMap[type] || modalTriggerMap.counselling;
+    if (modalTitle) modalTitle.textContent = preset.title;
+    if (modalSubtitle) modalSubtitle.textContent = preset.subtitle;
+    if (apptCategory) {
+      apptCategory.value = preset.category;
+      renderCategoryDetails(preset.category);
+    }
     if (formFeedback) formFeedback.textContent = '';
     if (bsModal) {
       bsModal.show();
@@ -122,12 +324,21 @@ document.addEventListener('DOMContentLoaded', () => {
     modalForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = modalForm.querySelector('button[type="submit"]');
+      const catKey = apptCategory ? apptCategory.value : 'students';
+      const cfg = appointmentCategories[catKey] || appointmentCategories.students;
+
+      const dynamicSummary = Array.from(modalForm.querySelectorAll('[data-dynamic-label]'))
+        .map((sel) => `${sel.getAttribute('data-dynamic-label')}: ${sel.value}`)
+        .join(' | ');
+      const modeVal = modalForm.querySelector('#apptMode')?.value || 'Online (Video Call)';
+
       const payload = {
         inquiry_type: currentInquiryType,
         name: (modalForm.querySelector('#userName')?.value || '').trim(),
         email: (modalForm.querySelector('#userEmail')?.value || '').trim(),
         phone: (modalForm.querySelector('#userPhone')?.value || '').trim(),
-        stage: modalForm.querySelector('#userStage')?.value || 'student',
+        stage: cfg.stageValue,
+        message: `Category: ${cfg.label} | ${dynamicSummary} | Mode: ${modeVal}`,
       };
 
       if (submitBtn) submitBtn.disabled = true;
@@ -141,10 +352,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const data = await res.json();
         if (formFeedback) {
-          formFeedback.textContent = data.message || (data.success ? 'Request submitted!' : 'Could not submit request.');
+          formFeedback.textContent = data.message || (data.success ? 'Appointment request submitted!' : 'Could not submit request.');
         }
         if (data.success) {
           modalForm.reset();
+          if (apptCategory) {
+            apptCategory.value = catKey;
+            renderCategoryDetails(catKey);
+          }
         }
       } catch (err) {
         if (formFeedback) {
@@ -326,6 +541,8 @@ document.addEventListener('DOMContentLoaded', () => {
       '.why-promise-item',
       '.service-tile',
       '.svc-card',
+      '.five-dim-card',
+      '.five-dim-summary-card',
       '.program-block',
       '.mission-item',
       '.founder-card',

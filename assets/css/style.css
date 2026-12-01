@@ -4265,15 +4265,13 @@ body.intro-done .hero-card::before {
 .about-story-media {
   margin-top: 28px;
   max-width: 520px;
-  background-color: var(--color-mint-bg);
-  border: 1px solid rgba(40, 56, 65, 0.12);
   border-radius: var(--radius-lg);
-  padding: 10px 10px 14px;
-  box-shadow: 0 14px 32px rgba(16, 32, 46, 0.06);
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(16, 32, 46, 0.08);
 }
 
 .about-story-img-wrap {
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background-color: #e9f0ec;
@@ -5073,6 +5071,373 @@ body.intro-done .hero-card::before {
 
 .why-track-foot-light {
   border-top-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Services Page — 5-Dimensional Scientific Career Analysis Spotlight */
+.five-dim-card {
+  background-color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+@media (hover: hover) {
+  .five-dim-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.28);
+  }
+}
+
+.five-dim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(40, 56, 65, 0.1);
+}
+
+.five-dim-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.five-dim-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-mint-bg);
+  color: var(--color-slate);
+}
+
+.five-dim-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.35px;
+  color: var(--color-black);
+  margin: 0;
+}
+
+.five-dim-desc {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #4a5560;
+}
+
+.five-dim-summary-card {
+  background: linear-gradient(180deg, var(--color-slate) 0%, var(--color-slate) 37.667%, var(--color-amber) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 28px 26px;
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.five-dim-summary-tag {
+  display: inline-flex;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 12px;
+}
+
+.five-dim-summary-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.35px;
+  color: var(--color-white);
+  margin: 0 0 14px;
+}
+
+.five-dim-deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.five-dim-deliverables li {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.five-dim-deliverables li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+/* ==========================================================================
+   Redesigned Professional Book an Appointment Modal
+   ========================================================================== */
+#actionModal {
+  z-index: 1060;
+}
+
+#actionModal .modal-dialog {
+  max-width: 880px;
+  width: calc(100% - 2rem);
+  margin: 1.5rem auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#actionModal .rts-appt-modal {
+  border: 1px solid rgba(40, 56, 65, 0.14);
+  border-radius: var(--radius-lg) !important;
+  padding: 0 !important;
+  box-shadow: 0 28px 64px rgba(16, 32, 46, 0.24);
+  background-color: var(--color-white);
+}
+
+.rts-appt-aside {
+  background: linear-gradient(170deg, #074435 0%, #0d2b28 58%, #283841 100%);
+  color: var(--color-white);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+}
+
+.rts-appt-aside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-amber) 0%, rgba(244, 157, 51, 0.2) 100%);
+}
+
+.rts-appt-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  margin-bottom: 8px;
+}
+
+.rts-appt-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  color: var(--color-white);
+  margin: 0 0 8px;
+}
+
+.rts-appt-subtitle {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.rts-appt-summary {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.rts-appt-summary-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  margin-bottom: 6px;
+}
+
+.rts-appt-summary-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--color-white);
+  margin: 0 0 6px;
+}
+
+.rts-appt-summary-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 14px;
+}
+
+.rts-appt-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rts-appt-summary-list li {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.rts-appt-summary-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-amber);
+}
+
+.rts-appt-aside-foot {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rts-appt-counsellor {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rts-appt-counsellor strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-white);
+}
+
+.rts-appt-counsellor span {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-amber);
+}
+
+.rts-appt-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.rts-appt-form-col {
+  background-color: var(--color-white);
+  padding: 34px 36px;
+}
+
+.rts-appt-form-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(40, 56, 65, 0.1);
+}
+
+.rts-appt-step-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  margin-bottom: 3px;
+}
+
+.rts-appt-form-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-black);
+}
+
+.rts-appt-form .form-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-slate-deep);
+  margin-bottom: 6px;
+}
+
+.rts-appt-select {
+  font-weight: 500;
+  border-color: rgba(7, 68, 53, 0.35);
+  background-color: var(--color-mint-bg);
+}
+
+.rts-appt-dynamic {
+  background-color: #f8fbf9;
+  border: 1px solid rgba(40, 56, 65, 0.1);
+  border-radius: 12px;
+  padding: 6px 6px 16px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (max-width: 991px) {
+  .rts-appt-aside {
+    padding: 24px 22px;
+    gap: 18px;
+  }
+
+  .rts-appt-form-col {
+    padding: 22px 20px 24px;
+  }
 }
 
 /* ==========================================================================
