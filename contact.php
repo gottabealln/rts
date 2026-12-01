@@ -10,6 +10,13 @@ $siteSettings = getSiteSettings([
     'contact_phone' => '+91 9633566773',
 ]);
 
+$contactHero = getPageContent('contact', 'hero', [
+    'eyebrow'  => 'CONTACT ROAD TO SUCCESS',
+    'title'    => "Let’s Build Your Study &\nCareer Roadmap Together",
+    'subtitle' => 'Reach out for Scientific Career Assessment & Personalised Career Mapping, Indian or overseas admissions, and IELTS preparation.',
+]);
+$contactHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$contactHero['title']))));
+
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/navbar.php';
 ?>
@@ -22,14 +29,15 @@ include __DIR__ . '/includes/navbar.php';
         <div class="site-header-spacer" aria-hidden="true"></div>
         <div class="page-hero-content">
           <div class="hero-badge">
-            <span>CONTACT ROAD TO SUCCESS</span>
+            <span><?= htmlspecialchars($contactHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-line-mask"><span class="hero-line">Let’s Build Your Study &amp;</span></span>
-            <span class="hero-line-mask"><span class="hero-line">Career Roadmap Together</span></span>
+            <?php foreach ($contactHeroLines as $line): ?>
+              <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
+            <?php endforeach; ?>
           </h1>
           <p class="hero-subtitle mb-0">
-            Reach out for Scientific Career Assessment &amp; Personalised Career Mapping, Indian or overseas admissions, and IELTS preparation.
+            <?= htmlspecialchars($contactHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
           </p>
         </div>
       </div>

@@ -110,6 +110,17 @@ $faqs = dbFetchAllOrFallback(
     $defaultFaqs
 );
 
+$svcHero = getPageContent('services', 'hero', [
+    'eyebrow'  => 'EDUCATION & CAREER SOLUTIONS',
+    'title'    => "Education & Career Solutions,\nAll in One Place",
+    'subtitle' => 'Whatever your aspirations, we’re here to turn possibilities into opportunities — from Scientific Career Assessment & Personalised Career Mapping to global university admissions and IELTS training.',
+]);
+$svcHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$svcHero['title']))));
+$svcFiveD = getPageContent('services', 'five_d', [
+    'title'    => '5-Dimensional Scientific Career Analysis',
+    'subtitle' => 'Before choosing a stream, degree, or university, we evaluate five scientific dimensions of your profile—turning self-discovery into a clear, data-backed career roadmap.',
+]);
+
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/navbar.php';
 ?>
@@ -122,14 +133,15 @@ include __DIR__ . '/includes/navbar.php';
         <div class="site-header-spacer" aria-hidden="true"></div>
         <div class="page-hero-content">
           <div class="hero-badge">
-            <span>EDUCATION &amp; CAREER SOLUTIONS</span>
+            <span><?= htmlspecialchars($svcHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-line-mask"><span class="hero-line">Education &amp; Career Solutions,</span></span>
-            <span class="hero-line-mask"><span class="hero-line">All in One Place</span></span>
+            <?php foreach ($svcHeroLines as $line): ?>
+              <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
+            <?php endforeach; ?>
           </h1>
           <p class="hero-subtitle mb-0">
-            Whatever your aspirations, we’re here to turn possibilities into opportunities — from Scientific Career Assessment &amp; Personalised Career Mapping to global university admissions and IELTS training.
+            <?= htmlspecialchars($svcHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
           </p>
         </div>
       </div>
@@ -214,10 +226,10 @@ include __DIR__ . '/includes/navbar.php';
     <div class="container-fluid rts-container solutions-inner">
       <div class="solutions-header">
         <h2 class="section-heading section-heading-center solutions-heading">
-          5-Dimensional Scientific Career Analysis
+          <?= htmlspecialchars($svcFiveD['title'], ENT_QUOTES, 'UTF-8') ?>
         </h2>
         <p class="solutions-subtitle">
-          Before choosing a stream, degree, or university, we evaluate five scientific dimensions of your profile—turning self-discovery into a clear, data-backed career roadmap.
+          <?= htmlspecialchars($svcFiveD['subtitle'], ENT_QUOTES, 'UTF-8') ?>
         </p>
       </div>
 

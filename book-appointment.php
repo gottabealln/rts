@@ -53,6 +53,13 @@ $approvedReviews = dbFetchAllOrFallback(
     $defaultTestimonials
 );
 
+$apptHero = getPageContent('book-appointment', 'hero', [
+    'eyebrow'  => 'LEAD CAREER COUNSELLOR & STUDY ABROAD ADVISOR',
+    'title'    => 'Anandhi Iyer',
+    'subtitle' => 'With over two decades of experience in Psychology, Counselling, and international higher education, Anandhi Iyer guides school students, graduates, and working professionals through 5-Dimensional Scientific Career Assessment, Indian and global university admissions, online degrees, and IELTS preparation.',
+    'body'     => 'Your aspirations matter. Your journey matters. Your success is my mission.',
+]);
+
 include __DIR__ . '/includes/header.php';
 ?>
 
@@ -102,17 +109,17 @@ include __DIR__ . '/includes/header.php';
 
           <div class="col-12 col-lg-8">
             <div class="hero-badge mb-3">
-              <span>LEAD CAREER COUNSELLOR &amp; STUDY ABROAD ADVISOR</span>
+              <span><?= htmlspecialchars($apptHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
             </div>
-            <h1 class="appt-hero-name">Anandhi Iyer</h1>
+            <h1 class="appt-hero-name"><?= htmlspecialchars($apptHero['title'], ENT_QUOTES, 'UTF-8') ?></h1>
             <p class="appt-hero-roles">
               Founder – Road To Success (RTS) &middot; Education &amp; Career Consultant &middot; Certified Career Analyst (CCA) &middot; Certified Career Counsellor for International Studies (CCCIS, ACCPH-UK)
             </p>
             <p class="appt-hero-bio">
-              With over two decades of experience in Psychology, Counselling, and international higher education, Anandhi Iyer guides school students, graduates, and working professionals through 5-Dimensional Scientific Career Assessment, Indian and global university admissions, online degrees, and IELTS preparation.
+              <?= htmlspecialchars($apptHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
             </p>
             <blockquote class="appt-hero-quote">
-              &ldquo;Your aspirations matter. Your journey matters. Your success is my mission.&rdquo;
+              &ldquo;<?= htmlspecialchars($apptHero['body'], ENT_QUOTES, 'UTF-8') ?>&rdquo;
             </blockquote>
             <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
               <a href="#book-section" class="rts-btn btn-white">

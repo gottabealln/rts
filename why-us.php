@@ -71,6 +71,13 @@ $testimonials = dbFetchAllOrFallback(
     $defaultTestimonials
 );
 
+$whyHero = getPageContent('why-us', 'hero', [
+    'eyebrow'  => 'WHY CHOOSE RTS',
+    'title'    => "Why Students & Professionals\nTrust Road to Success",
+    'subtitle' => 'Personalised, transparent and responsible guidance built on trust, integrity, and Scientific Career Assessment & Personalised Career Mapping.',
+]);
+$whyHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$whyHero['title']))));
+
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/navbar.php';
 ?>
@@ -83,14 +90,15 @@ include __DIR__ . '/includes/navbar.php';
         <div class="site-header-spacer" aria-hidden="true"></div>
         <div class="page-hero-content">
           <div class="hero-badge">
-            <span>WHY CHOOSE RTS</span>
+            <span><?= htmlspecialchars($whyHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-line-mask"><span class="hero-line">Why Students &amp; Professionals</span></span>
-            <span class="hero-line-mask"><span class="hero-line">Trust Road to Success</span></span>
+            <?php foreach ($whyHeroLines as $line): ?>
+              <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
+            <?php endforeach; ?>
           </h1>
           <p class="hero-subtitle mb-0">
-            Personalised, transparent and responsible guidance built on trust, integrity, and Scientific Career Assessment &amp; Personalised Career Mapping.
+            <?= htmlspecialchars($whyHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
           </p>
         </div>
       </div>

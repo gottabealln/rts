@@ -126,3 +126,32 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`setting_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 9. Admin Dashboard Users
+CREATE TABLE IF NOT EXISTS `admin_users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(180) NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `role` ENUM('admin', 'editor') NOT NULL DEFAULT 'admin',
+  `active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_admin_users_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 10. Dynamic Page Sections (CMS Content for All Frontend Pages)
+CREATE TABLE IF NOT EXISTS `page_sections` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `page_key` VARCHAR(60) NOT NULL,
+  `section_key` VARCHAR(60) NOT NULL,
+  `eyebrow` VARCHAR(180) NULL,
+  `title` VARCHAR(255) NULL,
+  `subtitle` TEXT NULL,
+  `body` TEXT NULL,
+  `cta_label` VARCHAR(120) NULL,
+  `cta_url` VARCHAR(255) NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_page_section` (`page_key`, `section_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

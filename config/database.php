@@ -98,3 +98,39 @@ function getSiteSettings(array $defaults = []): array
         return $defaults;
     }
 }
+
+/**
+ * Fetch editable page section content from `page_sections` with safe defaults.
+ * Caches all sections for a given page_key in memory for the current request.
+ */
+function getPageContent(string $pageKey, string $sectionKey, array $defaults = []): array
+{
+    static $cache = [];
+
+    if (!isset($cache[$pageKey])) {
+        $cache[$pageKey] = [];
+        $pdo = getDbConnection();
+        if ($pdo) {
+            try {
+                $stmt = $pdo->prepare(
+                    'SELECT section_key, eyebrow, title, subtitle, body, cta_label, cta_url FROM page_sections WHERE page_key = :page_key'
+                );
+                $stmt->execute([':page_key' => $pageKey]);
+                foreach ($stmt->fetchAll() as $row) {
+                    $cache[$pageKey][$row['section_key']] = $row;
+                }
+            } catch (PDOException $e) {
+                $cache[$pageKey] = [];
+            }
+        }
+    }
+
+    $stored = $cache[$pageKey][$sectionKey] ?? [];
+    $merged = $defaults;
+    foreach (['eyebrow', 'title', 'subtitle', 'body', 'cta_label', 'cta_url'] as $field) {
+        if (isset($stored[$field]) && trim((string)$stored[$field]) !== '') {
+            $merged[$field] = (string)$stored[$field];
+        }
+    }
+    return $merged;
+}

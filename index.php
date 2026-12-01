@@ -309,6 +309,19 @@ $insights = dbFetchAllOrFallback(
     $defaultInsights
 );
 
+$homeHero = getPageContent('home', 'hero', [
+    'eyebrow'   => 'ROAD TO SUCCESS | EDUCATION & CAREER SERVICES',
+    'title'     => "Every Dream Begins with a Vision.\nEvery Success with the Right Guidance.",
+    'subtitle'  => 'Discover Your Potential. Shape Your Future. Explore Scientific Career Assessment & Personalised Career Mapping, overseas education, IELTS preparation, Indian university admissions, and flexible online degrees — all under one roof.',
+    'cta_label' => 'Book Appointment',
+]);
+$homeAbout = getPageContent('home', 'about', [
+    'title'    => 'So, What is Road to Success?',
+    'subtitle' => 'Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future. With so many choices in India and overseas, we bring personalised guidance, so you decide with clarity, not confusion.',
+    'body'     => 'Through our 5-Dimensional Scientific Career Assessment & Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.',
+]);
+$homeHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$homeHero['title']))));
+
 include __DIR__ . '/includes/header.php';
 ?>
 
@@ -324,20 +337,19 @@ include __DIR__ . '/includes/header.php';
         <div class="hero-content" data-node-id="68:532">
           <div class="hero-text-col" data-node-id="68:533">
             <div class="hero-copy" data-node-id="68:534">
-              <div class="hero-badge" data-node-id="68:535">
-                <span>ROAD TO SUCCESS | EDUCATION &amp; CAREER SERVICES</span>
-              </div>
+              
               <h1 class="hero-title" data-node-id="68:537">
-                <span class="hero-line-mask"><span class="hero-line">Every Dream <br> Begins with a Vision.</span></span>
-                <span class="hero-line-mask"><span class="hero-line">Every Success with the Right Guidance.</span></span>
+                <?php foreach ($homeHeroLines as $line): ?>
+                  <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
+                <?php endforeach; ?>
               </h1>
               <p class="hero-subtitle" data-node-id="68:538">
-                Discover Your Potential. Shape Your Future. Explore Scientific Career Assessment &amp; Personalised Career Mapping, overseas education, IELTS preparation, Indian university admissions, and flexible online degrees — all under one roof.
+                <?= htmlspecialchars($homeHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
               </p>
             </div>
             <div class="hero-actions d-flex flex-wrap align-items-center gap-3" data-node-id="68:539">
               <a href="book-appointment.php" class="rts-btn btn-dark" data-node-id="68:540">
-                Book Appointment
+                <?= htmlspecialchars($homeHero['cta_label'], ENT_QUOTES, 'UTF-8') ?>
               </a>
               <a href="services.php" class="rts-btn btn-outline-white" data-node-id="68:542">
                 Our Services
@@ -419,10 +431,10 @@ include __DIR__ . '/includes/header.php';
         </div>
         <div class="col-12 col-lg-6 about-desc-col" data-node-id="68:591">
           <p data-node-id="68:592">
-            Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future. With so many choices in India and overseas, we bring personalised guidance, so you decide with clarity, not confusion.
+            <?= htmlspecialchars($homeAbout['subtitle'], ENT_QUOTES, 'UTF-8') ?>
           </p>
           <p data-node-id="68:593">
-            Through our 5-Dimensional Scientific Career Assessment &amp; Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.
+            <?= htmlspecialchars($homeAbout['body'], ENT_QUOTES, 'UTF-8') ?>
           </p>
           <div class="about-highlights">
             <div class="about-highlight-item">

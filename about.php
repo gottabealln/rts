@@ -95,6 +95,19 @@ $stats = dbFetchAllOrFallback(
     $defaultStats
 );
 
+$aboutHero = getPageContent('about', 'hero', [
+    'eyebrow'  => 'ABOUT ROAD TO SUCCESS',
+    'title'    => "Two Decades of Turning\nAspirations into Direction.",
+    'subtitle' => 'Founded by Anandhi Iyer, Road to Success (RTS) is an independent career and higher-education advisory helping students and professionals navigate India and global study pathways with clarity.',
+]);
+$aboutHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$aboutHero['title']))));
+$founderCms = getPageContent('about', 'founder', [
+    'eyebrow'  => 'Meet Our Founder',
+    'title'    => 'Anandhi Iyer',
+    'subtitle' => 'Founder – RTS Education & Career Services · Education & Career Consultant · Career Coach · Study Abroad Expert · Higher Education Advisor',
+    'body'     => 'Your aspirations matter. Your journey matters. Your success is my mission.',
+]);
+
 include __DIR__ . '/includes/header.php';
 include __DIR__ . '/includes/navbar.php';
 ?>
@@ -107,14 +120,15 @@ include __DIR__ . '/includes/navbar.php';
         <div class="site-header-spacer" aria-hidden="true"></div>
         <div class="page-hero-content">
           <div class="hero-badge">
-            <span>ABOUT ROAD TO SUCCESS</span>
+            <span><?= htmlspecialchars($aboutHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
           <h1 class="hero-title">
-            <span class="hero-line-mask"><span class="hero-line">Two Decades of Turning</span></span>
-            <span class="hero-line-mask"><span class="hero-line">Aspirations into Direction.</span></span>
+            <?php foreach ($aboutHeroLines as $line): ?>
+              <span class="hero-line-mask"><span class="hero-line"><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></span></span>
+            <?php endforeach; ?>
           </h1>
           <p class="hero-subtitle mb-0">
-            Founded by Anandhi Iyer, Road to Success (RTS) is an independent career and higher-education advisory helping students and professionals navigate India and global study pathways with clarity.
+            <?= htmlspecialchars($aboutHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
           </p>
         </div>
       </div>
