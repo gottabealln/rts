@@ -272,7 +272,7 @@ include __DIR__ . '/includes/navbar.php';
   </section>
 
   <!-- Stage-Specific Program Cards -->
-  <section class="signature-section">
+  <section class="signature-section signature-section--mint">
     <div class="container-fluid rts-container signature-inner">
       <div class="row g-4">
         <div class="col-12 col-lg-6">
@@ -325,7 +325,7 @@ include __DIR__ . '/includes/navbar.php';
   </section>
 
   <!-- FAQ -->
-  <section class="faq-section">
+  <section class="faq-section faq-section--white">
     <div class="container-fluid rts-container">
       <div class="row g-5 align-items-start">
         <div class="col-12 col-lg-5">
@@ -336,13 +336,7 @@ include __DIR__ . '/includes/navbar.php';
           <p class="faq-subtitle">
             Everything you need to know about Scientific Career Assessment &amp; Personalised Career Mapping and study-abroad admissions is covered here.
           </p>
-          <div class="editorial-photo-wrap editorial-photo-faq mt-4">
-            <img
-              src="assets/images/services-campus.jpg"
-              alt="Graduates celebrating with mortarboard caps against a global city skyline"
-              loading="lazy"
-            >
-          </div>
+          
         </div>
         <div class="col-12 col-lg-7">
           <div class="accordion rts-accordion" id="servicesFaqAccordion">

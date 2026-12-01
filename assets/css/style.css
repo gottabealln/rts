@@ -1619,6 +1619,14 @@ button {
   background-color: var(--color-white);
 }
 
+.signature-section--mint {
+  background-color: var(--color-mint-bg);
+}
+
+.signature-section--mint .program-card-light {
+  background-color: var(--color-white);
+}
+
 .signature-inner {
   display: flex;
   flex-direction: column;
@@ -2083,6 +2091,15 @@ button {
 .faq-section {
   padding: 112px 0;
   background-color: var(--color-mint-bg);
+}
+
+.faq-section--white {
+  background-color: var(--color-white);
+}
+
+.faq-section--white .faq-item {
+  background-color: var(--color-mint-bg);
+  border-color: rgba(40, 56, 65, 0.08);
 }
 
 .faq-inner {

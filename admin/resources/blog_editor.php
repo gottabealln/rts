@@ -80,10 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $featured = isset($_POST['is_featured']) ? 1 : 0;
 
     if ($excerpt === '' && $content !== '') {
-        $plain = preg_replace('/!\[[^\]]*\]\([^\)]*\)/', ' ', $content);
-        $plain = preg_replace('/\[([^\]]+)\]\([^\)]*\)/', '$1', (string)$plain);
-        $plain = preg_replace('/[#*_>`~-]+/', ' ', strip_tags((string)$plain));
-        $plain = trim(preg_replace('/\s+/', ' ', (string)$plain));
+        $plain = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($content), ENT_QUOTES, 'UTF-8')));
         $excerpt = mb_substr($plain, 0, 180) . (mb_strlen($plain) > 180 ? '...' : '');
     }
     if ($metaTitle === '' && $title !== '') {
@@ -107,7 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             $stmt->execute([$title, $slug, $excerpt, $content, $category, $tags, $metaTitle, $metaDesc, $author, $featuredImg, $pubDate, $featured, $status, $id]);
             admin_flash('success', 'Article updated successfully.');
         } else {
-            // Ensure unique slug
             $check = $pdo->prepare('SELECT COUNT(*) FROM `blogs` WHERE slug = ?');
             $check->execute([$slug]);
             if ((int)$check->fetchColumn() > 0) {
@@ -141,6 +137,69 @@ $activeNav = 'blogs';
 require __DIR__ . '/../_header.php';
 ?>
 
+<style>
+  .rts-word-canvas {
+    min-height: 400px;
+    padding: 26px 28px;
+    border: 1px solid #d1d8d4;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.78;
+    color: #162028;
+    outline: none;
+  }
+  .rts-word-canvas:focus {
+    border-color: var(--rts-forest);
+    box-shadow: 0 0 0 3px rgba(7, 68, 53, 0.1);
+  }
+  .rts-word-canvas:empty::before {
+    content: attr(data-placeholder);
+    color: #9aa5ad;
+    pointer-events: none;
+  }
+  .rts-word-canvas h2, .rts-word-canvas h3, .rts-word-canvas h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #111827;
+    margin: 1.1em 0 0.45em;
+  }
+  .rts-word-canvas h2 { font-size: 22px; }
+  .rts-word-canvas h3 { font-size: 18px; }
+  .rts-word-canvas h4 { font-size: 16px; }
+  .rts-word-canvas blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    border-left: 3px solid var(--rts-forest);
+    background-color: var(--rts-mint);
+    color: #374550;
+    border-radius: 0 8px 8px 0;
+  }
+  .rts-word-canvas img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 14px 0;
+    display: block;
+  }
+  .rts-word-canvas table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  .rts-word-canvas th, .rts-word-canvas td {
+    border: 1px solid #cfd8d3;
+    padding: 8px 12px;
+    min-width: 60px;
+  }
+  .rts-word-canvas th {
+    background-color: var(--rts-mint);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+</style>
+
 <form method="post" id="rtsBlogEditorForm">
   <input type="hidden" name="_csrf" value="<?= e(admin_csrf_token()) ?>">
   <input type="hidden" name="id" value="<?= (int)$id ?>">
@@ -159,11 +218,11 @@ require __DIR__ . '/../_header.php';
         <h2 class="mb-0" style="font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:-0.02em;">
           <?= $isEdit ? 'Edit Blog Article' : 'New Blog Article' ?>
         </h2>
-        <span class="rts-status rts-status-<?= $curStatus === 'published' ? 'published' : 'pending' ?>" id="headerStatusBadge">
+        <span class="rts-status rts-status-<?= $curStatus === 'published' ? 'published' : 'pending' ?>">
           <?= ucfirst($curStatus) ?>
         </span>
       </div>
-      <p class="text-muted small mb-0 mt-1">Fill in the article title, body content, author details, and publishing status below.</p>
+      <p class="text-muted small mb-0 mt-1">Write and format your article visually just like MS Word — no HTML or code needed.</p>
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
@@ -182,11 +241,11 @@ require __DIR__ . '/../_header.php';
     </div>
   </div>
 
-  <!-- 2-Column TechBound-Style Editor Workspace -->
+  <!-- 2-Column Workspace -->
   <div class="row g-4 align-items-start">
-    <!-- Left Column: Title, Slug, Rich Write/Preview Editor, Excerpt -->
+    <!-- Left Column: Title, Permalink, MS Word Visual Editor, Excerpt -->
     <div class="col-12 col-lg-8 d-flex flex-column gap-4">
-      <!-- Title & Permalink Card -->
+      <!-- Title & Permalink -->
       <div class="rts-card">
         <label for="blogTitle" class="form-label small fw-semibold mb-2">Article Title <span class="text-danger">*</span></label>
         <input
@@ -215,18 +274,12 @@ require __DIR__ . '/../_header.php';
         </div>
       </div>
 
-      <!-- Write / Live Preview Content Card -->
+      <!-- MS Word-Style Visual Document Editor -->
       <div class="rts-card">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
-            <button type="button" class="rts-btn rts-btn-forest rts-btn-sm" id="tabWriteBtn">
-              <span class="material-symbols-outlined" style="font-size:16px;">edit_note</span>
-              <span>Write (Markdown)</span>
-            </button>
-            <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="tabPreviewBtn">
-              <span class="material-symbols-outlined" style="font-size:16px;">visibility</span>
-              <span>Live Preview</span>
-            </button>
+            <span class="material-symbols-outlined" style="color:var(--rts-forest);">description</span>
+            <h3 class="rts-card-title mb-0">Article Content</h3>
           </div>
           <div class="small text-muted d-flex align-items-center gap-3">
             <span id="wordCountLabel">0 words</span>
@@ -235,43 +288,87 @@ require __DIR__ . '/../_header.php';
           </div>
         </div>
 
-        <!-- Markdown Formatting Toolbar -->
+        <!-- MS Word Formatting Ribbon -->
         <div class="d-flex flex-wrap align-items-center gap-1 p-2 rounded-3 border mb-3" style="background:#f8fbf9;" id="editorToolbar">
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="## |">H2</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="### |">H3</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="#### |">H4</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm fw-bold" data-wrap="**|**">B</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm fst-italic" data-wrap="*|*">I</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="- |">List</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="1. |">1. List</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="> |">Quote</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="[|](https://)">Link</button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="openInsertImageBtn">
-            <span class="material-symbols-outlined" style="font-size:15px;">add_photo_alternate</span>
-            <span>Add Image</span>
+          <select id="wordBlockFormat" class="form-select form-select-sm rts-input" style="width:auto;min-width:130px;padding:4px 28px 4px 10px;font-size:12.5px;" aria-label="Text style">
+            <option value="P">Normal Text</option>
+            <option value="H2">Heading 2</option>
+            <option value="H3">Heading 3</option>
+            <option value="H4">Heading 4</option>
+            <option value="BLOCKQUOTE">Quote</option>
+          </select>
+
+          <span class="vr mx-1 text-muted"></span>
+
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm fw-bold" data-cmd="bold" title="Bold (Ctrl+B)">B</button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm fst-italic" data-cmd="italic" title="Italic (Ctrl+I)">I</button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm text-decoration-underline" data-cmd="underline" title="Underline (Ctrl+U)">U</button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm text-decoration-line-through" data-cmd="strikeThrough" title="Strikethrough">S</button>
+
+          <span class="vr mx-1 text-muted"></span>
+
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="justifyLeft" title="Align Left">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_align_left</span>
           </button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="openInsertTableBtn">
-            <span class="material-symbols-outlined" style="font-size:15px;">table</span>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="justifyCenter" title="Align Center">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_align_center</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="justifyRight" title="Align Right">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_align_right</span>
+          </button>
+
+          <span class="vr mx-1 text-muted"></span>
+
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="insertUnorderedList" title="Bullet List">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_list_bulleted</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="insertOrderedList" title="Numbered List">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_list_numbered</span>
+          </button>
+
+          <span class="vr mx-1 text-muted"></span>
+
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="insertLinkBtn" title="Insert Link">
+            <span class="material-symbols-outlined" style="font-size:16px;">link</span>
+            <span>Link</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="openInsertImageBtn" title="Upload or Insert Image">
+            <span class="material-symbols-outlined" style="font-size:16px;">add_photo_alternate</span>
+            <span>Image</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" id="openInsertTableBtn" title="Insert Editable Table">
+            <span class="material-symbols-outlined" style="font-size:16px;">table</span>
             <span>Table</span>
           </button>
-          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-wrap="\n---\n|">Divider</button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="insertHorizontalRule" title="Horizontal Line">
+            <span class="material-symbols-outlined" style="font-size:16px;">horizontal_rule</span>
+          </button>
+
+          <span class="vr mx-1 text-muted"></span>
+
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="undo" title="Undo">
+            <span class="material-symbols-outlined" style="font-size:16px;">undo</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="redo" title="Redo">
+            <span class="material-symbols-outlined" style="font-size:16px;">redo</span>
+          </button>
+          <button type="button" class="rts-btn rts-btn-outline rts-btn-sm" data-cmd="removeFormat" title="Clear Formatting">
+            <span class="material-symbols-outlined" style="font-size:16px;">format_clear</span>
+          </button>
         </div>
 
-        <!-- Markdown Editor Textarea -->
-        <textarea
-          id="blogContent"
-          name="content"
-          rows="12"
-          class="form-control rts-input"
-          style="font-family:monospace;font-size:13.5px;line-height:1.65;"
-          placeholder="Write your article in Markdown... e.g. ## Heading, **bold**, *italic*, - bullet points, > quote, [link](https://...)"
-        ><?= e($article['content'] ?? '') ?></textarea>
+        <!-- Visual Document Writing Canvas -->
+        <div
+          id="wordVisualEditor"
+          class="rts-word-canvas"
+          contenteditable="true"
+          data-placeholder="Start writing your article here just like MS Word... Select text to format headings, bold, lists, links, images, or tables."
+        ><?= (string)($article['content'] ?? '') ?></div>
 
-        <!-- Live Preview Pane -->
-        <div id="blogPreviewPane" class="d-none p-4 rounded-3 border bg-white" style="min-height:280px;line-height:1.7;"></div>
+        <textarea id="blogContent" name="content" class="d-none"><?= e($article['content'] ?? '') ?></textarea>
       </div>
 
-      <!-- Short Excerpt Card -->
+      <!-- Short Excerpt -->
       <div class="rts-card">
         <label for="blogExcerpt" class="form-label small fw-semibold mb-1">Short Excerpt</label>
         <p class="small text-muted mb-2">Shown on the Insights archive and homepage cards (auto-generated from body if left blank).</p>
@@ -279,7 +376,7 @@ require __DIR__ . '/../_header.php';
       </div>
     </div>
 
-    <!-- Right Column: Publishing Status & Author/Banner -->
+    <!-- Right Column: Publishing Status, SEO Metadata, Category & Tags, Author & Banner -->
     <div class="col-12 col-lg-4 d-flex flex-column gap-4">
       <div class="rts-card">
         <div class="d-flex align-items-center gap-2 mb-3">
@@ -290,14 +387,14 @@ require __DIR__ . '/../_header.php';
         <label class="form-label small fw-medium mb-2">Article Visibility</label>
         <div class="row g-2 mb-3">
           <div class="col-6">
-            <label class="d-block p-2 px-3 rounded-3 border cursor-pointer" style="cursor:pointer;background:<?= $curStatus === 'published' ? 'rgba(7,68,53,0.06)' : '#fff' ?>;border-color:<?= $curStatus === 'published' ? 'var(--rts-forest)' : '#d6ded9' ?> !important;">
+            <label class="d-block p-2 px-3 rounded-3 border" style="cursor:pointer;background:<?= $curStatus === 'published' ? 'rgba(7,68,53,0.06)' : '#fff' ?>;border-color:<?= $curStatus === 'published' ? 'var(--rts-forest)' : '#d6ded9' ?> !important;">
               <input type="radio" name="status" value="published"<?= $curStatus === 'published' ? ' checked' : '' ?> class="me-1">
               <strong class="small d-block">Published</strong>
               <span class="text-muted" style="font-size:11.5px;">Live on site</span>
             </label>
           </div>
           <div class="col-6">
-            <label class="d-block p-2 px-3 rounded-3 border cursor-pointer" style="cursor:pointer;background:<?= $curStatus !== 'published' ? 'rgba(244,157,51,0.08)' : '#fff' ?>;">
+            <label class="d-block p-2 px-3 rounded-3 border" style="cursor:pointer;background:<?= $curStatus !== 'published' ? 'rgba(244,157,51,0.08)' : '#fff' ?>;">
               <input type="radio" name="status" value="draft"<?= $curStatus !== 'published' ? ' checked' : '' ?> class="me-1">
               <strong class="small d-block">Draft</strong>
               <span class="text-muted" style="font-size:11.5px;">Hidden</span>
@@ -331,7 +428,6 @@ require __DIR__ . '/../_header.php';
         </div>
       </div>
 
-      <!-- SEO Metadata Card (TechBound-style) -->
       <div class="rts-card">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <div class="d-flex align-items-center gap-2">
@@ -359,7 +455,6 @@ require __DIR__ . '/../_header.php';
         <div class="text-muted" style="font-size:11.5px;">Automatically generated from the article if left blank.</div>
       </div>
 
-      <!-- Category & Tags Card (TechBound-style) -->
       <div class="rts-card">
         <div class="d-flex align-items-center gap-2 mb-3">
           <span class="material-symbols-outlined" style="color:var(--rts-forest);">category</span>
@@ -406,7 +501,7 @@ require __DIR__ . '/../_header.php';
   </div>
 </form>
 
-<!-- Insert Image Modal (Upload from Computer or Paste URL) -->
+<!-- Insert Image Modal -->
 <div class="modal fade" id="insertImageModal" tabindex="-1" aria-labelledby="insertImageTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content" style="border-radius:14px;border:1px solid var(--rts-border);">
@@ -420,19 +515,15 @@ require __DIR__ . '/../_header.php';
           <input type="file" id="inlineImgFile" class="form-control rts-input" accept="image/jpeg,image/png,image/webp,image/gif">
           <div class="text-muted mt-1" style="font-size:11.5px;">JPG, PNG, WebP, or GIF (max 5 MB). Saved to <code>assets/images/blogs/</code>.</div>
         </div>
-
         <div class="text-center text-muted small my-2">&mdash; or paste image URL / path &mdash;</div>
-
         <div class="mb-3">
           <label for="inlineImgUrl" class="form-label small fw-semibold">Image URL or Path</label>
           <input type="text" id="inlineImgUrl" class="form-control rts-input" placeholder="assets/images/blogs/... or https://...">
         </div>
-
         <div class="mb-2">
           <label for="inlineImgAlt" class="form-label small fw-semibold">Image Alt Text</label>
           <input type="text" id="inlineImgAlt" class="form-control rts-input" placeholder="Describe the image for SEO & accessibility">
         </div>
-
         <div id="inlineImgFeedback" class="small mt-2"></div>
       </div>
       <div class="modal-footer border-top">
@@ -443,7 +534,7 @@ require __DIR__ . '/../_header.php';
   </div>
 </div>
 
-<!-- Insert Markdown Table Modal -->
+<!-- Insert Editable Table Modal -->
 <div class="modal fade" id="insertTableModal" tabindex="-1" aria-labelledby="insertTableTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content" style="border-radius:14px;border:1px solid var(--rts-border);">
@@ -473,15 +564,16 @@ require __DIR__ . '/../_header.php';
 
 <script>
 (function () {
+  var formEl = document.getElementById('rtsBlogEditorForm');
   var titleEl = document.getElementById('blogTitle');
   var slugEl = document.getElementById('blogSlug');
+  var visualEl = document.getElementById('wordVisualEditor');
   var contentEl = document.getElementById('blogContent');
-  var previewEl = document.getElementById('blogPreviewPane');
   var toolbarEl = document.getElementById('editorToolbar');
+  var blockSel = document.getElementById('wordBlockFormat');
   var wordLabel = document.getElementById('wordCountLabel');
   var readLabel = document.getElementById('readTimeLabel');
-  var tabWrite = document.getElementById('tabWriteBtn');
-  var tabPreview = document.getElementById('tabPreviewBtn');
+  var savedRange = null;
 
   function makeSlug(str) {
     return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -502,133 +594,76 @@ require __DIR__ . '/../_header.php';
     if (input) input.value = iso;
   });
 
-  function stripMarkdown(md) {
-    return md
-      .replace(/!\[[^\]]*\]\([^\)]*\)/g, ' ')
-      .replace(/\[([^\]]+)\]\([^\)]*\)/g, '$1')
-      .replace(/[#*_>`~-]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function renderMarkdown(md) {
-    if (!md || !md.trim()) return '<p class="text-muted">Nothing written yet.</p>';
-    var esc = function (s) {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    };
-    var inline = function (s) {
-      return esc(s)
-        .replace(/!\[([^\]]*)\]\(([^\)]+)\)/g, function (_, alt, url) {
-          var src = /^https?:\/\//i.test(url) || url.startsWith('/') ? url : '../../' + url.replace(/^\/+/, '');
-          return '<img src="' + src + '" alt="' + alt + '" class="img-fluid rounded my-3 d-block">';
-        })
-        .replace(/\[([^\]]+)\]\(([^\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-        .replace(/\*\*([^\*]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*([^\*]+)\*/g, '<em>$1</em>')
-        .replace(/`([^`]+)`/g, '<code class="px-1 rounded bg-light">$1</code>');
-    };
-
-    var lines = md.replace(/\r\n/g, '\n').split('\n');
-    var html = [];
-    var inUl = false, inOl = false, inTable = false, tableHeaderDone = false;
-    var closeBlocks = function () {
-      if (inUl) { html.push('</ul>'); inUl = false; }
-      if (inOl) { html.push('</ol>'); inOl = false; }
-      if (inTable) { html.push('</tbody></table></div>'); inTable = false; tableHeaderDone = false; }
-    };
-
-    lines.forEach(function (line) {
-      var t = line.trim();
-      if (!t) { closeBlocks(); return; }
-      if (/^\|.+\|$/.test(t)) {
-        if (inUl) { html.push('</ul>'); inUl = false; }
-        if (inOl) { html.push('</ol>'); inOl = false; }
-        var cells = t.slice(1, -1).split('|').map(function (c) { return c.trim(); });
-        var isDivider = cells.every(function (c) { return /^:?-{2,}:?$/.test(c); });
-        if (!inTable) {
-          inTable = true;
-          tableHeaderDone = false;
-          html.push('<div class="table-responsive my-3"><table class="table table-bordered table-sm mb-0"><thead class="table-light"><tr>' + cells.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>');
-          return;
-        }
-        if (isDivider && !tableHeaderDone) {
-          tableHeaderDone = true;
-          return;
-        }
-        html.push('<tr>' + cells.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>');
-        return;
-      }
-      if (inTable) { html.push('</tbody></table></div>'); inTable = false; tableHeaderDone = false; }
-      if (/^---+$/.test(t)) { closeBlocks(); html.push('<hr class="my-3">'); return; }
-      if (/^####\s+/.test(t)) { closeBlocks(); html.push('<h4 class="mt-3 mb-2 fw-semibold">' + inline(t.replace(/^####\s+/, '')) + '</h4>'); return; }
-      if (/^###\s+/.test(t)) { closeBlocks(); html.push('<h3 class="mt-4 mb-2 fw-semibold">' + inline(t.replace(/^###\s+/, '')) + '</h3>'); return; }
-      if (/^##\s+/.test(t)) { closeBlocks(); html.push('<h2 class="mt-4 mb-2 fw-semibold">' + inline(t.replace(/^##\s+/, '')) + '</h2>'); return; }
-      if (/^#\s+/.test(t)) { closeBlocks(); html.push('<h1 class="mt-4 mb-2 fw-semibold">' + inline(t.replace(/^#\s+/, '')) + '</h1>'); return; }
-      if (/^>\s?/.test(t)) { closeBlocks(); html.push('<blockquote class="ps-3 py-1 my-3 border-start border-3 border-success text-muted">' + inline(t.replace(/^>\s?/, '')) + '</blockquote>'); return; }
-      if (/^[-*]\s+/.test(t)) {
-        if (inOl) { html.push('</ol>'); inOl = false; }
-        if (!inUl) { html.push('<ul class="mb-3">'); inUl = true; }
-        html.push('<li>' + inline(t.replace(/^[-*]\s+/, '')) + '</li>');
-        return;
-      }
-      if (/^\d+\.\s+/.test(t)) {
-        if (inUl) { html.push('</ul>'); inUl = false; }
-        if (!inOl) { html.push('<ol class="mb-3">'); inOl = true; }
-        html.push('<li>' + inline(t.replace(/^\d+\.\s+/, '')) + '</li>');
-        return;
-      }
-      closeBlocks();
-      html.push('<p class="mb-3">' + inline(t) + '</p>');
-    });
-    closeBlocks();
-    return html.join('\n');
-  }
-
-  function updateStats() {
-    if (!contentEl) return;
-    var text = stripMarkdown(contentEl.value);
-    var words = text ? text.split(' ').length : 0;
+  function syncContent() {
+    if (!visualEl || !contentEl) return;
+    contentEl.value = visualEl.innerHTML;
+    var plain = (visualEl.innerText || '').replace(/\s+/g, ' ').trim();
+    var words = plain ? plain.split(' ').length : 0;
     var mins = Math.max(1, Math.ceil(words / 200));
     if (wordLabel) wordLabel.textContent = words + ' words';
     if (readLabel) readLabel.textContent = mins + ' min read';
   }
-  contentEl?.addEventListener('input', updateStats);
-  updateStats();
 
-  toolbarEl?.querySelectorAll('[data-wrap]').forEach(function (btn) {
+  function saveSelection() {
+    var sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && visualEl && visualEl.contains(sel.anchorNode)) {
+      savedRange = sel.getRangeAt(0).cloneRange();
+    }
+  }
+
+  function restoreSelection() {
+    if (!visualEl) return;
+    visualEl.focus();
+    if (savedRange) {
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(savedRange);
+    }
+  }
+
+  function insertHtmlAtCursor(html) {
+    restoreSelection();
+    document.execCommand('insertHTML', false, html);
+    syncContent();
+  }
+
+  visualEl?.addEventListener('input', syncContent);
+  visualEl?.addEventListener('keyup', saveSelection);
+  visualEl?.addEventListener('mouseup', saveSelection);
+  formEl?.addEventListener('submit', syncContent);
+  syncContent();
+
+  toolbarEl?.querySelectorAll('[data-cmd]').forEach(function (btn) {
+    btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
     btn.addEventListener('click', function () {
-      if (!contentEl) return;
-      var parts = btn.getAttribute('data-wrap').replace(/\\n/g, '\n').split('|');
-      var start = contentEl.selectionStart || 0;
-      var end = contentEl.selectionEnd || 0;
-      var sel = contentEl.value.substring(start, end) || 'Text here';
-      var inserted = (parts[0] || '') + sel + (parts[1] || '');
-      contentEl.setRangeText(inserted, start, end, 'end');
-      contentEl.focus();
-      updateStats();
+      if (!visualEl) return;
+      visualEl.focus();
+      document.execCommand(btn.getAttribute('data-cmd'), false, null);
+      syncContent();
     });
   });
 
-  tabWrite?.addEventListener('click', function () {
-    contentEl?.classList.remove('d-none');
-    toolbarEl?.classList.remove('d-none');
-    previewEl?.classList.add('d-none');
-    tabWrite.className = 'rts-btn rts-btn-forest rts-btn-sm';
-    tabPreview.className = 'rts-btn rts-btn-outline rts-btn-sm';
+  blockSel?.addEventListener('change', function () {
+    if (!visualEl) return;
+    visualEl.focus();
+    document.execCommand('formatBlock', false, blockSel.value);
+    syncContent();
   });
 
-  tabPreview?.addEventListener('click', function () {
-    if (previewEl && contentEl) {
-      previewEl.innerHTML = renderMarkdown(contentEl.value);
+  document.getElementById('insertLinkBtn')?.addEventListener('click', function () {
+    saveSelection();
+    var url = window.prompt('Enter the link URL (e.g. https://roadtosuccess.co.in):', 'https://');
+    if (!url || url === 'https://') return;
+    restoreSelection();
+    var selText = window.getSelection()?.toString();
+    if (selText) {
+      document.execCommand('createLink', false, url);
+    } else {
+      insertHtmlAtCursor('<a href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
     }
-    contentEl?.classList.add('d-none');
-    toolbarEl?.classList.add('d-none');
-    previewEl?.classList.remove('d-none');
-    tabPreview.className = 'rts-btn rts-btn-forest rts-btn-sm';
-    tabWrite.className = 'rts-btn rts-btn-outline rts-btn-sm';
+    syncContent();
   });
 
-  // SEO Metadata live counters + Auto-fill
   var metaTitleEl = document.getElementById('blogMetaTitle');
   var metaDescEl = document.getElementById('blogMetaDesc');
   var metaTitleCnt = document.getElementById('blogMetaTitleCount');
@@ -649,15 +684,14 @@ require __DIR__ . '/../_header.php';
     }
     if (metaDescEl) {
       var src = (excerptEl?.value || '').trim();
-      if (!src && contentEl) {
-        src = contentEl.value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!src && visualEl) {
+        src = (visualEl.innerText || '').replace(/\s+/g, ' ').trim();
       }
       metaDescEl.value = src.slice(0, 160);
     }
     updateSeoCounts();
   });
 
-  // Upload & Insert Image in Markdown at cursor
   var uploadUrl = <?= json_encode(admin_url('resources/upload_blog_image.php')) ?>;
   var csrfToken = <?= json_encode(admin_csrf_token()) ?>;
   var imgModalEl = document.getElementById('insertImageModal');
@@ -665,8 +699,6 @@ require __DIR__ . '/../_header.php';
   var imgUrlIn = document.getElementById('inlineImgUrl');
   var imgAltIn = document.getElementById('inlineImgAlt');
   var imgFeedback = document.getElementById('inlineImgFeedback');
-  var savedCursorStart = 0;
-  var savedCursorEnd = 0;
 
   async function uploadImageFile(file) {
     var fd = new FormData();
@@ -677,10 +709,7 @@ require __DIR__ . '/../_header.php';
   }
 
   document.getElementById('openInsertImageBtn')?.addEventListener('click', function () {
-    if (contentEl) {
-      savedCursorStart = contentEl.selectionStart || contentEl.value.length;
-      savedCursorEnd = contentEl.selectionEnd || savedCursorStart;
-    }
+    saveSelection();
     if (imgFileIn) imgFileIn.value = '';
     if (imgUrlIn) imgUrlIn.value = '';
     if (imgAltIn) imgAltIn.value = '';
@@ -706,7 +735,7 @@ require __DIR__ . '/../_header.php';
           btn.disabled = false;
           return;
         }
-        url = data.path;
+        url = data.preview_url || ('../../' + data.path);
       } catch (e) {
         if (imgFeedback) imgFeedback.textContent = 'Network error uploading image.';
         btn.disabled = false;
@@ -720,25 +749,18 @@ require __DIR__ . '/../_header.php';
       return;
     }
 
-    var mdSnippet = '\n\n![' + alt + '](' + url + ')\n\n';
-    if (contentEl) {
-      contentEl.setRangeText(mdSnippet, savedCursorStart, savedCursorEnd, 'end');
-      contentEl.focus();
-      updateStats();
-    }
+    var safeAlt = alt.replace(/"/g, '&quot;');
+    var safeUrl = url.replace(/"/g, '&quot;');
+    insertHtmlAtCursor('<p><img src="' + safeUrl + '" alt="' + safeAlt + '"></p><p><br></p>');
 
     if (imgModalEl && window.bootstrap) {
       window.bootstrap.Modal.getInstance(imgModalEl)?.hide();
     }
   });
 
-  // Insert Markdown Table at cursor
   var tblModalEl = document.getElementById('insertTableModal');
   document.getElementById('openInsertTableBtn')?.addEventListener('click', function () {
-    if (contentEl) {
-      savedCursorStart = contentEl.selectionStart || contentEl.value.length;
-      savedCursorEnd = contentEl.selectionEnd || savedCursorStart;
-    }
+    saveSelection();
     if (tblModalEl && window.bootstrap) {
       new window.bootstrap.Modal(tblModalEl).show();
     }
@@ -747,23 +769,17 @@ require __DIR__ . '/../_header.php';
   document.getElementById('confirmInsertTableBtn')?.addEventListener('click', function () {
     var cols = Math.max(2, Math.min(6, parseInt(document.getElementById('tblCols')?.value || '3', 10)));
     var rows = Math.max(1, Math.min(10, parseInt(document.getElementById('tblRows')?.value || '3', 10)));
-    var header = '| ' + Array.from({ length: cols }, function (_, i) { return 'Header ' + (i + 1); }).join(' | ') + ' |';
-    var sep    = '| ' + Array.from({ length: cols }, function () { return '---'; }).join(' | ') + ' |';
-    var body   = Array.from({ length: rows }, function (_, r) {
-      return '| ' + Array.from({ length: cols }, function (_, c) { return 'Cell ' + (r + 1) + '.' + (c + 1); }).join(' | ') + ' |';
-    }).join('\n');
-    var tableMd = '\n\n' + header + '\n' + sep + '\n' + body + '\n\n';
-    if (contentEl) {
-      contentEl.setRangeText(tableMd, savedCursorStart, savedCursorEnd, 'end');
-      contentEl.focus();
-      updateStats();
-    }
+    var th = Array.from({ length: cols }, function (_, i) { return '<th>Header ' + (i + 1) + '</th>'; }).join('');
+    var trs = Array.from({ length: rows }, function () {
+      return '<tr>' + Array.from({ length: cols }, function () { return '<td>&nbsp;</td>'; }).join('') + '</tr>';
+    }).join('');
+    insertHtmlAtCursor('<table><thead><tr>' + th + '</tr></thead><tbody>' + trs + '</tbody></table><p><br></p>');
+
     if (tblModalEl && window.bootstrap) {
       window.bootstrap.Modal.getInstance(tblModalEl)?.hide();
     }
   });
 
-  // Featured Banner quick upload
   var bannerBtn = document.getElementById('uploadBannerBtn');
   var bannerFile = document.getElementById('bannerFileInput');
   var bannerInput = document.getElementById('blogImage');
