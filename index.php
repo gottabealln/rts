@@ -322,7 +322,7 @@ $homeHero = getPageContent('home', 'hero', [
 $homeAbout = getPageContent('home', 'about', [
     'title'    => 'So, What is Road to Success?',
     'subtitle' => 'Road to Success (RTS) is an education and career guidance service built on one belief: the right education and career decision can transform a person’s future. With so many choices in India and overseas, we bring personalised guidance, so you decide with clarity, not confusion.',
-    'body'     => 'Through our 5-Dimensional Scientific Career Assessment & Personalised Career Mapping, personalised counselling and end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.',
+    'body'     => 'Through our 5-Dimensional Scientific Career Assessment & Personalised Career Mapping, Counselling for higher education with end-to-end admission support, we help students and professionals identify their strengths and choose suitable academic and career pathways with confidence.',
 ]);
 $homeHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$homeHero['title']))));
 
@@ -355,9 +355,9 @@ include __DIR__ . '/includes/header.php';
               <a href="book-appointment.php" class="rts-btn btn-dark" data-node-id="68:540">
                 <?= htmlspecialchars($homeHero['cta_label'], ENT_QUOTES, 'UTF-8') ?>
               </a>
-              <a href="services.php" class="rts-btn btn-outline-white" data-node-id="68:542">
-                Our Services
-              </a>
+              <button type="button" class="rts-btn btn-outline-white" data-open-modal="callback" data-node-id="68:542">
+                Request a Call Back
+              </button>
             </div>
           </div>
 

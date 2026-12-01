@@ -265,6 +265,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Book an Appointment',
       subtitle: 'Choose your consultation category to see tailored session details and reserve your slot.',
     },
+    callback: {
+      category: 'students',
+      title: 'Request a Call Back',
+      subtitle: 'Share your details and our career counsellor will call you back at your preferred time.',
+    },
     assessment: {
       category: 'students',
       title: 'Start 5-Dimensional Assessment',
