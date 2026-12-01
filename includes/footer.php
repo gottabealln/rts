@@ -56,12 +56,12 @@ $socialLinks = [
           Right decisions start with clarity—from school days to higher studies. Reach out and let’s build your study and career roadmap together.
         </p>
         <div class="cta-buttons d-flex flex-wrap align-items-center gap-3" data-node-id="68:1026">
-          <button type="button" class="rts-btn btn-white" data-open-modal="counselling" data-node-id="68:1027">
+          <a href="book-appointment.php" class="rts-btn btn-white" data-node-id="68:1027">
             Book free guidance
-          </button>
-          <button type="button" class="rts-btn btn-outline-white" data-open-modal="assessment" data-node-id="68:1029">
+          </a>
+          <a href="book-appointment.php?track=students" class="rts-btn btn-outline-white" data-node-id="68:1029">
             Get started : Take the assessment
-          </button>
+          </a>
         </div>
       </div>
       <div class="cta-image-wrap" data-node-id="68:1022">
@@ -76,7 +76,7 @@ $socialLinks = [
       <div class="row gy-4 justify-content-between align-items-start" data-node-id="68:966">
         <div class="col-12 col-lg-4" data-node-id="68:967">
           <div class="footer-brand">
-            <a href="#home" class="footer-logo-wrap" aria-label="Road To Success Home" data-node-id="68:968">
+            <a href="index.php" class="footer-logo-wrap" aria-label="Road To Success Home" data-node-id="68:968">
               <img src="assets/images/rts-logo-color.png?v=2" alt="Road To Success — Education and Career Services" class="footer-logo-img">
             </a>
             <p class="footer-desc mb-0" data-node-id="68:969">
@@ -154,7 +154,12 @@ $socialLinks = [
       </div>
 
       <div class="footer-bottom d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2" data-node-id="68:1016">
-        <p class="mb-0" data-node-id="68:1017"><?= htmlspecialchars($siteSettings['copyright_text'], ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="mb-0" data-node-id="68:1017">
+          Copyright &copy; 2026. <a href="index.php" class="footer-inline-link">Road To Success</a>, all rights reserved.
+        </p>
+        <p class="footer-credit mb-0">
+          Crafted by <a href="https://medowaglobal.com/" target="_blank" rel="noopener noreferrer" class="footer-inline-link">Medowa Global</a>
+        </p>
         <div class="footer-legal d-flex align-items-center gap-3" data-node-id="68:1018">
           <a href="#contact" data-node-id="68:1019">Privacy Policy</a>
           <a href="#contact" data-node-id="68:1020">Terms</a>

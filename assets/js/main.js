@@ -371,6 +371,173 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 2C. Standalone Book an Appointment Page (book-appointment.php)
+  const standaloneApptForm = document.getElementById('standaloneApptForm');
+  const saCategory = document.getElementById('saCategory');
+  const saDynamicFields = document.getElementById('saDynamicFields');
+  const saDetailTitle = document.getElementById('saDetailTitle');
+  const saDetailDesc = document.getElementById('saDetailDesc');
+  const saDetailList = document.getElementById('saDetailList');
+  const saDetailAudience = document.getElementById('saDetailAudience');
+  const saFeedback = document.getElementById('saFeedback');
+
+  const standaloneAudiences = {
+    students: 'School Students (Classes 8–12) & Undergraduates',
+    professionals: 'Working Professionals & Mid-Career Aspirants',
+    abroad: 'Undergraduate, Master’s & International Study Aspirants',
+    'online-degrees': 'Working Professionals & Flexible-Degree Learners (India & Abroad)',
+    ielts: 'Study-Abroad & Global Migration Candidates',
+  };
+
+  function renderStandaloneCategory(catKey) {
+    const cfg = appointmentCategories[catKey] || appointmentCategories.students;
+    if (saDetailTitle) saDetailTitle.textContent = cfg.summaryTitle;
+    if (saDetailDesc) saDetailDesc.textContent = cfg.summaryDesc;
+    if (saDetailList) {
+      saDetailList.innerHTML = cfg.highlights.map((h) => `<li>${h}</li>`).join('');
+    }
+    if (saDetailAudience) {
+      saDetailAudience.textContent = standaloneAudiences[catKey] || standaloneAudiences.students;
+    }
+    if (saDynamicFields) {
+      saDynamicFields.innerHTML = cfg.fields
+        .map(
+          (field) => `
+            <div class="col-12 col-sm-6">
+              <label for="sa_${field.id}" class="form-label">${field.label}</label>
+              <select class="form-select rts-input" id="sa_${field.id}" data-sa-label="${field.label}">
+                ${field.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
+              </select>
+            </div>
+          `
+        )
+        .join('');
+    }
+  }
+
+  if (standaloneApptForm && saCategory) {
+    const initialTrack = standaloneApptForm.getAttribute('data-initial-track') || saCategory.value || 'students';
+    saCategory.value = initialTrack;
+    renderStandaloneCategory(initialTrack);
+
+    saCategory.addEventListener('change', (e) => {
+      renderStandaloneCategory(e.target.value);
+    });
+
+    standaloneApptForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = standaloneApptForm.querySelector('button[type="submit"]');
+      const catKey = saCategory.value;
+      const cfg = appointmentCategories[catKey] || appointmentCategories.students;
+
+      const dynamicSummary = Array.from(standaloneApptForm.querySelectorAll('[data-sa-label]'))
+        .map((sel) => `${sel.getAttribute('data-sa-label')}: ${sel.value}`)
+        .join(' | ');
+      const modeVal = standaloneApptForm.querySelector('#saMode')?.value || 'Online (Video Call)';
+      const notesVal = (standaloneApptForm.querySelector('#saNotes')?.value || '').trim();
+
+      const payload = {
+        inquiry_type: cfg.inquiryType,
+        name: (standaloneApptForm.querySelector('#saName')?.value || '').trim(),
+        email: (standaloneApptForm.querySelector('#saEmail')?.value || '').trim(),
+        phone: (standaloneApptForm.querySelector('#saPhone')?.value || '').trim(),
+        stage: cfg.stageValue,
+        message: `Category: ${cfg.label} | ${dynamicSummary} | Mode: ${modeVal}${notesVal ? ` | Notes: ${notesVal}` : ''}`,
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (saFeedback) saFeedback.textContent = 'Submitting your appointment request...';
+
+      try {
+        const res = await fetch('api/submit-lead.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (saFeedback) {
+          saFeedback.textContent = data.message || (data.success ? 'Appointment request submitted!' : 'Could not submit request.');
+        }
+        if (data.success) {
+          standaloneApptForm.reset();
+          saCategory.value = catKey;
+          renderStandaloneCategory(catKey);
+        }
+      } catch (err) {
+        if (saFeedback) {
+          saFeedback.textContent = 'Network error. Please try again.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
+  // 2D. Review Submission Form (Admin-Moderated — book-appointment.php)
+  const reviewSubmitForm = document.getElementById('reviewSubmitForm');
+  const revStarPicker = document.getElementById('revStarPicker');
+  const revRatingInput = document.getElementById('revRating');
+  const revFeedback = document.getElementById('revFeedback');
+
+  if (revStarPicker && revRatingInput) {
+    const starBtns = Array.from(revStarPicker.querySelectorAll('.appt-star-btn'));
+    const paintStars = (val) => {
+      starBtns.forEach((btn) => {
+        const r = parseInt(btn.getAttribute('data-rating'), 10);
+        btn.classList.toggle('is-active', r <= val);
+      });
+    };
+    starBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-rating'), 10) || 5;
+        revRatingInput.value = String(val);
+        paintStars(val);
+      });
+    });
+  }
+
+  if (reviewSubmitForm) {
+    reviewSubmitForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = reviewSubmitForm.querySelector('button[type="submit"]');
+      const payload = {
+        client_name: (reviewSubmitForm.querySelector('#revName')?.value || '').trim(),
+        client_role: (reviewSubmitForm.querySelector('#revRole')?.value || '').trim(),
+        company_or_university: (reviewSubmitForm.querySelector('#revInst')?.value || '').trim(),
+        rating: parseInt(revRatingInput?.value || '5', 10),
+        quote: (reviewSubmitForm.querySelector('#revQuote')?.value || '').trim(),
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (revFeedback) revFeedback.textContent = 'Submitting your review...';
+
+      try {
+        const res = await fetch('api/submit-review.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (revFeedback) {
+          revFeedback.textContent = data.message || (data.success ? 'Review submitted for admin approval!' : 'Could not submit review.');
+        }
+        if (data.success) {
+          reviewSubmitForm.reset();
+          if (revRatingInput) revRatingInput.value = '5';
+          if (revStarPicker) {
+            revStarPicker.querySelectorAll('.appt-star-btn').forEach((b) => b.classList.add('is-active'));
+          }
+        }
+      } catch (err) {
+        if (revFeedback) {
+          revFeedback.textContent = 'Network error. Please try again.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+
   // 2B. Standalone Contact Page Form
   const contactPageForm = document.getElementById('contactPageForm');
   const cpFeedback = document.getElementById('cpFeedback');

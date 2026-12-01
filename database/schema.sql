@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS `testimonials` (
   `quote` TEXT NOT NULL,
   `is_featured` TINYINT(1) NOT NULL DEFAULT 1,
   `display_order` INT NOT NULL DEFAULT 0,
-  `status` ENUM('draft', 'published', 'archived') NOT NULL DEFAULT 'published',
+  `status` ENUM('pending', 'draft', 'published', 'archived') NOT NULL DEFAULT 'pending',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),

@@ -336,9 +336,9 @@ include __DIR__ . '/includes/header.php';
               </p>
             </div>
             <div class="hero-actions d-flex flex-wrap align-items-center gap-3" data-node-id="68:539">
-              <button type="button" class="rts-btn btn-dark" data-open-modal="counselling" data-node-id="68:540">
+              <a href="book-appointment.php" class="rts-btn btn-dark" data-node-id="68:540">
                 Book Appointment
-              </button>
+              </a>
               <a href="services.php" class="rts-btn btn-outline-white" data-node-id="68:542">
                 Our Services
               </a>
@@ -692,9 +692,9 @@ include __DIR__ . '/includes/header.php';
           <p class="about-eyebrow">Verified 5.0&#9733; Google &amp; Edumilestones Reviews</p>
           <h2 class="section-heading">What Students Say</h2>
         </div>
-        <button type="button" class="rts-btn btn-outline-dark" data-open-modal="counselling">
+        <a href="book-appointment.php" class="rts-btn btn-outline-dark">
           Book a Session with Anandhi Iyer
-        </button>
+        </a>
       </div>
     </div>
 

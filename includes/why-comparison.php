@@ -53,12 +53,12 @@ $rowIcons = [
         </div>
 
         <div class="why-track-foot mt-auto">
-          <button type="button" class="rts-btn btn-dark w-100" data-open-modal="assessment">
+          <a href="book-appointment.php?track=students" class="rts-btn btn-dark w-100">
             <span>Start Career Assessment</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
             </svg>
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -88,12 +88,12 @@ $rowIcons = [
         </div>
 
         <div class="why-track-foot why-track-foot-light mt-auto">
-          <button type="button" class="rts-btn btn-white w-100" data-open-modal="study-abroad">
+          <a href="book-appointment.php?track=abroad" class="rts-btn btn-white w-100">
             <span>Book Study-Abroad Counselling</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
             </svg>
-          </button>
+          </a>
         </div>
       </div>
     </div>

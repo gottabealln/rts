@@ -155,12 +155,12 @@ include __DIR__ . '/includes/navbar.php';
           <p class="about-eyebrow">What We Offer</p>
           <h2 class="section-heading mb-0">Comprehensive Guidance at Every Stage</h2>
         </div>
-        <button type="button" class="rts-btn btn-dark" data-open-modal="counselling">
+        <a href="book-appointment.php" class="rts-btn btn-dark">
           <span>Book Free Consultation</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
           </svg>
-        </button>
+        </a>
       </div>
 
       <?php
@@ -213,7 +213,6 @@ include __DIR__ . '/includes/navbar.php';
   <section class="solutions-section five-dim-section" id="five-dimensional-analysis">
     <div class="container-fluid rts-container solutions-inner">
       <div class="solutions-header">
-        <span class="about-method-pill">SIGNATURE FRAMEWORK</span>
         <h2 class="section-heading section-heading-center solutions-heading">
           5-Dimensional Scientific Career Analysis
         </h2>
@@ -248,12 +247,12 @@ include __DIR__ . '/includes/navbar.php';
                 <li>1-on-1 Session with a Certified Career Analyst (CCA)</li>
               </ul>
             </div>
-            <button type="button" class="rts-btn btn-white w-100" data-open-modal="assessment">
+            <a href="book-appointment.php?track=students" class="rts-btn btn-white w-100">
               <span>Take the 5D Assessment</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -325,6 +324,13 @@ include __DIR__ . '/includes/navbar.php';
           <p class="faq-subtitle">
             Everything you need to know about Scientific Career Assessment &amp; Personalised Career Mapping and study-abroad admissions is covered here.
           </p>
+          <div class="editorial-photo-wrap editorial-photo-faq mt-4">
+            <img
+              src="assets/images/services-campus.jpg"
+              alt="Graduates celebrating with mortarboard caps against a global city skyline"
+              loading="lazy"
+            >
+          </div>
         </div>
         <div class="col-12 col-lg-7">
           <div class="accordion rts-accordion" id="servicesFaqAccordion">

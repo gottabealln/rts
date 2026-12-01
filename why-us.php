@@ -113,27 +113,34 @@ include __DIR__ . '/includes/navbar.php';
     <div class="container-fluid rts-container why-inner">
       <?php include __DIR__ . '/includes/why-comparison.php'; ?>
 
-      <!-- Editorial Promise Strip -->
-      <div class="row g-4 w-100 why-promise-row">
-        <div class="col-12 col-md-4">
-          <div class="why-promise-item h-100">
-            <span class="why-promise-label">Methodology</span>
-            <h4>Scientific &amp; Unbiased</h4>
-            <p class="mb-0">Recommendations grounded in scientific career assessment and academic fit—never one-size-fits-all tie-ups.</p>
+      <!-- Editorial Photo & Promise Band -->
+      <div class="row g-4 g-lg-5 align-items-center w-100 why-promise-row">
+        <div class="col-12 col-lg-5">
+          <div class="editorial-photo-wrap">
+            <img
+              src="assets/images/why-us-mentorship.jpg"
+              alt="Students collaborating with a mentor over laptops in a university library"
+              loading="lazy"
+            >
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <div class="why-promise-item h-100">
-            <span class="why-promise-label">Credentials</span>
-            <h4>20+ Years of Experience</h4>
-            <p class="mb-0">Led by Anandhi Iyer — CCA (Certified Career Analyst) &amp; CCCIS (Certified Career Counsellor of International Studies), with deep expertise in Indian and European/global admissions.</p>
-          </div>
-        </div>
-        <div class="col-12 col-md-4">
-          <div class="why-promise-item h-100">
-            <span class="why-promise-label">Continuity</span>
-            <h4>From Clarity to Arrival</h4>
-            <p class="mb-0">One dedicated counselling team from career mapping and university shortlisting through visa and pre-departure.</p>
+        <div class="col-12 col-lg-7">
+          <div class="why-promise-stack">
+            <div class="why-promise-entry">
+              <span class="why-promise-label">Methodology</span>
+              <h4>Scientific &amp; Unbiased</h4>
+              <p class="mb-0">Recommendations grounded in 5-Dimensional Scientific Career Assessment and academic fit—never one-size-fits-all tie-ups.</p>
+            </div>
+            <div class="why-promise-entry">
+              <span class="why-promise-label">Credentials</span>
+              <h4>20+ Years of Experience</h4>
+              <p class="mb-0">Led by Anandhi Iyer — CCA (Certified Career Analyst) &amp; CCCIS (Certified Career Counsellor of International Studies), with deep expertise in Indian and European/global admissions.</p>
+            </div>
+            <div class="why-promise-entry">
+              <span class="why-promise-label">Continuity</span>
+              <h4>From Clarity to Arrival</h4>
+              <p class="mb-0">One dedicated counselling team from career mapping and university shortlisting through visa and pre-departure.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -148,9 +155,9 @@ include __DIR__ . '/includes/navbar.php';
           <p class="about-eyebrow">Verified 5.0&#9733; Google &amp; Edumilestones Reviews</p>
           <h2 class="section-heading">What Students Say</h2>
         </div>
-        <button type="button" class="rts-btn btn-outline-dark" data-open-modal="counselling">
+        <a href="book-appointment.php" class="rts-btn btn-outline-dark">
           Book a Session with Anandhi Iyer
-        </button>
+        </a>
       </div>
     </div>
 

@@ -246,9 +246,9 @@ include __DIR__ . '/includes/navbar.php';
               &ldquo;Your aspirations matter. Your journey matters. Your success is my mission.&rdquo;
             </blockquote>
             <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
-              <button type="button" class="rts-btn btn-dark" data-open-modal="counselling">
+              <a href="book-appointment.php" class="rts-btn btn-dark">
                 Book Appointment with Anandhi Iyer
-              </button>
+              </a>
               <a href="tel:+919633566773" class="rts-btn btn-outline-dark">
                 Call Us
               </a>
@@ -263,7 +263,6 @@ include __DIR__ . '/includes/navbar.php';
   <section class="solutions-section about-method-section" id="methodology">
     <div class="container-fluid rts-container solutions-inner">
       <div class="solutions-header">
-        <span class="about-method-pill">OUR METHODOLOGY</span>
         <h2 class="section-heading section-heading-center solutions-heading">
           Listen. Understand. Guide. Empower.
         </h2>
