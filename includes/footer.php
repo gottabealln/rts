@@ -80,7 +80,7 @@ $socialLinks = [
               <img src="assets/images/rts-logo-color.png?v=2" alt="Road To Success — Education and Career Services" class="footer-logo-img">
             </a>
             <p class="footer-desc mb-0" data-node-id="68:969">
-              Empowering Aspirations. Creating Pathways. Shaping Futures. We guide students and professionals through Scientific Career Assessment &amp; Personalised Career Mapping and global university admissions.
+              Empowering Aspirations. Creating Pathways. We guide students through Scientific Career Assessment &amp; Personalised Career Mapping and global university admissions.
             </p>
           </div>
         </div>

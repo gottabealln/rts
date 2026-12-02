@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/database.php';
 
 $activePage = 'services';
 $pageTitle = 'Services — Road To Success (RTS)';
-$pageDescription = 'Explore Scientific Career Assessment & Personalised Career Mapping, Overseas Education Counselling, IELTS Training, College Guidance, and Professional Upskilling.';
+$pageDescription = 'Explore Scientific Career Assessment & Personalised Career Mapping, Overseas Education Counselling, IELTS Training, College Guidance, and Professional Development.';
 
 $defaultServices = [
     [
@@ -28,7 +28,7 @@ $defaultServices = [
     ],
     [
         'title' => 'Profile building',
-        'description' => 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.',
+        'description' => ' Enhance your skills and career prospects through our Career Boosters with Virtual Internships and Projects.',
         'icon_path' => 'assets/icons/job-share-dark.svg', 'cta_label' => 'Know More', 'cta_type' => 'professionals',
     ],
     [
@@ -185,7 +185,7 @@ include __DIR__ . '/includes/navbar.php';
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 0 2 20.5v-15Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 1 2.5 2.5v-15Z"/></svg>',
           // 04 College & Higher Education — Graduation Cap
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
-          // 05 Professional Upskilling — Trending Up
+          // 05 Professional Development — Trending Up
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
           // 06 Online Degrees — Monitor / Laptop Learning
           '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M9 16v4"/><path d="M15 16v4"/></svg>',

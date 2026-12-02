@@ -24,7 +24,7 @@ $principles = [
     [
         'num'   => '04',
         'title' => 'Guidance Across Milestones',
-        'desc'  => 'From Class 8–12 stream decisions to Master’s admissions and mid-career pivots, RTS stays beside you as a long-term partner.',
+        'desc'  => 'From School Students, Bachelor’s to Master’s admissions and mid-career pivots, RTS stays beside you as a long-term partner.',
     ],
 ];
 
@@ -253,7 +253,7 @@ include __DIR__ . '/includes/navbar.php';
                 I believe every individual has the potential to create a meaningful future when given the right guidance, opportunity, and encouragement. Through Road To Success (RTS) – Education &amp; Career Services, I bring together 5-Dimensional Scientific Career Assessment &amp; Personalised Career Mapping, career counselling, and higher education application assistance in India and abroad.
               </p>
               <p>
-                My mission is to create a professional, welcoming space where students and professionals can ask questions freely, make informed decisions, and move forward with confidence from their dreams and aspirations toward purposeful educational and career pathways.
+                My mission is to create a professional, welcoming space where students and parents can ask questions freely, make informed decisions, and move forward with confidence from their dreams and aspirations toward purposeful educational and career pathways.
               </p>
             </div>
             <blockquote class="founder-quote">

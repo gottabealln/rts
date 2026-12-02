@@ -120,7 +120,7 @@ $defaultServices = [
         'cta_type'    => 'counselling',
     ],
     [
-        'title'       => 'Professional Upskilling',
+        'title'       => 'Professional Development',
         'description' => 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.',
         'icon_path'   => 'assets/icons/job-share-dark.svg',
         'cta_label'   => 'Know More',

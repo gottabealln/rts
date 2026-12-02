@@ -113,7 +113,7 @@ INSERT INTO `services` (`title`, `slug`, `description`, `icon_path`, `cta_label`
 ('Overseas Education Counselling', 'overseas-education-counselling', 'Explore global universities, choose the right course and country, and receive end-to-end admission guidance.', 'assets/icons/job-share-dark.svg', 'Know More', 'counselling', 2, 1),
 ('IELTS Training', 'ielts-training', 'Build your English proficiency with structured IELTS preparation, expert guidance and practice sessions.', 'assets/icons/puzzle.svg', 'Know More', 'counselling', 3, 1),
 ('College & Higher Education Guidance', 'college-higher-education', 'Navigate undergraduate and higher education choices with clarity, confidence and personalised support.', 'assets/icons/target-bullseye.svg', 'Know More', 'counselling', 4, 1),
-('Professional Upskilling', 'professional-upskilling', 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.', 'assets/icons/job-share-dark.svg', 'Know More', 'counselling', 5, 1),
+('Professional Development', 'professional-development', 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.', 'assets/icons/job-share-dark.svg', 'Know More', 'counselling', 5, 1),
 ('Online Degrees', 'online-degrees', 'Explore flexible UGC-entitled online UG, PG, and MBA degree programmes from top-ranked colleges in India and abroad for working professionals—matched to your career goals and schedule.', 'assets/icons/puzzle.svg', 'Explore Online Degrees', 'counselling', 6, 1)
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `description` = VALUES(`description`), `cta_label` = VALUES(`cta_label`);
 
