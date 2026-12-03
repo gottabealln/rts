@@ -1,15 +1,15 @@
 <?php
 $activePage = $activePage ?? 'home';
 $navLinks = [
-    ['id' => 'home',     'label' => 'Home',       'href' => 'index.php'],
-    ['id' => 'about',    'label' => 'About us',   'href' => 'about.php'],
-    ['id' => 'why-us',   'label' => 'Why us',     'href' => 'why-us.php'],
-    ['id' => 'services', 'label' => 'Services',   'href' => 'services.php'],
-    ['id' => 'contact',  'label' => 'Contact us', 'href' => 'contact.php'],
+    ['id' => 'home',     'label' => 'Home',       'href' => './'],
+    ['id' => 'about',    'label' => 'About us',   'href' => 'about'],
+    ['id' => 'why-us',   'label' => 'Why us',     'href' => 'why-us'],
+    ['id' => 'services', 'label' => 'Services',   'href' => 'services'],
+    ['id' => 'contact',  'label' => 'Contact us', 'href' => 'contact'],
 ];
 ?>
 <header class="site-header d-flex align-items-center justify-content-between" id="siteHeader" data-node-id="68:520">
-  <a href="index.php" class="brand-logo" aria-label="Road To Success Home" data-node-id="68:521">
+  <a href="./" class="brand-logo" aria-label="Road To Success Home" data-node-id="68:521">
     <img src="assets/images/rts-logo-white.png?v=2" alt="Road To Success — Education and Career Services" class="logo-white" width="215" height="42">
     <span class="logo-color-wrap">
       <img src="assets/images/rts-logo-color.png?v=2" alt="Road To Success — Education and Career Services" class="logo-color" width="215" height="42">

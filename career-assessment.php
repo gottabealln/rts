@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/database.php';
 
 $activePage = 'career-assessment';
 $pageTitle = '5-Dimensional Scientific Career Assessment — Road To Success (RTS)';
-$pageDescription = 'Discover your strengths, aptitude, interests, and ideal career pathway with our 5-Dimensional Scientific Career Assessment, 22+ page career report, and 1-on-1 counselling with Certified Career Analyst (CCA) Anandhi Iyer.';
+$pageDescription = 'Discover your strengths, aptitude, interests, and ideal career pathway with our 5-Dimensional Scientific Career Assessment, 22+ page career report, and 1-on-1 counselling backed by CCA & CCCIS certifications.';
 
 $audiences = [
     [
@@ -18,7 +18,7 @@ $audiences = [
         ],
         'samples'    => ['Stream Selection', 'Subject Mapping', 'Learning Style', 'Career Discovery'],
         'cta_label'  => 'Book School Assessment',
-        'cta_href'   => 'book-appointment.php?track=students',
+        'cta_href'   => 'book-appointment?track=students',
     ],
     [
         'badge'      => 'Classes 11 – 12 & UG',
@@ -32,7 +32,7 @@ $audiences = [
         ],
         'samples'    => ['Degree Selection', 'College Shortlisting', 'Profile Building', 'Global Pathways'],
         'cta_label'  => 'Book College Assessment',
-        'cta_href'   => 'book-appointment.php?track=students',
+        'cta_href'   => 'book-appointment?track=students',
     ],
     [
         'badge'      => 'Graduates & Professionals',
@@ -46,7 +46,7 @@ $audiences = [
         ],
         'samples'    => ['Career Pivot', 'Higher Studies', 'Online Degrees', 'Role Alignment'],
         'cta_label'  => 'Book Professional Session',
-        'cta_href'   => 'book-appointment.php?track=professionals',
+        'cta_href'   => 'book-appointment?track=professionals',
     ],
 ];
 
@@ -91,7 +91,7 @@ $plans = [
             'Complete 5-Dimensional Scientific Career Assessment (online, self-paced)',
             '22+ Page Personalised Career & Stream Suitability Report',
             'Top recommended streams, subject combinations & future career clusters',
-            '1-on-1 detailed report walkthrough with Certified Career Analyst Anandhi Iyer',
+            '1-on-1 detailed report walkthrough with a Certified Career Analyst (CCA)',
         ],
     ],
     [
@@ -136,7 +136,7 @@ $plans = [
             '5-Dimensional Strengths, Motivators & Career Alignment Evaluation',
             'Objective comparison of transition paths, specialisations & online degrees',
             'Personalised career progression & skill-positioning strategy',
-            '1-on-1 confidential consultation with Certified Career Analyst Anandhi Iyer',
+            '1-on-1 confidential consultation with a Certified Career Analyst (CCA)',
         ],
     ],
     [
@@ -151,7 +151,7 @@ $plans = [
             'Full 5-Dimensional Career Assessment & 22+ Page Personalised Report',
             'Best-fit study destinations & international degree shortlisting (22+ countries)',
             'Profile building, IELTS & scholarship readiness roadmap',
-            'Joint CCA + CCCIS mentorship session with Anandhi Iyer',
+            'Joint CCA & CCCIS certified mentorship session',
         ],
     ],
     [
@@ -185,7 +185,7 @@ $steps = [
     [
         'num'   => '03',
         'title' => '1-on-1 Certified Counselling',
-        'desc'  => 'Walk through every insight with Certified Career Analyst Anandhi Iyer to ask questions, compare options, and eliminate confusion.',
+        'desc'  => 'Walk through every insight with a Certified Career Analyst (CCA) to ask questions, compare options, and eliminate confusion.',
     ],
     [
         'num'   => '04',
@@ -243,7 +243,7 @@ include __DIR__ . '/includes/header.php';
               <p class="gs-hero-subtitle">
                 Make confident stream, degree, and career decisions backed by science &mdash; not guesswork. Combine our
                 <strong>5-dimensional scientific analysis</strong>, a <strong>22+ page personalised report</strong>, and
-                1-on-1 counselling with Certified Career Analyst (CCA) Anandhi Iyer.
+                1-on-1 counselling backed by Certified Career Analyst (CCA) &amp; CCCIS credentials.
               </p>
 
               <div class="gs-hero-actions d-flex flex-wrap align-items-center gap-3">
@@ -253,7 +253,7 @@ include __DIR__ . '/includes/header.php';
                     <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
                   </svg>
                 </a>
-                <a href="book-appointment.php?track=students" class="rts-btn btn-outline-white">
+                <a href="book-appointment?track=students" class="rts-btn btn-outline-white">
                   Book Appointment
                 </a>
                 <button type="button" class="gs-text-cta" data-open-modal="callback">
@@ -351,7 +351,7 @@ include __DIR__ . '/includes/header.php';
             Instead of looking at marks or interests in isolation, our assessment synthesises five scientific dimensions to map careers where you will both excel and thrive.
           </p>
         </div>
-        <a href="book-appointment.php?track=students" class="rts-btn btn-white">
+        <a href="book-appointment?track=students" class="rts-btn btn-white">
           Take the 5D Assessment
         </a>
       </div>
@@ -380,7 +380,7 @@ include __DIR__ . '/includes/header.php';
                 <li>Student Dashboard &amp; 150+ Career Library Access</li>
               </ul>
             </div>
-            <a href="book-appointment.php?track=students" class="rts-btn btn-white w-100 mt-4">
+            <a href="book-appointment?track=students" class="rts-btn btn-white w-100 mt-4">
               <span>Book Your Assessment</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -442,7 +442,7 @@ include __DIR__ . '/includes/header.php';
                     <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
                   </svg>
                 </button>
-                <a href="book-appointment.php?track=<?= htmlspecialchars($plan['track'], ENT_QUOTES, 'UTF-8') ?>" class="gs-pkg-book-link">Book Now &rarr;</a>
+                <a href="book-appointment?track=<?= htmlspecialchars($plan['track'], ENT_QUOTES, 'UTF-8') ?>" class="gs-pkg-book-link">Book Now &rarr;</a>
               </div>
             </article>
           </div>
@@ -486,7 +486,7 @@ include __DIR__ . '/includes/header.php';
           </p>
         </div>
         <div class="gs-ielts-cta">
-          <a href="book-appointment.php?track=students" class="rts-btn btn-white">
+          <a href="book-appointment?track=students" class="rts-btn btn-white">
             Book Discovery Session
           </a>
         </div>
@@ -494,19 +494,21 @@ include __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- Section 6: Meet Your Certified Career Analyst -->
-  <section class="gs-counsellor-section" id="ca-counsellor">
+  <!-- Section 6: Accredited Certifications -->
+  <section class="gs-counsellor-section" id="ca-certifications">
     <div class="container-fluid rts-container">
       <div class="gs-counsellor-card">
         <div class="row g-4 g-lg-5 align-items-center">
           <div class="col-12 col-lg-4">
             <div class="gs-counsellor-profile-box">
-              <div class="gs-counsellor-photo">
-                <img src="assets/images/anandhi-iyer.png" alt="Anandhi Iyer — Founder &amp; Certified Career Analyst (CCA)" loading="lazy">
-              </div>
-              <div class="gs-counsellor-identity">
-                <h2 class="gs-counsellor-name mb-1">Anandhi Iyer</h2>
-                <p class="gs-counsellor-role mb-0">Founder &amp; Certified Career Analyst</p>
+              <span class="gs-pathway-tag">Accredited &amp; Certified</span>
+              <div class="gs-cert-emblem-row">
+                <div class="gs-cert-emblem-box">
+                  <img src="assets/images/certifications/cca.png?v=2" alt="Certified Career Analyst (CCA)" loading="lazy">
+                </div>
+                <div class="gs-cert-emblem-box">
+                  <img src="assets/images/certifications/cccis-1.png?v=2" alt="Certified Career Counsellor of International Studies (CCCIS)" loading="lazy">
+                </div>
               </div>
               <div class="gs-counsellor-facts">
                 <div class="gs-fact-item">
@@ -514,24 +516,20 @@ include __DIR__ . '/includes/header.php';
                   <span>Counselling Expertise</span>
                 </div>
                 <div class="gs-fact-item">
-                  <strong>5-Dimensional</strong>
-                  <span>Career Methodology</span>
+                  <strong>ACCPH-UK</strong>
+                  <span>Recognised Standards</span>
                 </div>
               </div>
             </div>
           </div>
           <div class="col-12 col-lg-8">
-            <span class="gs-section-kicker">Your Certified Career Analyst</span>
+            <span class="gs-section-kicker">Globally Recognised Credentials</span>
             <h3 class="gs-counsellor-headline mb-3">Certified Career Analyst (CCA) &amp; Certified Career Counsellor of International Studies (CCCIS)</h3>
             <p class="gs-counsellor-bio mb-4">
-              With over two decades of guiding school students, undergraduates, and working professionals, Anandhi blends scientific 5-dimensional assessment data with deeply empathetic, unbiased 1-on-1 counselling &mdash; helping every individual discover work they are genuinely built for.
+              Every career assessment at Road To Success (RTS) is backed by internationally recognised CCA and CCCIS (ACCPH-UK) certifications &mdash; blending validated 5-dimensional scientific evaluation with deeply empathetic, unbiased 1-on-1 counselling for school students, graduates, and working professionals.
             </p>
             <div class="gs-counsellor-footer">
-              <div class="gs-cert-badges">
-                <img src="assets/images/certifications/cca.png" alt="Certified Career Analyst (CCA)" loading="lazy">
-                <img src="assets/images/certifications/cccis-1.png" alt="Certified Career Counsellor of International Studies (CCCIS)" loading="lazy">
-              </div>
-              <a href="book-appointment.php?track=students" class="rts-btn btn-dark">
+              <a href="book-appointment?track=students" class="rts-btn btn-dark">
                 Book 1-on-1 Assessment
               </a>
             </div>
@@ -595,8 +593,8 @@ include __DIR__ . '/includes/header.php';
         <h4 class="gs-pkg-modal-list-title">What&rsquo;s Included in This Plan</h4>
         <ul class="gs-pkg-modal-list list-unstyled mb-4" id="caPlanModalList"></ul>
         <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between pt-3 border-top">
-          <span class="gs-pkg-modal-note">Personalised 1-on-1 guidance with Certified Career Analyst Anandhi Iyer</span>
-          <a href="book-appointment.php?track=students" class="rts-btn btn-dark" id="caPlanModalCta">
+          <span class="gs-pkg-modal-note">Personalised 1-on-1 guidance backed by CCA &amp; CCCIS certifications</span>
+          <a href="book-appointment?track=students" class="rts-btn btn-dark" id="caPlanModalCta">
             Book This Assessment Plan
           </a>
         </div>
@@ -646,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function () {
         badgeEl.textContent = btn.getAttribute('data-plan-badge') || '';
         descEl.textContent = btn.getAttribute('data-plan-desc') || '';
         const track = btn.getAttribute('data-plan-track') || 'students';
-        ctaEl.setAttribute('href', 'book-appointment.php?track=' + encodeURIComponent(track));
+        ctaEl.setAttribute('href', 'book-appointment?track=' + encodeURIComponent(track));
 
         let items = [];
         try { items = JSON.parse(btn.getAttribute('data-plan-items') || '[]'); } catch (e) {}

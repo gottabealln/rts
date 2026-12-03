@@ -12,7 +12,7 @@ $defaultServices = [
         'icon_path' => 'assets/icons/target-bullseye.svg', 'cta_label' => 'Know More', 'cta_type' => 'assessment',
     ],
     [
-        'title' => 'Overseas Education Counselling',
+        'title' => 'Overseas Education',
         'description' => 'Explore global universities, choose the right course and country, and receive end-to-end admission guidance.',
         'icon_path' => 'assets/icons/job-share-dark.svg', 'cta_label' => 'Know More', 'cta_type' => 'study-abroad',
     ],
@@ -27,8 +27,8 @@ $defaultServices = [
         'icon_path' => 'assets/icons/target-bullseye.svg', 'cta_label' => 'Know More', 'cta_type' => 'counselling',
     ],
     [
-        'title' => 'Profile building',
-        'description' => ' Enhance your skills and career prospects through our Career Boosters with Virtual Internships and Projects.',
+        'title' => 'Professional Development',
+        'description' => 'Enhance your skills and career prospects through our Career Boosters with Virtual Internships and Projects.',
         'icon_path' => 'assets/icons/job-share-dark.svg', 'cta_label' => 'Know More', 'cta_type' => 'professionals',
     ],
     [
@@ -167,7 +167,7 @@ include __DIR__ . '/includes/navbar.php';
           <p class="about-eyebrow">What We Offer</p>
           <h2 class="section-heading mb-0">Comprehensive Guidance at Every Stage</h2>
         </div>
-        <a href="book-appointment.php" class="rts-btn btn-dark">
+        <a href="book-appointment" class="rts-btn btn-dark">
           <span>Book Free Consultation</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -259,7 +259,7 @@ include __DIR__ . '/includes/navbar.php';
                 <li>1-on-1 Session with a Certified Career Analyst (CCA)</li>
               </ul>
             </div>
-            <a href="book-appointment.php?track=students" class="rts-btn btn-white w-100">
+            <a href="book-appointment?track=students" class="rts-btn btn-white w-100">
               <span>Take the 5D Assessment</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />

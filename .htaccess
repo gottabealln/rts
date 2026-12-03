@@ -1,0 +1,28 @@
+# Road To Success (RTS) — Clean Extensionless URL Slugs
+Options -MultiViews
+RewriteEngine On
+
+# Skip admin panel and API endpoints
+RewriteRule ^(admin|api)(/|$) - [L]
+
+# Redirect legacy global-studies slug to overseas-education
+RewriteRule ^global-studies(\.php)?/?$ overseas-education [R=301,L,QSA]
+
+# Redirect direct GET requests for public .php files to clean slugs
+# (Uses THE_REQUEST so internal rewrites do not loop)
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+(.+?/)?index\.php[\s?] [NC]
+RewriteRule ^index\.php$ ./ [R=301,L,QSA]
+
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+(.+?/)?([a-zA-Z0-9_-]+)\.php[\s?] [NC]
+RewriteRule ^([a-zA-Z0-9_-]+)\.php$ $1 [R=301,L,QSA]
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Internally rewrite clean extensionless slugs to .php files
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.php [L,QSA]

@@ -89,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '5-Dimensional Scientific Career Analysis',
         '22+ Page Personalised Career Report',
         '15-Year Structured Career Roadmap',
+        { text: 'Bachelor’s / Master’s Application — India / Abroad', gap: true },
       ],
       fields: [
         {
@@ -104,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'Subject & Stream Selection',
             'College & Course Shortlisting',
             'Personalised Career Mapping',
+            'Higher Education (UG/PG)',
           ],
         },
       ],
@@ -233,7 +235,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (apptSummaryTitle) apptSummaryTitle.textContent = cfg.summaryTitle;
     if (apptSummaryDesc) apptSummaryDesc.textContent = cfg.summaryDesc;
     if (apptSummaryList) {
-      apptSummaryList.innerHTML = cfg.highlights.map((h) => `<li>${h}</li>`).join('');
+      apptSummaryList.innerHTML = cfg.highlights
+        .map((h) =>
+          typeof h === 'string'
+            ? `<li>${h}</li>`
+            : `<li${h.gap ? ' class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.18);"' : ''}>${h.text}</li>`
+        )
+        .join('');
     }
 
     if (apptDynamicFields) {
@@ -387,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const saFeedback = document.getElementById('saFeedback');
 
   const standaloneAudiences = {
-    students: 'School Students (Classes 8–12) & Undergraduates',
+    students: 'School Students (Classes 8–12), Undergraduates & Recent Graduates',
     professionals: 'Working Professionals & Mid-Career Aspirants',
     abroad: 'Undergraduate, Master’s & International Study Aspirants',
     'online-degrees': 'Working Professionals & Flexible-Degree Learners (India & Abroad)',
@@ -399,7 +407,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (saDetailTitle) saDetailTitle.textContent = cfg.summaryTitle;
     if (saDetailDesc) saDetailDesc.textContent = cfg.summaryDesc;
     if (saDetailList) {
-      saDetailList.innerHTML = cfg.highlights.map((h) => `<li>${h}</li>`).join('');
+      saDetailList.innerHTML = cfg.highlights
+        .map((h) =>
+          typeof h === 'string'
+            ? `<li>${h}</li>`
+            : `<li${h.gap ? ' class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.18);"' : ''}>${h.text}</li>`
+        )
+        .join('');
     }
     if (saDetailAudience) {
       saDetailAudience.textContent = standaloneAudiences[catKey] || standaloneAudiences.students;

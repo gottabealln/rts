@@ -28,8 +28,8 @@ $comparisonRows = [
     ],
     [
         'dimension'  => 'Counselling & Credentials',
-        'assessment' => 'One-to-one report interpretation with Anandhi Iyer — CCA (Certified Career Analyst).',
-        'overseas'   => 'End-to-end admissions & visa mentorship with Anandhi Iyer — CCCIS (Certified Career Counsellor of International Studies), ACCPH-UK.',
+        'assessment' => 'One-to-one report interpretation by a CCA (Certified Career Analyst).',
+        'overseas'   => 'End-to-end admissions & visa mentorship backed by CCCIS (Certified Career Counsellor of International Studies), ACCPH-UK.',
     ],
     [
         'dimension'  => 'Final Outcome',
@@ -142,7 +142,7 @@ include __DIR__ . '/includes/navbar.php';
             <div class="why-promise-entry">
               <span class="why-promise-label">Credentials</span>
               <h4>20+ Years of Experience</h4>
-              <p class="mb-0">Led by Anandhi Iyer — CCA (Certified Career Analyst) &amp; CCCIS (Certified Career Counsellor of International Studies), with deep expertise in Indian and European/global admissions.</p>
+              <p class="mb-0">Backed by CCA (Certified Career Analyst) &amp; CCCIS (Certified Career Counsellor of International Studies — ACCPH-UK) certifications, with deep expertise in Indian and global admissions.</p>
             </div>
             <div class="why-promise-entry">
               <span class="why-promise-label">Continuity</span>
@@ -163,8 +163,8 @@ include __DIR__ . '/includes/navbar.php';
           <p class="about-eyebrow">Verified 5.0&#9733; Google &amp; Edumilestones Reviews</p>
           <h2 class="section-heading">What Students Say</h2>
         </div>
-        <a href="book-appointment.php" class="rts-btn btn-outline-dark">
-          Book a Session with Anandhi Iyer
+        <a href="book-appointment" class="rts-btn btn-outline-dark">
+          Book a Certified Consultation
         </a>
       </div>
     </div>

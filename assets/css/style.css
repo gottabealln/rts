@@ -5602,24 +5602,27 @@ body.intro-done .hero-card::before {
 .appt-cert-row {
   width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 12px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 14px;
   border-top: 1px solid rgba(40, 56, 65, 0.1);
 }
 
 .appt-cert-chip {
   background-color: var(--color-mint-bg);
   border: 1px solid rgba(40, 56, 65, 0.1);
-  border-radius: 10px;
-  padding: 6px 10px;
+  border-radius: 14px;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 1;
 }
 
 .appt-cert-chip img {
-  height: 23px;
+  height: 58px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -6806,7 +6809,32 @@ body.intro-done .hero-card::before {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 16px;
+}
+
+.gs-cert-emblem-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 14px;
+}
+
+.gs-cert-emblem-box {
+  flex: 1;
+  background-color: var(--color-mint-bg);
+  border: 1px solid rgba(40, 56, 65, 0.1);
+  border-radius: 14px;
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gs-cert-emblem-box img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
 }
 
 .gs-counsellor-photo {
@@ -7112,4 +7140,166 @@ body.intro-done .hero-card::before {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* ==========================================================================
+   Overseas Education — Country-Wise Photographic Tiles (overseas-education.php)
+   ========================================================================== */
+.oe-countries-section {
+  padding: 84px 0 96px;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.oe-country-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0 10px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.oe-country-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: oeCountryMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.oe-country-track--reverse {
+  animation: oeCountryMarqueeReverse 46s linear infinite;
+}
+
+.oe-country-marquee:hover .oe-country-track {
+  animation-play-state: paused;
+}
+
+.oe-country-group {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+
+.oe-country-tile {
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  flex-shrink: 0;
+  background-color: var(--color-white);
+  border: 1px solid rgba(40, 56, 65, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 16px rgba(16, 32, 46, 0.04);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@keyframes oeCountryMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes oeCountryMarqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.oe-country-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-amber);
+  box-shadow: 0 14px 30px rgba(16, 32, 46, 0.1);
+  color: inherit;
+}
+
+.oe-country-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-mint-bg);
+  overflow: hidden;
+}
+
+.oe-country-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.oe-country-tile:hover .oe-country-media img {
+  transform: scale(1.06);
+}
+
+.oe-country-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(16, 32, 46, 0.78);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.oe-country-body {
+  padding: 15px 16px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oe-country-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: #10202e;
+  transition: color 0.2s ease;
+}
+
+.oe-country-tile:hover .oe-country-name {
+  color: var(--color-forest);
+}
+
+.oe-country-tag {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #5b6d7c;
+}
+
+.oe-pathways-mint {
+  background-color: var(--color-mint-bg);
+}
+
+.oe-pathways-mint .gs-pathway-card {
+  background-color: var(--color-white);
+}
+
+.oe-packages-white {
+  background-color: var(--color-white);
+}
+
+.oe-packages-white .gs-pkg-card {
+  background-color: var(--color-mint-bg);
+}
+
+.oe-packages-white .gs-pkg-badge {
+  background-color: var(--color-white);
 }

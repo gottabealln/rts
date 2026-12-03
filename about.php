@@ -175,7 +175,7 @@ include __DIR__ . '/includes/navbar.php';
               </div>
               <div>
                 <span class="about-manifesto-val">India &amp; Global</span>
-                <span class="about-manifesto-lbl">Trivandrum &middot; Nagercoil &middot; Online</span>
+                <span class="about-manifesto-lbl">Online Video or In-person Walk-In</span>
               </div>
             </div>
           </div>
@@ -221,17 +221,17 @@ include __DIR__ . '/includes/navbar.php';
                   <span class="founder-meta-value">Psychology &amp; Counseling</span>
                 </div>
                 <div class="founder-meta-item">
-                  <span class="founder-meta-label">Locations</span>
-                  <span class="founder-meta-value">Trivandrum &middot; Nagercoil &middot; Online</span>
+                  <span class="founder-meta-label">Consultation Modes</span>
+                  <span class="founder-meta-value">Online Video or In-person Walk-In</span>
                 </div>
                 <div class="founder-meta-item">
                   <span class="founder-meta-label">Certifications</span>
                   <div class="founder-cert-badges">
                     <div class="founder-cert-badge">
-                      <img src="assets/images/certifications/cca.png" alt="CCA — Certified Career Analyst" loading="lazy">
+                      <img src="assets/images/certifications/cca.png?v=2" alt="CCA — Certified Career Analyst" loading="lazy">
                     </div>
                     <div class="founder-cert-badge">
-                      <img src="assets/images/certifications/cccis-1.png" alt="CCCIS — Certified Career Counsellor for International Studies" loading="lazy">
+                      <img src="assets/images/certifications/cccis-1.png?v=2" alt="CCCIS — Certified Career Counsellor for International Studies" loading="lazy">
                     </div>
                   </div>
                 </div>
@@ -260,7 +260,7 @@ include __DIR__ . '/includes/navbar.php';
               &ldquo;Your aspirations matter. Your journey matters. Your success is my mission.&rdquo;
             </blockquote>
             <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
-              <a href="book-appointment.php" class="rts-btn btn-dark">
+              <a href="book-appointment" class="rts-btn btn-dark">
                 Book Appointment with Anandhi Iyer
               </a>
               <a href="tel:+919633566773" class="rts-btn btn-outline-dark">
@@ -301,7 +301,7 @@ include __DIR__ . '/includes/navbar.php';
       </div>
 
       <div class="section-cta-wrap">
-        <a href="services.php" class="rts-btn btn-white">
+        <a href="services" class="rts-btn btn-white">
           <span>Explore Our Services</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />

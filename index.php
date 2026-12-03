@@ -102,7 +102,7 @@ $defaultServices = [
         'cta_type'    => 'assessment',
     ],
     [
-        'title'       => 'Overseas Education Counselling',
+        'title'       => 'Overseas Education',
         'description' => 'Explore global universities, choose the right course and country, and receive end-to-end admission guidance.',
         'icon_path'   => 'assets/icons/job-share-dark.svg',
         'cta_label'   => 'Know More',
@@ -124,7 +124,7 @@ $defaultServices = [
     ],
     [
         'title'       => 'Professional Development',
-        'description' => 'Enhance your skills and career prospects through flexible online learning opportunities for working professionals.',
+        'description' => 'Enhance your skills and career prospects through our Career Boosters with Virtual Internships and Projects.',
         'icon_path'   => 'assets/icons/job-share-dark.svg',
         'cta_label'   => 'Know More',
         'cta_type'    => 'professionals',
@@ -362,7 +362,7 @@ include __DIR__ . '/includes/header.php';
               </p>
             </div>
             <div class="hero-actions d-flex flex-wrap align-items-center gap-3" data-node-id="68:539">
-              <a href="book-appointment.php" class="rts-btn btn-dark" data-node-id="68:540">
+              <a href="book-appointment" class="rts-btn btn-dark" data-node-id="68:540">
                 <?= htmlspecialchars($homeHero['cta_label'], ENT_QUOTES, 'UTF-8') ?>
               </a>
               <button type="button" class="rts-btn btn-outline-white" data-open-modal="callback" data-node-id="68:542">
@@ -439,7 +439,7 @@ include __DIR__ . '/includes/header.php';
 
     <div class="container-fluid rts-container">
       <p class="uni-cta-hint mb-0">
-        Illustrative university selection &middot; <a href="book-appointment.php?track=abroad" class="uni-cta-link">Explore study-abroad pathways &rarr;</a>
+        Illustrative university selection &middot; <a href="book-appointment?track=abroad" class="uni-cta-link">Explore study-abroad pathways &rarr;</a>
       </p>
     </div>
   </section>
@@ -484,7 +484,7 @@ include __DIR__ . '/includes/header.php';
               <span class="about-highlight-lbl">India &amp; Global Admissions</span>
             </div>
           </div>
-          <a href="about.php" class="about-link" data-node-id="68:594">
+          <a href="about" class="about-link" data-node-id="68:594">
             <span>About us</span>
             <img src="assets/icons/arrow-right-dark.svg" alt="" width="20" height="20" aria-hidden="true">
           </a>
@@ -595,7 +595,7 @@ include __DIR__ . '/includes/header.php';
       </div>
 
       <div class="section-cta-wrap">
-        <a href="why-us.php" class="rts-btn btn-dark">
+        <a href="why-us" class="rts-btn btn-dark">
           <span>Why Choose RTS</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -636,7 +636,7 @@ include __DIR__ . '/includes/header.php';
       </div>
 
       <div class="section-cta-wrap">
-        <a href="services.php" class="rts-btn btn-white">
+        <a href="services" class="rts-btn btn-white">
           <span>Explore All Services</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
@@ -764,8 +764,8 @@ include __DIR__ . '/includes/header.php';
           <p class="about-eyebrow">Verified 5.0&#9733; Google &amp; Edumilestones Reviews</p>
           <h2 class="section-heading">What Students Say</h2>
         </div>
-        <a href="book-appointment.php" class="rts-btn btn-outline-dark">
-          Book a Session with Anandhi Iyer
+        <a href="book-appointment" class="rts-btn btn-outline-dark">
+          Book a Certified Consultation
         </a>
       </div>
     </div>
@@ -864,7 +864,7 @@ include __DIR__ . '/includes/header.php';
         <h2 class="section-heading insights-heading" data-node-id="68:915">
           Insights That Empower Careers &amp; Businesses
         </h2>
-        <a href="insights.php" class="rts-btn btn-outline-dark" data-node-id="68:916">
+        <a href="insights" class="rts-btn btn-outline-dark" data-node-id="68:916">
           View all insights
         </a>
       </div>

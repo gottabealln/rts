@@ -22,18 +22,18 @@ if (function_exists('getSiteSettings')) {
 }
 
 $footerServices = [
-    ['label' => 'Career Assessment & Mapping', 'href' => 'services.php'],
-    ['label' => 'Overseas Education', 'href' => 'services.php'],
-    ['label' => 'IELTS Training', 'href' => 'services.php'],
-    ['label' => 'Higher Education Guidance', 'href' => 'services.php'],
+    ['label' => 'Career Assessment & Mapping', 'href' => 'services'],
+    ['label' => 'Overseas Education', 'href' => 'services'],
+    ['label' => 'IELTS Training', 'href' => 'services'],
+    ['label' => 'Higher Education Guidance', 'href' => 'services'],
 ];
 
 $footerCompany = [
-    ['label' => 'Home', 'href' => 'index.php'],
-    ['label' => 'About us', 'href' => 'about.php'],
-    ['label' => 'Why us', 'href' => 'why-us.php'],
-    ['label' => 'Insights', 'href' => 'insights.php'],
-    ['label' => 'Contact us', 'href' => 'contact.php'],
+    ['label' => 'Home', 'href' => './'],
+    ['label' => 'About us', 'href' => 'about'],
+    ['label' => 'Why us', 'href' => 'why-us'],
+    ['label' => 'Insights', 'href' => 'insights'],
+    ['label' => 'Contact us', 'href' => 'contact'],
 ];
 
 $socialLinks = [
@@ -56,10 +56,10 @@ $socialLinks = [
           Right decisions start with clarity—from school days to higher studies. Reach out and let’s build your study and career roadmap together.
         </p>
         <div class="cta-buttons d-flex flex-wrap align-items-center gap-3" data-node-id="68:1026">
-          <a href="book-appointment.php" class="rts-btn btn-white" data-node-id="68:1027">
+          <a href="book-appointment" class="rts-btn btn-white" data-node-id="68:1027">
             Book free guidance
           </a>
-          <a href="book-appointment.php?track=students" class="rts-btn btn-outline-white" data-node-id="68:1029">
+          <a href="book-appointment?track=students" class="rts-btn btn-outline-white" data-node-id="68:1029">
             Get started : Take the assessment
           </a>
         </div>
@@ -76,12 +76,22 @@ $socialLinks = [
       <div class="row gy-4 justify-content-between align-items-start" data-node-id="68:966">
         <div class="col-12 col-lg-4" data-node-id="68:967">
           <div class="footer-brand">
-            <a href="index.php" class="footer-logo-wrap" aria-label="Road To Success Home" data-node-id="68:968">
+            <a href="./" class="footer-logo-wrap" aria-label="Road To Success Home" data-node-id="68:968">
               <img src="assets/images/rts-logo-color.png?v=2" alt="Road To Success — Education and Career Services" class="footer-logo-img">
             </a>
             <p class="footer-desc mb-0" data-node-id="68:969">
               Empowering Aspirations. Creating Pathways. We guide students through Scientific Career Assessment &amp; Personalised Career Mapping and global university admissions.
             </p>
+            <div class="footer-social-block mt-3" data-node-id="68:1002">
+              <h3 class="footer-col-title" data-node-id="68:1003">Follow us on</h3>
+              <div class="footer-social-list" data-node-id="68:1004">
+                <?php foreach ($socialLinks as $social): ?>
+                  <a href="<?= htmlspecialchars($social['href'], ENT_QUOTES, 'UTF-8') ?>" class="social-link" aria-label="<?= htmlspecialchars($social['name'], ENT_QUOTES, 'UTF-8') ?>">
+                    <img src="<?= htmlspecialchars($social['icon'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="24" height="24">
+                  </a>
+                <?php endforeach; ?>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -118,8 +128,17 @@ $socialLinks = [
         <div class="col-12 col-md-4 col-lg-3" data-node-id="68:985">
           <div class="footer-contact">
             <div class="footer-contact-block" data-node-id="68:986">
-              <h3 class="footer-col-title" data-node-id="68:987">Corporate address</h3>
+              <h3 class="footer-col-title" data-node-id="68:987">Office address</h3>
               <div class="footer-contact-items" data-node-id="68:988">
+                <div class="footer-contact-link align-items-start" style="line-height: 1.55;">
+                  <span class="contact-icon-wrap mt-1" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span>1st Floor, TC/ 4199 Delta Point,<br> Pallinada, Kazhakootam,<br> Kovalam NH Bypass, Thiruvananthapuram<br> Pin 695582</span>
+                </div>
                 <a href="mailto:<?= htmlspecialchars($siteSettings['contact_email'], ENT_QUOTES, 'UTF-8') ?>" class="footer-contact-link" data-node-id="68:989">
                   <span class="contact-icon-wrap" aria-hidden="true">
                     <img src="assets/icons/mail.svg" alt="" width="22" height="17">
@@ -134,17 +153,6 @@ $socialLinks = [
                 </a>
               </div>
             </div>
-
-            <div class="footer-social-block" data-node-id="68:1002">
-              <h3 class="footer-col-title" data-node-id="68:1003">Follow us on</h3>
-              <div class="footer-social-list" data-node-id="68:1004">
-                <?php foreach ($socialLinks as $social): ?>
-                  <a href="<?= htmlspecialchars($social['href'], ENT_QUOTES, 'UTF-8') ?>" class="social-link" aria-label="<?= htmlspecialchars($social['name'], ENT_QUOTES, 'UTF-8') ?>">
-                    <img src="<?= htmlspecialchars($social['icon'], ENT_QUOTES, 'UTF-8') ?>" alt="" width="24" height="24">
-                  </a>
-                <?php endforeach; ?>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -155,7 +163,7 @@ $socialLinks = [
 
       <div class="footer-bottom d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2" data-node-id="68:1016">
         <p class="mb-0" data-node-id="68:1017">
-          Copyright &copy; 2026. <a href="index.php" class="footer-inline-link">Road To Success</a>, all rights reserved.
+          Copyright &copy; 2026. <a href="./" class="footer-inline-link">Road To Success</a>, all rights reserved.
         </p>
         <p class="footer-credit mb-0">
           Crafted by <a href="https://medowaglobal.com/" target="_blank" rel="noopener noreferrer" class="footer-inline-link">Medowa Global</a>
@@ -194,18 +202,19 @@ $socialLinks = [
               <li>5-Dimensional Scientific Career Analysis</li>
               <li>22+ Page Personalised Career Report</li>
               <li>15-Year Structured Career Roadmap</li>
+              <li class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.18);">Bachelor’s / Master’s Application — India / Abroad</li>
             </ul>
           </div>
 
           <div class="rts-appt-aside-foot">
             <div class="rts-appt-counsellor">
-              <strong>Anandhi Iyer</strong>
+              <strong>Road To Success (RTS)</strong>
               <span>CCA &middot; CCCIS (ACCPH-UK)</span>
             </div>
             <div class="rts-appt-contact-line">
               <span>+91 9633566773</span>
               <span>&middot;</span>
-              <span>Trivandrum &middot; Nagercoil &middot; Online</span>
+              <span>Online Video or In-person Walk-In</span>
             </div>
           </div>
         </div>
@@ -254,9 +263,8 @@ $socialLinks = [
               <div class="col-12 col-sm-5">
                 <label for="apptMode" class="form-label">Session Mode</label>
                 <select class="form-select rts-input" id="apptMode" name="mode">
-                  <option value="Online (Video Call)">Online (Video)</option>
-                  <option value="In-Person — Trivandrum">Trivandrum</option>
-                  <option value="In-Person — Nagercoil">Nagercoil</option>
+                  <option value="Online (Video Call)">Online (Video Call)</option>
+                  <option value="In-person Walk-In">In-person Walk-In</option>
                 </select>
               </div>
             </div>

@@ -1,8 +1,8 @@
 <?php
 require_once __DIR__ . '/config/database.php';
 
-$pageTitle = 'Book an Appointment — Anandhi Iyer | Road To Success (RTS)';
-$pageDescription = 'Book a personalised consultation with Anandhi Iyer (CCA & CCCIS) for Students, Professionals, Abroad Studies, Online Degrees, and IELTS preparation.';
+$pageTitle = 'Book an Appointment — Road To Success (RTS)';
+$pageDescription = 'Book a personalised one-to-one consultation with Road To Success (RTS) for Students, Professionals, Abroad Studies, Online Degrees, and IELTS preparation.';
 
 $validTracks = ['students', 'professionals', 'abroad', 'online-degrees', 'ielts'];
 $requestedTrack = strtolower(trim((string)($_GET['track'] ?? 'students')));
@@ -54,10 +54,10 @@ $approvedReviews = dbFetchAllOrFallback(
 );
 
 $apptHero = getPageContent('book-appointment', 'hero', [
-    'eyebrow'  => 'LEAD CAREER COUNSELLOR & STUDY ABROAD ADVISOR',
-    'title'    => 'Anandhi Iyer',
-    'subtitle' => 'With over two decades of experience in Psychology, Counselling, and international higher education, Anandhi Iyer guides school students, graduates, and working professionals through 5-Dimensional Scientific Career Assessment, Indian and global university admissions, online degrees, and IELTS preparation.',
-    'body'     => 'Your aspirations matter. Your journey matters. Your success is my mission.',
+    'eyebrow'  => 'ONE-TO-ONE CAREER & ADMISSIONS CONSULTATION',
+    'title'    => 'Clarity Starts With One Conversation.',
+    'subtitle' => 'Whether you are choosing a high-school stream, mapping out a university degree in India or abroad, preparing for IELTS, or planning a career transition — book a personalised session with Road To Success (RTS) and move forward with confidence.',
+    'body'     => 'Every dream begins with a vision. Every success with the right guidance.',
 ]);
 
 include __DIR__ . '/includes/header.php';
@@ -70,10 +70,10 @@ include __DIR__ . '/includes/header.php';
       <div class="container-fluid rts-container appt-hero-inner">
         <!-- Minimal Return Bar -->
         <div class="appt-topbar">
-          <a href="index.php" class="appt-topbar-logo" aria-label="Back to Road To Success Home">
+          <a href="./" class="appt-topbar-logo" aria-label="Back to Road To Success Home">
             <img src="assets/images/rts-logo-white.png?v=2" alt="Road To Success — Education and Career Services" width="210" height="41">
           </a>
-          <a href="index.php" class="appt-back-link">
+          <a href="./" class="appt-back-link">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
             </svg>
@@ -81,29 +81,25 @@ include __DIR__ . '/includes/header.php';
           </a>
         </div>
 
-        <!-- Counsellor Profile Header -->
+        <!-- Accredited Certifications & Consultation Header -->
         <div class="row g-4 g-lg-5 align-items-center appt-counsellor-row">
           <div class="col-12 col-lg-4 text-center text-lg-start">
             <div class="appt-portrait-card">
-              <div class="appt-portrait-ring">
-                <img
-                  src="assets/images/anandhi-iyer.png"
-                  alt="Anandhi Iyer — Founder & Lead Career Counsellor at Road To Success (RTS)"
-                  class="appt-portrait-img"
-                >
-              </div>
-              <div class="appt-portrait-meta">
-                <span class="appt-exp-pill">20+ Years Experience</span>
-                <p class="appt-loc-text mb-0">Trivandrum &middot; Nagercoil &middot; Online</p>
+              <div class="appt-portrait-meta mb-2">
+                <span class="appt-exp-pill">Accredited &amp; Certified</span>
               </div>
               <div class="appt-cert-row">
                 <div class="appt-cert-chip">
-                  <img src="assets/images/certifications/cca.png" alt="CCA — Certified Career Analyst">
+                  <img src="assets/images/certifications/cca.png?v=2" alt="CCA — Certified Career Analyst">
                 </div>
                 <div class="appt-cert-chip">
-                  <img src="assets/images/certifications/cccis-1.png" alt="CCCIS — Certified Career Counsellor for International Studies">
+                  <img src="assets/images/certifications/cccis-1.png?v=2" alt="CCCIS — Certified Career Counsellor for International Studies">
                 </div>
               </div>
+              <p class="mb-0 mt-3 text-center" style="font-size: 13px; color: #5b6d7c; line-height: 1.5;">
+                20+ Years of Experience &middot; ACCPH-UK Recognised<br>
+                Online Video or In-person Walk-In
+              </p>
             </div>
           </div>
 
@@ -112,9 +108,6 @@ include __DIR__ . '/includes/header.php';
               <span><?= htmlspecialchars($apptHero['eyebrow'], ENT_QUOTES, 'UTF-8') ?></span>
             </div>
             <h1 class="appt-hero-name"><?= htmlspecialchars($apptHero['title'], ENT_QUOTES, 'UTF-8') ?></h1>
-            <p class="appt-hero-roles">
-              Founder – Road To Success (RTS) &middot; Education &amp; Career Consultant &middot; Certified Career Analyst (CCA) &middot; Certified Career Counsellor for International Studies (CCCIS, ACCPH-UK)
-            </p>
             <p class="appt-hero-bio">
               <?= htmlspecialchars($apptHero['subtitle'], ENT_QUOTES, 'UTF-8') ?>
             </p>
@@ -162,7 +155,7 @@ include __DIR__ . '/includes/header.php';
           <p class="about-eyebrow">Schedule Your Session</p>
           <h2 class="section-heading mb-2">Book an Appointment</h2>
           <p class="appt-section-sub mb-0">
-            Select a consultation category below to view tailored session details and reserve your one-to-one appointment with Anandhi Iyer.
+            Select a consultation category below to view tailored session details and reserve your one-to-one appointment with Road To Success (RTS).
           </p>
         </div>
       </div>
@@ -189,18 +182,18 @@ include __DIR__ . '/includes/header.php';
                 <li>5-Dimensional Scientific Career Analysis</li>
                 <li>22+ Page Personalised Career Report</li>
                 <li>15-Year Structured Career Roadmap</li>
-                <li>One-to-One Session with Certified Career Analyst (CCA)</li>
+                <li class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.18);">Bachelor’s / Master’s Application — India / Abroad</li>
               </ul>
             </div>
 
             <div class="appt-details-foot mt-auto">
               <div class="appt-details-info-row">
                 <span class="appt-info-label">Ideal For</span>
-                <span class="appt-info-val" id="saDetailAudience">School Students (Classes 8–12) &amp; Undergraduates</span>
+                <span class="appt-info-val" id="saDetailAudience">School Students (Classes 8–12), Undergraduates &amp; Recent Graduates</span>
               </div>
               <div class="appt-details-info-row">
                 <span class="appt-info-label">Consultation Modes</span>
-                <span class="appt-info-val">Online Video &middot; Trivandrum &middot; Nagercoil</span>
+                <span class="appt-info-val">Online Video or In-person Walk-In</span>
               </div>
             </div>
           </div>
@@ -244,8 +237,7 @@ include __DIR__ . '/includes/header.php';
                   <label for="saMode" class="form-label">Preferred Session Mode</label>
                   <select class="form-select rts-input" id="saMode" name="mode">
                     <option value="Online (Video Call)">Online (Video Call)</option>
-                    <option value="In-Person — Trivandrum">In-Person — Trivandrum</option>
-                    <option value="In-Person — Nagercoil">In-Person — Nagercoil</option>
+                    <option value="In-person Walk-In">In-person Walk-In</option>
                   </select>
                 </div>
               </div>
@@ -326,7 +318,7 @@ include __DIR__ . '/includes/header.php';
             <p class="about-eyebrow">Share Your Experience</p>
             <h3 class="appt-write-title mb-3">Write a Review</h3>
             <p class="appt-write-desc mb-3">
-              Have you taken a career assessment, IELTS coaching, or admission counselling session with Anandhi Iyer? Share your experience to help future students decide with confidence.
+              Have you taken a career assessment, IELTS coaching, or admission counselling session with Road To Success (RTS)? Share your experience to help future students decide with confidence.
             </p>
           </div>
 
@@ -361,7 +353,7 @@ include __DIR__ . '/includes/header.php';
 
               <div class="mb-3">
                 <label for="revQuote" class="form-label">Your Review</label>
-                <textarea class="form-control rts-input" id="revQuote" name="quote" rows="4" required minlength="12" placeholder="Tell us how RTS and Anandhi Iyer helped with your career clarity, university admissions, online degree, or IELTS preparation..."></textarea>
+                <textarea class="form-control rts-input" id="revQuote" name="quote" rows="4" required minlength="12" placeholder="Tell us how Road To Success (RTS) helped with your career clarity, university admissions, online degree, or IELTS preparation..."></textarea>
               </div>
 
               <button type="submit" class="rts-btn btn-dark">
@@ -381,7 +373,7 @@ include __DIR__ . '/includes/header.php';
   <!-- Minimal Standalone Legal Strip (No Full Site Footer) -->
   <div class="appt-minimal-bottom">
     <div class="container-fluid rts-container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
-      <span>&copy; 2026 <a href="index.php">Road To Success</a> (RTS) &middot; Education &amp; Career Services</span>
+      <span>&copy; 2026 <a href="./">Road To Success</a> (RTS) &middot; Education &amp; Career Services</span>
       <span>Crafted by <a href="https://medowaglobal.com/" target="_blank" rel="noopener noreferrer">Medowa Global</a></span>
     </div>
   </div>
