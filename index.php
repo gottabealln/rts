@@ -6,19 +6,22 @@ $pageTitle = 'Road To Success (RTS) — Scientific Career Assessment & Personali
 $pageDescription = 'Road to Success (RTS) — Education & Career Services. Every Dream Begins with a Vision. Every Success with the Right Guidance. Scientific Career Assessment & Personalised Career Mapping.';
 
 $universities = [
-    ['name' => 'University of Oxford',             'country' => 'United Kingdom', 'code' => 'UK', 'logo' => 'assets/images/universities/oxford.svg'],
-    ['name' => 'University of Toronto',            'country' => 'Canada',         'code' => 'CA', 'logo' => 'assets/images/universities/toronto.svg'],
-    ['name' => 'University of Melbourne',          'country' => 'Australia',      'code' => 'AU', 'logo' => 'assets/images/universities/melbourne.png'],
-    ['name' => 'University of Manchester',         'country' => 'United Kingdom', 'code' => 'UK', 'logo' => 'assets/images/universities/manchester.png'],
-    ['name' => 'Harvard University',               'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/harvard.svg'],
-    ['name' => 'ETH Zurich',                       'country' => 'Switzerland',    'code' => 'CH', 'logo' => 'assets/images/universities/eth-zurich.svg'],
-    ['name' => 'Stanford University',              'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/stanford.svg'],
-    ['name' => 'McGill University',                'country' => 'Canada',         'code' => 'CA', 'logo' => 'assets/images/universities/mcgill.svg'],
-    ['name' => 'University of Sydney',             'country' => 'Australia',      'code' => 'AU', 'logo' => 'assets/images/universities/sydney.svg'],
-    ['name' => 'Technical University of Munich',   'country' => 'Germany',        'code' => 'DE', 'logo' => 'assets/images/universities/tum.svg'],
-    ['name' => 'MIT',                              'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/mit.svg'],
-    ['name' => 'National University of Singapore', 'country' => 'Singapore',      'code' => 'SG', 'logo' => 'assets/images/universities/nus.svg'],
-    ['name' => 'University of Auckland',           'country' => 'New Zealand',    'code' => 'NZ', 'logo' => 'assets/images/universities/auckland.png'],
+    ['name' => 'University of Oxford',                'country' => 'United Kingdom', 'code' => 'UK', 'logo' => 'assets/images/universities/oxford.svg'],
+    ['name' => 'Johns Hopkins University',            'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/johns-hopkins.svg'],
+    ['name' => 'University of Toronto',               'country' => 'Canada',         'code' => 'CA', 'logo' => 'assets/images/universities/toronto.svg'],
+    ['name' => 'Imperial College London',             'country' => 'United Kingdom', 'code' => 'UK', 'logo' => 'assets/images/universities/imperial.png'],
+    ['name' => 'Technical University of Munich',      'country' => 'Germany',        'code' => 'DE', 'logo' => 'assets/images/universities/tum.svg'],
+    ['name' => 'HEC Paris',                           'country' => 'France',         'code' => 'FR', 'logo' => 'assets/images/universities/hec-paris.svg'],
+    ['name' => 'University of Michigan',              'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/michigan.svg'],
+    ['name' => 'University of Technology Sydney',     'country' => 'Australia',      'code' => 'AU', 'logo' => 'assets/images/universities/uts.svg'],
+    ['name' => 'Trinity College Dublin',              'country' => 'Ireland',        'code' => 'IE', 'logo' => 'assets/images/universities/trinity-dublin.svg'],
+    ['name' => 'TU Delft',                            'country' => 'Netherlands',    'code' => 'NL', 'logo' => 'assets/images/universities/tu-delft.svg'],
+    ['name' => 'KTH Royal Institute of Technology',   'country' => 'Sweden',         'code' => 'SE', 'logo' => 'assets/images/universities/kth.svg'],
+    ['name' => 'University of British Columbia',      'country' => 'Canada',         'code' => 'CA', 'logo' => 'assets/images/universities/ubc.svg'],
+    ['name' => 'Auckland University of Technology',   'country' => 'New Zealand',    'code' => 'NZ', 'logo' => 'assets/images/universities/aut.svg'],
+    ['name' => 'London School of Economics (LSE)',    'country' => 'United Kingdom', 'code' => 'UK', 'logo' => 'assets/images/universities/lse.svg'],
+    ['name' => 'Arizona State University',            'country' => 'United States',  'code' => 'US', 'logo' => 'assets/images/universities/asu.svg'],
+    ['name' => 'INSEAD',                              'country' => 'France',         'code' => 'FR', 'logo' => 'assets/images/universities/insead.svg'],
 ];
 
 $aboutCards = [
