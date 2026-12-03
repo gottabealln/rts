@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 0. Sticky Navbar & Hero Gradient Zoom on Scroll (Desktop & Mobile)
   const siteHeader = document.getElementById('siteHeader');
-  const heroSection = document.getElementById('home') || document.querySelector('.gs-hero-section');
+  const heroSection = document.getElementById('home');
   let scrollTicking = false;
 
   function handleScrollEffects() {

@@ -230,8 +230,8 @@ include __DIR__ . '/includes/header.php';
         <div class="site-header-spacer" aria-hidden="true"></div>
 
         <div class="container-fluid rts-container gs-hero-body">
-          <div class="row">
-            <div class="col-12 col-lg-9 col-xl-8">
+          <div class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-9">
               <div class="gs-eyebrow">
                 <span class="gs-eyebrow-dot" aria-hidden="true"></span>
                 <span>Scientific Career Clarity &middot; Road To Success</span>

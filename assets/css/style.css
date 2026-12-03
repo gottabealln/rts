@@ -6058,35 +6058,16 @@ body.intro-done .hero-card::before {
    Global Studies Landing Page (global-studies.php)
    ========================================================================== */
 .gs-hero-section {
-  --hero-scroll: 0;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding-top: calc(12px * (1 - var(--hero-scroll)));
-  padding-left: calc(12px * (1 - var(--hero-scroll)));
-  padding-right: calc(12px * (1 - var(--hero-scroll)));
-  padding-bottom: 0;
+  padding: 12px 12px 0;
   background-color: var(--color-white);
 }
 
 .gs-hero-card {
   position: relative;
-  border-radius: calc(20px * (1 - var(--hero-scroll))) calc(20px * (1 - var(--hero-scroll))) 0 0;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  background-color: var(--color-slate);
-  color: var(--color-white);
-}
-
-.gs-hero-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
   background: linear-gradient(155deg, #283841 0%, #374550 50%, #9b6b33 84%, #f49d33 100%);
-  transform: scale(calc(1 + var(--hero-scroll) * 0.22));
-  transform-origin: center top;
-  will-change: transform;
-  z-index: 0;
-  pointer-events: none;
+  color: var(--color-white);
 }
 
 .gs-hero-inner {
@@ -6096,12 +6077,14 @@ body.intro-done .hero-card::before {
 }
 
 .gs-hero-body {
-  padding-top: clamp(14px, 2.2vh, 28px);
+  padding-top: clamp(18px, 2.8vh, 34px);
+  text-align: center;
 }
 
 .gs-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   font-family: var(--font-display);
   font-weight: 500;
@@ -6127,7 +6110,9 @@ body.intro-done .hero-card::before {
   line-height: 1.14;
   letter-spacing: -0.025em;
   color: var(--color-white);
-  margin-bottom: 18px;
+  margin: 0 auto 18px;
+  max-width: 880px;
+  text-wrap: balance;
 }
 
 .gs-hero-title span {
@@ -6144,8 +6129,12 @@ body.intro-done .hero-card::before {
   font-size: clamp(14.5px, 1.05vw, 16.5px);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 600px;
-  margin-bottom: 28px;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.gs-hero-actions {
+  justify-content: center;
 }
 
 .gs-text-cta {
