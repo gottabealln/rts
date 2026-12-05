@@ -34,9 +34,9 @@ $pageCatalog = [
             ],
             'founder' => [
                 'label'    => 'Founder Quote & Intro',
-                'eyebrow'  => 'Meet Our Founder',
+                'eyebrow'  => 'About Our Founder',
                 'title'    => 'Anandhi Iyer',
-                'subtitle' => 'Founder – RTS Education & Career Services · Education & Career Consultant · Career Coach · Study Abroad Expert · Higher Education Advisor',
+                'subtitle' => 'Founder – RTS Education & Career Services | Education & Career Consultant | Career Coach | Study Abroad Expert | Higher Education Advisor',
                 'body'     => 'Your aspirations matter. Your journey matters. Your success is my mission.',
             ],
         ],

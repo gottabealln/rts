@@ -123,6 +123,9 @@ function admin_ensure_tables(): void
             // Skip if testimonials table doesn't exist yet
         }
 
+        // Ensure faqs table has page_key column for per-page FAQs
+        ensureFaqsPageKeyColumn($pdo);
+
         // Seed default admin user if table is empty
         $count = (int)$pdo->query("SELECT COUNT(*) FROM `admin_users`")->fetchColumn();
         if ($count === 0) {

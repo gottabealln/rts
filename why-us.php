@@ -203,6 +203,12 @@ include __DIR__ . '/includes/navbar.php';
       </div>
     </div>
   </section>
+
+  <?php
+    $faqPageKey = 'why-us';
+    $faqSubtitle = 'Questions about our counselling methodology, transparency, and how RTS stands apart.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

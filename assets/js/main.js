@@ -101,10 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
           id: 'apptStudentGoal',
           label: 'Primary Focus',
           options: [
-            '5-Dimensional Career Assessment',
             'Subject & Stream Selection',
             'College & Course Shortlisting',
-            'Personalised Career Mapping',
             'Higher Education (UG/PG)',
           ],
         },
@@ -167,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           id: 'apptAbroadLevel',
           label: 'Target Degree Level',
-          options: ['Master’s / MS', 'Bachelor’s / UG', 'MBA / Executive', 'PhD / Research'],
+          options: ['Master’s / MS', 'Bachelor’s / UG', 'MBA / Executive'],
         },
       ],
     },

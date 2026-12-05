@@ -371,6 +371,12 @@ include __DIR__ . '/includes/header.php';
   </section>
 
   <!-- Minimal Standalone Legal Strip (No Full Site Footer) -->
+  <?php
+    $faqPageKey = 'book-appointment';
+    $faqSubtitle = 'Questions about scheduling your one-to-one session, online vs. in-person consultations, and what to expect.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
+
   <div class="appt-minimal-bottom">
     <div class="container-fluid rts-container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
       <span>&copy; 2026 <a href="./">Road To Success</a> (RTS) &middot; Education &amp; Career Services</span>

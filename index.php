@@ -297,11 +297,7 @@ $defaultFaqs = [
         'is_open_default' => 0,
     ],
 ];
-$faqs = dbFetchAllOrFallback(
-    'SELECT question, answer, is_open_default FROM faqs WHERE is_active = 1 ORDER BY display_order ASC, id ASC',
-    [],
-    $defaultFaqs
-);
+$faqs = getPageFaqs('home', $defaultFaqs);
 
 $defaultInsights = array_fill(0, 4, [
     'featured_image' => 'assets/images/insight-card.png',
@@ -318,7 +314,7 @@ $insights = dbFetchAllOrFallback(
 
 $homeHero = getPageContent('home', 'hero', [
     'eyebrow'   => 'ROAD TO SUCCESS | EDUCATION & CAREER SERVICES',
-    'title'     => 'Every Dream Begins with a Vision. Every Success with the Right Guidance.',
+    'title'     => "Every Dream Begins with a Vision.\nEvery Success with the Right Guidance.",
     'subtitle'  => 'Discover Your Potential. Shape Your Future.',
     'body'      => 'Your journey to a brighter future starts here. Explore expert services across career assessment, overseas education, IELTS preparation, Indian university admissions, flexible online degrees and much more — all under one roof.',
     'cta_label' => 'Book Appointment',

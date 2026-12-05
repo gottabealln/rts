@@ -104,11 +104,7 @@ $defaultFaqs = [
         'is_open_default' => 0,
     ],
 ];
-$faqs = dbFetchAllOrFallback(
-    'SELECT question, answer, is_open_default FROM faqs WHERE is_active = 1 ORDER BY display_order ASC, id ASC',
-    [],
-    $defaultFaqs
-);
+$faqs = getPageFaqs('services', $defaultFaqs);
 
 $svcHero = getPageContent('services', 'hero', [
     'eyebrow'  => 'EDUCATION & CAREER SOLUTIONS',
@@ -256,7 +252,7 @@ include __DIR__ . '/includes/navbar.php';
               <ul class="five-dim-deliverables list-unstyled mb-0">
                 <li>22+ Page Personalised Career Report</li>
                 <li>15-Year Structured Career Roadmap</li>
-                <li>1-on-1 Session with a Certified Career Analyst (CCA)</li>
+                <li>1:1 Session with a Certified Career Analyst (CCA)</li>
               </ul>
             </div>
             <a href="book-appointment?track=students" class="rts-btn btn-white w-100">

@@ -542,7 +542,7 @@ button {
 .hero-text-col {
   flex: 1;
   min-width: 0;
-  max-width: 760px;
+  max-width: 960px;
   padding: clamp(16px, 2.8vh, 40px) 0 clamp(96px, 11.5vh, 132px);
   display: flex;
   flex-direction: column;
@@ -575,12 +575,17 @@ button {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.55rem, 2.35vw, 2.25rem);
-  line-height: 1.24;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.85rem, 3.35vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   color: var(--color-white);
-  max-width: 680px;
-  text-wrap: balance;
+  max-width: none;
+}
+
+@media (min-width: 1100px) {
+  .hero-section:not(.page-hero-section) .hero-line {
+    white-space: nowrap;
+  }
 }
 
 .hero-lead {
@@ -603,10 +608,10 @@ button {
 
 .hero-closing {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(14px, 1vw, 15.5px);
   line-height: 1.5;
-  color: var(--color-white);
+  color: rgba(255, 255, 255, 0.92);
   max-width: 600px;
 }
 
@@ -972,7 +977,9 @@ button {
 
 .testimonial-card {
   width: 400px;
+  min-width: 0;
   flex-shrink: 0;
+  overflow: hidden;
   background-color: var(--color-mint-bg);
   border: 1px solid var(--color-border-card);
   border-radius: var(--radius-md);
@@ -1024,6 +1031,10 @@ button {
   line-height: 1.65;
   color: #1f2a32;
   flex: 1;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .testimonial-author {
@@ -1054,12 +1065,16 @@ button {
   font-weight: 500;
   font-size: 15px;
   color: var(--color-black);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .testimonial-meta {
   font-family: var(--font-body);
   font-size: 13px;
   color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (hover: hover) {
@@ -1309,7 +1324,8 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  text-align: right;
   gap: 12px;
 }
 
@@ -2451,7 +2467,7 @@ button {
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .footer-col-company {
@@ -2459,6 +2475,7 @@ button {
 }
 
 .footer-col-title {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 15px;
@@ -2469,6 +2486,8 @@ button {
 
 .footer-list {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2684,8 +2703,8 @@ button {
    ========================================================================== */
 @media (max-height: 740px) and (min-width: 901px) {
   .hero-title {
-    font-size: clamp(1.5rem, 2.35vw, 2.2rem);
-    line-height: 1.22;
+    font-size: clamp(1.8rem, 3.1vw, 3.15rem);
+    line-height: 1.15;
   }
 
   .hero-text-col {
@@ -3810,9 +3829,12 @@ body.intro-done .hero-card::before {
   background-color: var(--color-mint-bg);
   border: 1px solid rgba(40, 56, 65, 0.1);
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: 6px;
 }
 
 .founder-cert-badge img {
@@ -3821,6 +3843,23 @@ body.intro-done .hero-card::before {
   max-width: 100%;
   object-fit: contain;
   display: block;
+}
+
+.founder-assoc-abbr {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+  color: var(--color-forest);
+}
+
+.founder-cert-name {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-black);
 }
 
 .founder-titles {
@@ -6069,7 +6108,7 @@ body.intro-done .hero-card::before {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: linear-gradient(155deg, #283841 0%, #374550 50%, #9b6b33 84%, #f49d33 100%);
+  background: linear-gradient(180deg, var(--color-slate) 0%, var(--color-amber) 100%);
   color: var(--color-white);
 }
 
@@ -6125,6 +6164,11 @@ body.intro-done .hero-card::before {
 .gs-hero-title-accent {
   color: #ffd599;
   font-weight: 500;
+}
+
+.ca-hero-title {
+  line-height: 1.28;
+  margin-bottom: 22px;
 }
 
 .gs-hero-subtitle {

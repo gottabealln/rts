@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/database.php';
 
 $activePage = 'career-assessment';
 $pageTitle = '5-Dimensional Scientific Career Assessment — Road To Success (RTS)';
-$pageDescription = 'Discover your strengths, aptitude, interests, and ideal career pathway with our 5-Dimensional Scientific Career Assessment, 22+ page career report, and 1-on-1 counselling backed by CCA & CCCIS certifications.';
+$pageDescription = 'Discover your strengths, aptitude, interests, and ideal career pathway with our 5-Dimensional Scientific Career Assessment, 22+ page career report, and 1:1 counselling backed by CCA & CCCIS certifications.';
 
 $audiences = [
     [
@@ -21,14 +21,14 @@ $audiences = [
         'cta_href'   => 'book-appointment?track=students',
     ],
     [
-        'badge'      => 'Classes 11 – 12 & UG',
+        'badge'      => 'Classes 11 – 12 ',
         'meta'       => 'Course & College Mapping',
-        'title'      => 'Senior Secondary & College',
+        'title'      => 'Senior Secondary ',
         'desc'       => 'Match your profile to high-growth degrees, specialisations, and top Indian or global universities with complete confidence.',
         'highlights' => [
             'Course-specific career suitability & employability analysis',
             'Shortlisting pathways for Indian colleges & overseas universities',
-            'Entrance exam, profile building & skill-gap action plan',
+            'Graduate / Post-Graduate / Online Degree with expert mentorship',
         ],
         'samples'    => ['Degree Selection', 'College Shortlisting', 'Profile Building', 'Global Pathways'],
         'cta_label'  => 'Book College Assessment',
@@ -40,9 +40,9 @@ $audiences = [
         'title'      => 'Working Professionals',
         'desc'       => 'Evaluate a career pivot, specialisation, or postgraduate / online degree backed by objective 5-dimensional data and expert mentorship.',
         'highlights' => [
-            'Strengths, motivators & leadership capability mapping',
+            'Master\'s or MBA in India or Abroad',
             'Clarity on career transitions, upskilling & Executive/Online MBAs',
-            '1-on-1 strategic career roadmap with a Certified Career Analyst',
+            '1:1 strategic career roadmap with a Certified Career Counselling for International studies',
         ],
         'samples'    => ['Career Pivot', 'Higher Studies', 'Online Degrees', 'Role Alignment'],
         'cta_label'  => 'Book Professional Session',
@@ -91,7 +91,7 @@ $plans = [
             'Complete 5-Dimensional Scientific Career Assessment (online, self-paced)',
             '22+ Page Personalised Career & Stream Suitability Report',
             'Top recommended streams, subject combinations & future career clusters',
-            '1-on-1 detailed report walkthrough with a Certified Career Analyst (CCA)',
+            '1:1 detailed report walkthrough with a Certified Career Analyst (CCA)',
         ],
     ],
     [
@@ -106,7 +106,7 @@ $plans = [
             '5-Dimensional Scientific Career Assessment & Personalised Career Mapping',
             'Top 5 best-fit career pathways with Indian & global degree options',
             'Structured 15-Year Career Roadmap with entrance & backup planning',
-            '1-on-1 counselling session + Student Dashboard & Career Library access',
+            '1:1 counselling session + Student Dashboard & Career Library access',
         ],
     ],
     [
@@ -121,7 +121,7 @@ $plans = [
             'Advanced 5-Dimensional Assessment tailored for higher education & industry',
             'Course-specific career mapping & skill-gap identification',
             'Clarity on higher studies (India / Abroad) vs. immediate career entry',
-            '1-on-1 strategy session with actionable 12-month execution milestones',
+            '1:1 strategy session with actionable 12-month execution milestones',
         ],
     ],
     [
@@ -136,7 +136,7 @@ $plans = [
             '5-Dimensional Strengths, Motivators & Career Alignment Evaluation',
             'Objective comparison of transition paths, specialisations & online degrees',
             'Personalised career progression & skill-positioning strategy',
-            '1-on-1 confidential consultation with a Certified Career Analyst (CCA)',
+            '1:1 confidential consultation with a Certified Career Analyst (CCA)',
         ],
     ],
     [
@@ -184,7 +184,7 @@ $steps = [
     ],
     [
         'num'   => '03',
-        'title' => '1-on-1 Certified Counselling',
+        'title' => '1:1 Certified Counselling',
         'desc'  => 'Walk through every insight with a Certified Career Analyst (CCA) to ask questions, compare options, and eliminate confusion.',
     ],
     [
@@ -197,11 +197,11 @@ $steps = [
 $caFaqs = [
     [
         'q' => 'What is included in the 5-Dimensional Scientific Career Assessment?',
-        'a' => 'The assessment evaluates five core dimensions — Career Personality, Career Interests, Career Motivators, Learning Style, and Skills & Abilities — and pairs the results with a 22+ page personalised report and a 1-on-1 counselling session with a Certified Career Analyst (CCA).',
+        'a' => 'The assessment evaluates five core dimensions — Career Personality, Career Interests, Career Motivators, Learning Style, and Skills & Abilities — and pairs the results with a 22+ page personalised report and a 1:1 counselling session with a Certified Career Analyst (CCA).',
     ],
     [
         'q' => 'How long does the assessment take and is it conducted online?',
-        'a' => 'Yes, the assessment is 100% online and takes approximately 45 to 60 minutes. You can complete it from your laptop or desktop at a convenient time before your 1-on-1 counselling session.',
+        'a' => 'Yes, the assessment is 100% online and takes approximately 45 to 60 minutes. You can complete it from your laptop or desktop at a convenient time before your 1:1 counselling session.',
     ],
     [
         'q' => 'Who should take this career assessment?',
@@ -232,18 +232,14 @@ include __DIR__ . '/includes/header.php';
         <div class="container-fluid rts-container gs-hero-body">
           <div class="row justify-content-center">
             <div class="col-12 col-lg-10 col-xl-9">
-              <div class="gs-eyebrow">
-                <span class="gs-eyebrow-dot" aria-hidden="true"></span>
-                <span>Scientific Career Clarity &middot; Road To Success</span>
-              </div>
-              <h1 class="gs-hero-title">
+              <h1 class="gs-hero-title ca-hero-title">
                 <span>5-Dimensional Scientific</span>
                 <span class="gs-hero-title-accent">Career Assessment &amp; Personalised Mapping.</span>
               </h1>
               <p class="gs-hero-subtitle">
                 Make confident stream, degree, and career decisions backed by science &mdash; not guesswork. Combine our
-                <strong>5-dimensional scientific analysis</strong>, a <strong>22+ page personalised report</strong>, and
-                1-on-1 counselling backed by Certified Career Analyst (CCA) &amp; CCCIS credentials.
+                <em>5-dimensional scientific analysis</em>, a <em>22+ page personalised report</em>, and
+                1:1 counselling backed by Certified Career Analyst (CCA) &amp; CCCIS credentials.
               </p>
 
               <div class="gs-hero-actions d-flex flex-wrap align-items-center gap-3">
@@ -376,7 +372,7 @@ include __DIR__ . '/includes/header.php';
               <ul class="ca-deliverable-list list-unstyled mb-0">
                 <li>22+ Page Personalised Career Report</li>
                 <li>15-Year Structured Career Roadmap</li>
-                <li>1-on-1 Session with a Certified Career Analyst (CCA)</li>
+                <li>1:1 Session with a Certified Career Analyst (CCA)</li>
                 <li>Student Dashboard &amp; 150+ Career Library Access</li>
               </ul>
             </div>
@@ -512,12 +508,12 @@ include __DIR__ . '/includes/header.php';
               </div>
               <div class="gs-counsellor-facts">
                 <div class="gs-fact-item">
-                  <strong>20+ Years</strong>
-                  <span>Counselling Expertise</span>
+                  <strong>CCA</strong>
+                  <span>Certified Career Analyst</span>
                 </div>
                 <div class="gs-fact-item">
-                  <strong>ACCPH-UK</strong>
-                  <span>Recognised Standards</span>
+                  <strong>CCCIS</strong>
+                  <span>Certified Career Counsellor for International Studies</span>
                 </div>
               </div>
             </div>
@@ -526,11 +522,11 @@ include __DIR__ . '/includes/header.php';
             <span class="gs-section-kicker">Globally Recognised Credentials</span>
             <h3 class="gs-counsellor-headline mb-3">Certified Career Analyst (CCA) &amp; Certified Career Counsellor of International Studies (CCCIS)</h3>
             <p class="gs-counsellor-bio mb-4">
-              Every career assessment at Road To Success (RTS) is backed by internationally recognised CCA and CCCIS (ACCPH-UK) certifications &mdash; blending validated 5-dimensional scientific evaluation with deeply empathetic, unbiased 1-on-1 counselling for school students, graduates, and working professionals.
+              Every career assessment at Road To Success (RTS) is backed by internationally recognised CCA and CCCIS (ACCPH-UK) certifications &mdash; blending validated 5-dimensional scientific evaluation with deeply empathetic, unbiased 1:1 counselling for school students, graduates, and working professionals.
             </p>
             <div class="gs-counsellor-footer">
               <a href="book-appointment?track=students" class="rts-btn btn-dark">
-                Book 1-on-1 Assessment
+                Book 1:1 Assessment
               </a>
             </div>
           </div>
@@ -555,16 +551,27 @@ include __DIR__ . '/includes/header.php';
         </div>
         <div class="col-12 col-lg-7">
           <div class="accordion rts-accordion" id="caFaqAccordion">
-            <?php foreach ($caFaqs as $idx => $faq): ?>
+            <?php
+              $defaultCaFaqs = array_map(static function (array $row, int $i): array {
+                  return [
+                      'question'        => $row['q'],
+                      'answer'          => $row['a'],
+                      'is_open_default' => $i === 0 ? 1 : 0,
+                  ];
+              }, $caFaqs, array_keys($caFaqs));
+              $displayCaFaqs = getPageFaqs('career-assessment', $defaultCaFaqs);
+            ?>
+            <?php foreach ($displayCaFaqs as $idx => $faq): ?>
+              <?php $isOpen = !empty($faq['is_open_default']); ?>
               <div class="accordion-item faq-item">
                 <h3 class="accordion-header" id="cafaq-heading-<?= $idx ?>">
-                  <button class="accordion-button rts-accordion-btn<?= $idx === 0 ? '' : ' collapsed' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#cafaq-panel-<?= $idx ?>" aria-expanded="<?= $idx === 0 ? 'true' : 'false' ?>" aria-controls="cafaq-panel-<?= $idx ?>">
-                    <span class="faq-question"><?= htmlspecialchars($faq['q'], ENT_QUOTES, 'UTF-8') ?></span>
+                  <button class="accordion-button rts-accordion-btn<?= $isOpen ? '' : ' collapsed' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#cafaq-panel-<?= $idx ?>" aria-expanded="<?= $isOpen ? 'true' : 'false' ?>" aria-controls="cafaq-panel-<?= $idx ?>">
+                    <span class="faq-question"><?= htmlspecialchars($faq['question'], ENT_QUOTES, 'UTF-8') ?></span>
                   </button>
                 </h3>
-                <div id="cafaq-panel-<?= $idx ?>" class="accordion-collapse collapse<?= $idx === 0 ? ' show' : '' ?>" aria-labelledby="cafaq-heading-<?= $idx ?>" data-bs-parent="#caFaqAccordion">
+                <div id="cafaq-panel-<?= $idx ?>" class="accordion-collapse collapse<?= $isOpen ? ' show' : '' ?>" aria-labelledby="cafaq-heading-<?= $idx ?>" data-bs-parent="#caFaqAccordion">
                   <div class="accordion-body pt-0">
-                    <p class="faq-answer mb-0"><?= htmlspecialchars($faq['a'], ENT_QUOTES, 'UTF-8') ?></p>
+                    <p class="faq-answer mb-0"><?= nl2br(htmlspecialchars($faq['answer'], ENT_QUOTES, 'UTF-8')) ?></p>
                   </div>
                 </div>
               </div>
@@ -593,7 +600,7 @@ include __DIR__ . '/includes/header.php';
         <h4 class="gs-pkg-modal-list-title">What&rsquo;s Included in This Plan</h4>
         <ul class="gs-pkg-modal-list list-unstyled mb-4" id="caPlanModalList"></ul>
         <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between pt-3 border-top">
-          <span class="gs-pkg-modal-note">Personalised 1-on-1 guidance backed by CCA &amp; CCCIS certifications</span>
+          <span class="gs-pkg-modal-note">Personalised 1:1 guidance backed by CCA &amp; CCCIS certifications</span>
           <a href="book-appointment?track=students" class="rts-btn btn-dark" id="caPlanModalCta">
             Book This Assessment Plan
           </a>

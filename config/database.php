@@ -153,3 +153,83 @@ function getPageSeo(string $fileName): ?array
         return null;
     }
 }
+
+/**
+ * Canonical list of frontend pages that support Admin-managed FAQs.
+ */
+function getFaqPageOptions(): array
+{
+    return [
+        'home'               => 'Home Page (index.php)',
+        'about'              => 'About Us (about.php)',
+        'why-us'             => 'Why Choose RTS (why-us.php)',
+        'services'           => 'Services (services.php)',
+        'career-assessment'  => 'Career Assessment (career-assessment.php)',
+        'overseas-education' => 'Overseas Education (overseas-education.php)',
+        'insights'           => 'Insights & Blog (insights.php)',
+        'contact'            => 'Contact Us (contact.php)',
+        'book-appointment'   => 'Book Appointment (book-appointment.php)',
+        'all'                => 'All Pages (Global)',
+    ];
+}
+
+/**
+ * Ensure the `faqs.page_key` column exists on existing installations.
+ */
+function ensureFaqsPageKeyColumn(?PDO $pdo = null): bool
+{
+    static $checked = false;
+    if ($checked) {
+        return true;
+    }
+
+    $pdo = $pdo ?: getDbConnection();
+    if (!$pdo) {
+        return false;
+    }
+
+    try {
+        $col = $pdo->query("SHOW COLUMNS FROM `faqs` LIKE 'page_key'")->fetch();
+        if (!$col) {
+            $pdo->exec("ALTER TABLE `faqs` ADD COLUMN `page_key` VARCHAR(60) NOT NULL DEFAULT 'home' AFTER `id`");
+            try {
+                $pdo->exec("ALTER TABLE `faqs` ADD KEY `idx_faqs_page_active_order` (`page_key`, `is_active`, `display_order`)");
+            } catch (Throwable $e) {
+                // Index may already exist
+            }
+        }
+        $checked = true;
+        return true;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/**
+ * Fetch active FAQs assigned to a specific page (plus any 'all' global FAQs).
+ * Falls back to $fallback when DB is offline or no DB FAQs exist for that page.
+ */
+function getPageFaqs(string $pageKey, array $fallback = []): array
+{
+    $pdo = getDbConnection();
+    if (!$pdo) {
+        return $fallback;
+    }
+
+    try {
+        if (!ensureFaqsPageKeyColumn($pdo)) {
+            return $fallback;
+        }
+        $stmt = $pdo->prepare(
+            "SELECT question, answer, is_open_default
+             FROM `faqs`
+             WHERE `is_active` = 1 AND `page_key` IN (?, 'all')
+             ORDER BY `display_order` ASC, `id` ASC"
+        );
+        $stmt->execute([$pageKey]);
+        $rows = $stmt->fetchAll();
+        return !empty($rows) ? $rows : $fallback;
+    } catch (Throwable $e) {
+        return $fallback;
+    }
+}

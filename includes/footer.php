@@ -40,8 +40,6 @@ $socialLinks = [
     ['name' => 'Facebook', 'icon' => 'assets/icons/facebook.svg', 'href' => $siteSettings['facebook_url']],
     ['name' => 'Instagram', 'icon' => 'assets/icons/instagram.svg', 'href' => $siteSettings['instagram_url']],
     ['name' => 'LinkedIn', 'icon' => 'assets/icons/linkedin.svg', 'href' => $siteSettings['linkedin_url']],
-    ['name' => 'YouTube', 'icon' => 'assets/icons/youtube.svg', 'href' => $siteSettings['youtube_url']],
-    ['name' => 'Facebook Community', 'icon' => 'assets/icons/facebook.svg', 'href' => $siteSettings['facebook_url']],
 ];
 ?>
 <section class="footer-wrapper" id="contact" data-node-id="68:963">

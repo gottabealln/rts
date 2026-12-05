@@ -115,6 +115,12 @@ include __DIR__ . '/includes/navbar.php';
       </div>
     </div>
   </section>
+
+  <?php
+    $faqPageKey = 'insights';
+    $faqSubtitle = 'Answers to common questions from students and parents exploring career and study-abroad resources.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

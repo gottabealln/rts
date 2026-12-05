@@ -189,21 +189,21 @@ $packages = [
         'id'          => 'global-elite',
         'category'    => 'flagship',
         'badge'       => 'Top Global Admit',
-        'title'       => 'Global Elite Super 7 Package',
+        'title'       => 'Global Elite Package',
         'subtitle'    => 'Ultra-Selective Overseas Admissions',
-        'tagline'     => 'High-touch 1-on-1 mentorship for ultra-selective global universities including Oxford, Cambridge, Imperial, LSE, Johns Hopkins & University of Michigan.',
+        'tagline'     => 'Mentorship for top-ranked universities including Ivy League – USA, Russell Group of Universities – UK, and Go8 – Australia.',
         'deliverables'=> [
-            'Deep profile positioning & competitive spike roadmap',
-            'Custom SOP, personal statement & LOR narrative strategy for 7 target universities',
-            'Interview coaching, scholarship essays & financial aid guidance',
-            'Complete offer evaluation & pre-departure transition support',
+            'Tailored shortlisting & profile positioning for Ivy League (USA), Russell Group (UK), Go8 (Australia) & top global universities',
+            'Custom SOP, personal statement, academic CV & LOR narrative strategy',
+            'Admissions interview coaching, merit scholarship essays & financial aid guidance',
+            'Complete offer evaluation, visa readiness & pre-departure transition support',
         ],
     ],
     [
         'id'          => 'super-uk',
         'category'    => 'country',
         'badge'       => 'Russell Group Direct',
-        'title'       => 'UK Super 30 Package',
+        'title'       => 'UK Package',
         'subtitle'    => 'Russell Group Fast-Track',
         'tagline'     => 'Expedited admissions to premier UK & Russell Group universities (Oxford, Imperial, LSE & more) with CAS guidance and 2-Year Graduate Route visa support.',
         'deliverables'=> [
@@ -217,21 +217,21 @@ $packages = [
         'id'          => 'super-usa',
         'category'    => 'country',
         'badge'       => '3-Year STEM OPT Suite',
-        'title'       => 'USA Super 30 Package',
+        'title'       => 'USA Package',
         'subtitle'    => 'Tier-1 STEM & Business Powerhouse',
         'tagline'     => 'Comprehensive US admissions suite covering top research universities (Johns Hopkins, UMichigan, UC, ASU), 3-year STEM OPT pathways & assistantship funding.',
         'deliverables'=> [
             'Data-backed shortlisting of Ambitious, Target & Safe US universities',
             'SOP, academic CV, LOR coordination & scholarship/TA/RA guidance',
             'I-20 review, SEVIS fee guidance & DS-160 accuracy check',
-            '1-on-1 F-1 visa mock interviews with detailed feedback',
+            '1:1 F-1 visa mock interviews with detailed feedback',
         ],
     ],
     [
         'id'          => 'super-germany',
         'category'    => 'country',
         'badge'       => 'Zero Tuition Public Unis',
-        'title'       => 'Germany Super 30 Package',
+        'title'       => 'Germany Package',
         'subtitle'    => 'Zero-Tuition Engineering & Tech',
         'tagline'     => 'Unlock world-leading German public universities (TUM, RWTH Aachen & more) with zero tuition fees, APS certification guidance & Blocked Account setup.',
         'deliverables'=> [
@@ -245,7 +245,7 @@ $packages = [
         'id'          => 'super-canada',
         'category'    => 'country',
         'badge'       => '3-Year PGWP Route',
-        'title'       => 'Canada Super 30 Package',
+        'title'       => 'Canada Package',
         'subtitle'    => 'PAL & 3-Yr PGWP Pathway',
         'tagline'     => 'Target top Designated Learning Institutions (University of Toronto, UBC & more) with Provincial Attestation Letter (PAL) checks and 3-year PGWP clarity.',
         'deliverables'=> [
@@ -259,7 +259,7 @@ $packages = [
         'id'          => 'super-australia',
         'category'    => 'country',
         'badge'       => 'Top-Ranked & Scholarships',
-        'title'       => 'Australia & NZ Super 30 Package',
+        'title'       => 'Australia & NZ Package',
         'subtitle'    => 'Australia & New Zealand Premier',
         'tagline'     => 'Direct admissions to leading Australian & New Zealand institutions (UTS, AUT & more) with Genuine Student (GS) audit, scholarship applications & priority visa filing.',
         'deliverables'=> [
@@ -273,7 +273,7 @@ $packages = [
         'id'          => 'super-ireland',
         'category'    => 'country',
         'badge'       => 'European Tech Capital',
-        'title'       => 'Ireland Super 30 Package',
+        'title'       => 'Ireland Package',
         'subtitle'    => 'European Tech & Pharma Hub',
         'tagline'     => 'Study in Europe’s fastest-growing tech & pharma hub (Trinity College Dublin, UCD, UCC) with 2-year Stamp 1G stay-back work visa guidance.',
         'deliverables'=> [
@@ -287,7 +287,7 @@ $packages = [
         'id'          => 'super-europe',
         'category'    => 'country',
         'badge'       => 'France · NL · Sweden',
-        'title'       => 'Continental Europe Super 30',
+        'title'       => 'Continental Europe Package',
         'subtitle'    => 'France, Netherlands & Sweden',
         'tagline'     => 'Targeted admissions to Europe’s elite business & engineering schools — HEC Paris, INSEAD, ESSEC, TU Delft, KTH Royal, Uppsala & Chalmers.',
         'deliverables'=> [
@@ -301,7 +301,7 @@ $packages = [
         'id'          => 'super-mbbs',
         'category'    => 'flagship',
         'badge'       => 'Globally Accredited',
-        'title'       => 'Super 30 MBBS Abroad Package',
+        'title'       => 'MBBS Abroad Package',
         'subtitle'    => 'International Clinical Degree Suite',
         'tagline'     => 'Strictly accredited 6-year English-medium medical degrees with extensive hospital clinical rotations, NMC guideline compliance & zero capitation donation.',
         'deliverables'=> [
@@ -311,27 +311,13 @@ $packages = [
             'FMGE / NEXT exam readiness roadmap from Year 1',
         ],
     ],
-    [
-        'id'          => 'portfolio-building',
-        'category'    => 'flagship',
-        'badge'       => 'Profile Spike Accelerator',
-        'title'       => 'Profile Building & Research Package',
-        'subtitle'    => 'Candidate Profile Spike Accelerator',
-        'tagline'     => 'Build an extraordinary academic, research, and extracurricular portfolio 6–24 months ahead of applications to unlock top admits and merit scholarships.',
-        'deliverables'=> [
-            '5-Dimensional Career Clarity + long-term academic profile audit',
-            'Research paper, capstone project, internship & competition guidance',
-            'Leadership narrative & personal brand positioning for admissions committees',
-            'Quarterly milestone reviews with your Certified Career Counsellor',
-        ],
-    ],
 ];
 
 $processSteps = [
     [
         'num'   => '01',
         'title' => 'Certified Counselling & Shortlisting',
-        'desc'  => 'Start with our 5-Dimensional Scientific Career Assessment and a 1-on-1 strategy session backed by CCA & CCCIS certifications to match your strengths, budget, and career outcomes to the right countries and universities.',
+        'desc'  => 'Start with our 5-Dimensional Scientific Career Assessment and a 1:1 strategy session backed by CCA & CCCIS certifications to match your strengths, budget, and career outcomes to the right countries and universities.',
     ],
     [
         'num'   => '02',
@@ -383,10 +369,6 @@ include __DIR__ . '/includes/header.php';
         <div class="container-fluid rts-container gs-hero-body">
           <div class="row justify-content-center">
             <div class="col-12 col-lg-10 col-xl-9">
-              <div class="gs-eyebrow">
-                <span class="gs-eyebrow-dot" aria-hidden="true"></span>
-                <span>One Integrated Platform for Overseas Education</span>
-              </div>
               <h1 class="gs-hero-title">
                 <span>Overseas Education.</span>
                 <span class="gs-hero-title-accent">22+ Countries. One Clear Pathway.</span>
@@ -736,12 +718,12 @@ include __DIR__ . '/includes/header.php';
               </div>
               <div class="gs-counsellor-facts">
                 <div class="gs-fact-item">
-                  <strong>20+ Years</strong>
-                  <span>Mentoring Experience</span>
+                  <strong>CCA</strong>
+                  <span>Certified Career Analyst</span>
                 </div>
                 <div class="gs-fact-item">
-                  <strong>22+ Countries</strong>
-                  <span>Global Admissions</span>
+                  <strong>CCCIS</strong>
+                  <span>Certified Career Counsellor for International Studies</span>
                 </div>
               </div>
             </div>
@@ -754,7 +736,7 @@ include __DIR__ . '/includes/header.php';
             </p>
             <div class="gs-counsellor-footer">
               <a href="book-appointment?track=abroad" class="rts-btn btn-dark">
-                Book 1-on-1 Session
+                Book 1:1 Session
               </a>
             </div>
           </div>
@@ -762,6 +744,12 @@ include __DIR__ . '/includes/header.php';
       </div>
     </div>
   </section>
+
+  <?php
+    $faqPageKey = 'overseas-education';
+    $faqSubtitle = 'Everything you need to know about studying abroad, university shortlisting, scholarships, IELTS, and visas.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
 </main>
 
 <!-- Package Details Modal -->
@@ -781,7 +769,7 @@ include __DIR__ . '/includes/header.php';
         <h4 class="gs-pkg-modal-list-title">What&rsquo;s Included in This Plan</h4>
         <ul class="gs-pkg-modal-list list-unstyled mb-4" id="gsPkgModalList"></ul>
         <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between pt-3 border-top">
-          <span class="gs-pkg-modal-note">Personalised 1-on-1 guidance backed by CCA &amp; CCCIS certifications</span>
+          <span class="gs-pkg-modal-note">Personalised 1:1 guidance backed by CCA &amp; CCCIS certifications</span>
           <a href="book-appointment?track=abroad" class="rts-btn btn-dark">
             Book Consultation for This Plan
           </a>

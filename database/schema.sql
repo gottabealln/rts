@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS `services` (
 -- 4. Frequently Asked Questions
 CREATE TABLE IF NOT EXISTS `faqs` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `page_key` VARCHAR(60) NOT NULL DEFAULT 'home',
   `question` VARCHAR(255) NOT NULL,
   `answer` TEXT NOT NULL,
   `is_open_default` TINYINT(1) NOT NULL DEFAULT 0,
@@ -78,7 +79,8 @@ CREATE TABLE IF NOT EXISTS `faqs` (
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  KEY `idx_faqs_active_order` (`is_active`, `display_order`)
+  KEY `idx_faqs_active_order` (`is_active`, `display_order`),
+  KEY `idx_faqs_page_active_order` (`page_key`, `is_active`, `display_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 5. Impact / Establishment Stats

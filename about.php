@@ -102,9 +102,9 @@ $aboutHero = getPageContent('about', 'hero', [
 ]);
 $aboutHeroLines = array_values(array_filter(array_map('trim', explode("\n", (string)$aboutHero['title']))));
 $founderCms = getPageContent('about', 'founder', [
-    'eyebrow'  => 'Meet Our Founder',
+    'eyebrow'  => 'About Our Founder',
     'title'    => 'Anandhi Iyer',
-    'subtitle' => 'Founder – RTS Education & Career Services · Education & Career Consultant · Career Coach · Study Abroad Expert · Higher Education Advisor',
+    'subtitle' => 'Founder – RTS Education & Career Services | Education & Career Consultant | Career Coach | Study Abroad Expert | Higher Education Advisor',
     'body'     => 'Your aspirations matter. Your journey matters. Your success is my mission.',
 ]);
 
@@ -229,9 +229,28 @@ include __DIR__ . '/includes/navbar.php';
                   <div class="founder-cert-badges">
                     <div class="founder-cert-badge">
                       <img src="assets/images/certifications/cca.png?v=2" alt="CCA — Certified Career Analyst" loading="lazy">
+                      <span class="founder-cert-name">Certified Career Analyst</span>
                     </div>
                     <div class="founder-cert-badge">
                       <img src="assets/images/certifications/cccis-1.png?v=2" alt="CCCIS — Certified Career Counsellor for International Studies" loading="lazy">
+                      <span class="founder-cert-name">Certified Career Counsellor for International Studies</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="founder-meta-item">
+                  <span class="founder-meta-label">Professional Memberships</span>
+                  <div class="founder-cert-badges">
+                    <div class="founder-cert-badge">
+                      <span class="founder-assoc-abbr">APCDA</span>
+                      <span class="founder-cert-name">Asia Pacific Career Development Association</span>
+                    </div>
+                    <div class="founder-cert-badge">
+                      <span class="founder-assoc-abbr">BCPA</span>
+                      <span class="founder-cert-name">Bharatiya Counselling Psychology Association</span>
+                    </div>
+                    <div class="founder-cert-badge">
+                      <span class="founder-assoc-abbr">IAAP</span>
+                      <span class="founder-cert-name">International Association of Applied Psychology</span>
                     </div>
                   </div>
                 </div>
@@ -240,20 +259,20 @@ include __DIR__ . '/includes/navbar.php';
           </div>
 
           <div class="col-12 col-lg-8">
-            <p class="about-eyebrow">Meet Our Founder</p>
+            <p class="about-eyebrow">About Our Founder</p>
             <h2 class="section-heading mb-3">Anandhi Iyer</h2>
             <p class="founder-titles mb-4">
-              Founder – RTS Education &amp; Career Services &middot; Education &amp; Career Consultant &middot; Career Coach &middot; Study Abroad Expert &middot; Higher Education Advisor
+              Founder – RTS Education &amp; Career Services | Education &amp; Career Consultant | Career Coach | Study Abroad Expert | Higher Education Advisor
             </p>
             <div class="founder-bio">
               <p>
-                I am an Education and Career Consultant and Counsellor with over two decades of professional experience in guiding students and young professionals through important educational and career decisions, including mentoring students for higher education across European and leading global universities.
+                With over two decades of professional experience, Anandhi Iyer has dedicated her career to guiding students and young professionals through important educational and career decisions. Her experience includes mentoring students in pursuing higher education opportunities in India and abroad including European and other leading global universities.
               </p>
               <p>
-                I believe every individual has the potential to create a meaningful future when given the right guidance, opportunity, and encouragement. Through Road To Success (RTS) – Education &amp; Career Services, I bring together 5-Dimensional Scientific Career Assessment &amp; Personalised Career Mapping, career counselling, and higher education application assistance in India and abroad.
+                She firmly believes that every individual has the potential to build a meaningful and successful future when equipped with the right guidance, opportunities and encouragement. This belief is the heart of the foundation of Road To Success (RTS) – Education &amp; Career Services, an initiative that brings together 5-Dimensional Scientific Career Assessment, Personalised Career Mapping, professional career counselling and higher education application assistance in India and abroad.
               </p>
               <p>
-                My mission is to create a professional, welcoming space where students and parents can ask questions freely, make informed decisions, and move forward with confidence from their dreams and aspirations toward purposeful educational and career pathways.
+                Through RTS, her vision is to create a professional, supportive and welcoming environment where students and parents feel comfortable exploring possibilities, seeking clarity and making informed decisions. Her mission is to empower individuals to recognise their strengths, discover the right opportunities and confidently progress towards purposeful educational and career pathways.
               </p>
             </div>
             <blockquote class="founder-quote">
@@ -363,6 +382,12 @@ include __DIR__ . '/includes/navbar.php';
       </div>
     </div>
   </section>
+
+  <?php
+    $faqPageKey = 'about';
+    $faqSubtitle = 'Common questions about Road To Success (RTS), our founder Anandhi Iyer, and how we mentor students and professionals.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

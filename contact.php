@@ -93,7 +93,7 @@ include __DIR__ . '/includes/navbar.php';
               </div>
               <div>
                 <p class="contact-info-label mb-0">Counselling Hours</p>
-                <p class="contact-info-val mb-0">Mon – Sat · 9:00 AM to 6:00 PM </p>
+                <p class="contact-info-val mb-0">Mon – Sat · 9:30 AM to 6:00 PM</p>
               </div>
             </div>
           </div>
@@ -149,6 +149,12 @@ include __DIR__ . '/includes/navbar.php';
       </div>
     </div>
   </section>
+
+  <?php
+    $faqPageKey = 'contact';
+    $faqSubtitle = 'Quick answers about office locations, consultation modes, and how to reach our team.';
+    include __DIR__ . '/includes/page-faq.php';
+  ?>
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
